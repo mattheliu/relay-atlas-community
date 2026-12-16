@@ -1,0 +1,14 @@
+node_modules/
+dist/
+private/
+.DS_Store
+*.log
+.checks/
+.env*
+__pycache__/
+# Keep local contributions, raw tool logs and previews out of commits.
+JL-*.json
+*.jsonl
+*.ndjson
+*.trace.json
+submissions/

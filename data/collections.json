@@ -1,0 +1,50 @@
+[
+  [
+    "3D 交互与工程",
+    "Awesome Astra 3D",
+    "https://carpentry-liu.github.io/awesome-astra-3d/?group=astra63&order=newest#collection",
+    "从 6.3 筛选页进入，按项目回到原帖。站内还收录其他版本和模型，不能把全站总数算成本期项目。"
+  ],
+  [
+    "高校与地标原始工程",
+    "校园与建模仓库检索",
+    "https://github.com/search?q=%226.3+Astra%22+%E6%A0%A1%E5%9B%AD+in%3Areadme&type=repositories",
+    "持续更新的 GitHub 检索。找到仓库后须读 README 和许可，留意是否只在致谢中提到 Astra。"
+  ],
+  [
+    "场景手册",
+    "用 GPT 复原 · BBuf",
+    "https://github.com/BBuf/scene-prompt-atlas",
+    "作者按场景组织 77 个选题，部分附原片。题目数与交付作品数分开。圆明园原片已在本期收录。"
+  ],
+  [
+    "作品与制作记录",
+    "Astra Atlas · zhanglunet 项目库",
+    "https://astra-atlas-zhanglunet.pages.dev/",
+    "跨领域案例入口，含长沙西园北里、耒阳上学路等制作记录。具体项目需再次核对版本。"
+  ],
+  [
+    "场景与镜头",
+    "Astra 视频项目与提示词",
+    "https://github.com/VR-Jobs/ChatGPT-6.3-Astra-1000-Video-Prompts",
+    "以分卷索引查找城市、地标、交通和运镜案例。整理者的提示词不能替代原作者的说明。"
+  ],
+  [
+    "原帖线索",
+    "cnych · Awesome GPT-6.3 Astra",
+    "https://github.com/cnych/awesome-gpt-6.3-astra",
+    "跨平台案例，适合沿原帖查制作过程，尤其是历史建筑与实景重建。"
+  ],
+  [
+    "方法补充",
+    "6.3 Astra 提示词案例",
+    "https://github.com/yaolifeng0629/awesome-gpt-6.3-astra-prompts",
+    "可以从圆明园等案例找到创作思路。只收录项目链接，不转存别人的提示词或作品。"
+  ],
+  [
+    "视频增补",
+    "哔哩哔哩 · 校园作品检索",
+    "https://search.bilibili.com/all?keyword=6.3%20Astra%20%E6%A0%A1%E5%9B%AD",
+    "站内检索会变化。优先找发布者自述、工程链接、同机位对照，转述和搬运须追溯原帖。"
+  ]
+]

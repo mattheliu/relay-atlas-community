@@ -1,0 +1,422 @@
+{
+  "g02": {
+    "name": "Shanghai Jiao Tong University · Minhang",
+    "why": "Walk, cycle or fly from Siyuan Gate. The release lists 368 separate GLB files.",
+    "act": "Check the orientation of one entrance and note the version."
+  },
+  "g01": {
+    "name": "Dalian University of Technology · Lingshui",
+    "why": "A route from the south gate to Lingshui Lake, with a Blender scene and a source audit.",
+    "act": "Check one staircase, roof edge or section of shoreline."
+  },
+  "g04": {
+    "name": "Southeast University · Jiulonghu",
+    "why": "Four web panoramas share an editable scene.",
+    "act": "Compare the buildings visible from Zhishan Pavilion."
+  },
+  "g05": {
+    "name": "Yancheng Middle School · Luming Road",
+    "why": "The original model, Unity scene and photos have separate terms.",
+    "act": "Isolate original geometry from photographs before replacing one part."
+  },
+  "g06": {
+    "name": "Huazhong University of Science and Technology · Qiushui Walkway",
+    "why": "A standalone model of the east campus computer science building with its source files.",
+    "act": "Check how the two entrances connect."
+  },
+  "g19": {
+    "name": "Tsinghua University · Living Map",
+    "why": "A real-time campus with separate sources for the map, trees and original art.",
+    "act": "Check the shade at one intersection and note the season."
+  },
+  "g11": {
+    "name": "Nanjing Normal University · Suiyuan",
+    "why": "The same campus in late autumn and snow. Alumni are invited to report reproducible issues.",
+    "act": "Compare the same viewpoint across seasons."
+  },
+  "g03": {
+    "name": "Shenzhen University of Advanced Technology · Guangming",
+    "why": "Three long shots lead from the gate to a lake. Some dimensions were estimated from photographs.",
+    "act": "Ask the author about reuse and submit a written correction."
+  },
+  "g17": {
+    "name": "Tongji University · Siping Road Atlas",
+    "why": "Roads and building outlines establish the layout. Public references informed entrances and floor counts.",
+    "act": "Check one renovation date and ask about the model license."
+  },
+  "g00": {
+    "name": "Peking University · Four Seasons at Yanyuan",
+    "why": "A tour from Weiming Lake. The author credits multiple GPT versions and Gemini.",
+    "act": "Send one verifiable correction through the original site."
+  },
+  "g09": {
+    "name": "Canton Tower · Structure and Details",
+    "why": "Two versions show the twisting structure, viewing decks and spire.",
+    "act": "Compare matching views of the two versions."
+  },
+  "g15": {
+    "name": "Nanning in Your Pocket",
+    "why": "Ten miniature scenes include Qingxiu Mountain, the Yong River and a Ferris wheel.",
+    "act": "Suggest a public place for a new miniature."
+  },
+  "g14": {
+    "name": "An Imagined Chongqing",
+    "why": "A city generator with adjustable terrain, traffic and light. The scene is fictional.",
+    "act": "Identify imagined elements in the scene."
+  },
+  "g16": {
+    "name": "Lungshan Temple · Six Eras",
+    "why": "Similar viewpoints compare different eras and historic photographs.",
+    "act": "Separate renovation years and mark uncertainties."
+  },
+  "g08": {
+    "name": "A Thousand Li of Rivers and Mountains",
+    "why": "A scroll becomes navigable geometry. Additional shaders shape the final film.",
+    "act": "Credit the model, shaders and film separately."
+  },
+  "g18": {
+    "name": "Edinburgh Old Town · After Rain",
+    "why": "Fourteen shots share a district between Waverley Bridge and the Royal Mile.",
+    "act": "Check how one street corner follows the slope."
+  },
+  "g12": {
+    "name": "Caltech · Campus Simulator",
+    "why": "Explore 58 stops and five challenges around the reflecting pool. The authors used Astra 6.3 and Skydive.",
+    "act": "Check a landmark against the authors’ directory."
+  },
+  "g13": {
+    "name": "Chicago · Lakefront and River",
+    "why": "An offline web scene follows the skyline from Lake Michigan along the river.",
+    "act": "Plan three camera moves along a river you know."
+  },
+  "b1NgUFzjEdM": {
+    "name": "Xi’an University of Science and Technology · North Gate",
+    "why": "Nine paired aerial and model views show the route from the north gate to Mingde Square.",
+    "act": "Find a difference between two matching views."
+  },
+  "b1H9CkzEEWF": {
+    "name": "Northwestern Polytechnical University · Winter in Chang’an",
+    "why": "A winter flight through the Chang’an campus.",
+    "act": "Name one landmark you recognize under snow."
+  },
+  "b16GCkzjEXh": {
+    "name": "Harbin Institute of Technology · West Dazhi Street",
+    "why": "Three films cover a walk, the first snow and a walkway. Some forms are inferred.",
+    "act": "Cross-check the same building in all three scenes."
+  },
+  "b1DVCRzPEq4": {
+    "name": "Harbin Institute of Technology · Second Campus",
+    "why": "A route from Huanghe Road past the blue towers and the red sphere. References span several eras.",
+    "act": "Date one feature and distinguish it from later changes."
+  },
+  "b1ACUNzFE6Q": {
+    "name": "Fujian Normal University · Dusk at Qishan",
+    "why": "The film begins and ends at Youxuan Library, passing water and the clock tower.",
+    "act": "What blocks the library view from the shore?"
+  },
+  "b1LCUMzdEKA": {
+    "name": "Jilin University · A Breeze on Campus",
+    "why": "An interactive scene at Qianwei South with changing time, weather and seasons.",
+    "act": "Describe one view in two different seasons."
+  },
+  "b1cxCDz6E19": {
+    "name": "Chengdu University of Technology · Campus Walk",
+    "why": "The description links to a 3D tour. Reuse terms remain unclear.",
+    "act": "Compare a doorway at street level and from above."
+  },
+  "b1CZUPzfEZx": {
+    "name": "Chengdu University of Technology · East Campus",
+    "why": "Imagery, footprints and roads inform this reconstruction with weather and vehicle views.",
+    "act": "Document sources and uncertainty for one building height."
+  },
+  "b1csCUzYEm2": {
+    "name": "Peking University · A Walk at Yanyuan",
+    "why": "Two interactive versions around Weiming Lake, listed separately from PKU-3D.",
+    "act": "Describe what should appear around a corner."
+  },
+  "b13LCCzPEcn": {
+    "name": "Peking University · West Gate to Weiming Lake",
+    "why": "The route passes Alumni Bridge and Jingyuan.",
+    "act": "Check the direction of Boya Pagoda from the bridge."
+  },
+  "b16HC2zdEtz": {
+    "name": "Tsinghua University · Full Campus Study",
+    "why": "A Blender study of the campus. The scale claim has not been measured.",
+    "act": "Verify one floor count and note the uncertainty."
+  },
+  "b1JSCSzNEMf": {
+    "name": "Tsinghua University · Second Gate to Auditorium",
+    "why": "A short Blender film connects two landmarks.",
+    "act": "Check the relative positions of gate, lawn and auditorium."
+  },
+  "b1uECCzwEQe": {
+    "name": "Shanghai Jiao Tong University · Xuhui",
+    "why": "A Blender reconstruction of Xuhui, distinct from the Minhang project.",
+    "act": "Help date the campus shown in the scene."
+  },
+  "b1nCUAznEyL": {
+    "name": "Shanghai Jiao Tong University · Block Campus Remake",
+    "why": "A student club presents an Astra remake of a voxel campus.",
+    "act": "Ask how earlier builders are credited."
+  },
+  "b11TCyztEFn": {
+    "name": "Tongji University · Building Siping Road",
+    "why": "Blender buildings and grounds. Any connection to the campus atlas is unverified.",
+    "act": "Ask for the project link and check its origin."
+  },
+  "b1RTCRzMEgW": {
+    "name": "Fudan University · Handan Campus",
+    "why": "A short film with few production details.",
+    "act": "Ask for camera positions and the area modeled."
+  },
+  "b1eJUNzyEQB": {
+    "name": "Fudan University · Jiangwan Campus",
+    "why": "The same creator models a different campus in Blender.",
+    "act": "Describe an unmistakable corner of Jiangwan."
+  },
+  "b1cUyczvE1E": {
+    "name": "South China University of Technology · Campus Study",
+    "why": "The title identifies Astra. A separate three-campus film names a different tool.",
+    "act": "Ask how the two versions are related."
+  },
+  "b1q4U3zPEfR": {
+    "name": "Wuhan University · Over Luojia Hill",
+    "why": "An aerial film rendered frame by frame in Blender, with no live footage according to the author.",
+    "act": "Compare the slope with rooflines and roads."
+  },
+  "b1jLCSztEXY": {
+    "name": "Huazhong University of Science and Technology · Campus",
+    "why": "A Blender reconstruction separate from the walkway model.",
+    "act": "Check building orientations at one junction."
+  },
+  "b1oAmmzaEK8": {
+    "name": "Shandong University · Four Seasons on Eight Campuses",
+    "why": "One film spans several campuses and is counted once.",
+    "act": "Split review tasks by campus and season."
+  },
+  "b1hxUNz6ECa": {
+    "name": "Shandong University · Qianfoshan",
+    "why": "The title identifies the campus and tool. Source details are limited.",
+    "act": "Ask for the model source and filming area."
+  },
+  "b122yTzFE1U": {
+    "name": "Nankai University · Jinnan",
+    "why": "A web reconstruction using public imagery. No standalone demo was verified.",
+    "act": "Separate public references from inferred details."
+  },
+  "b1WMyNzEEbd": {
+    "name": "Nankai University · Jinnan Panorama",
+    "why": "Another creator documents a Blender MCP workflow.",
+    "act": "Request matching views from both creators."
+  },
+  "b1JRCQzzESj": {
+    "name": "University of Science and Technology Beijing · Alma Mater",
+    "why": "The description identifies the school. Format and coverage remain unverified.",
+    "act": "Ask for the campus, year and project format."
+  },
+  "b1jrUKzJEaH": {
+    "name": "Beihang University · Green Garden Memories",
+    "why": "A walk from teaching corridors to a white bridge, guided by personal memories.",
+    "act": "Describe a detail by the white bridge."
+  },
+  "b1XzC2z5E9S": {
+    "name": "Nanjing Normal University · Summer at Xianlin",
+    "why": "A route through the northern campus to Tiangong Building.",
+    "act": "Note trees that block views and gaps between buildings."
+  },
+  "b1LGUGzYEwJ": {
+    "name": "Sun Yat-sen University · Shenzhen",
+    "why": "The title identifies Astra and Blender.",
+    "act": "Ask for references and a project link."
+  },
+  "b1WcUNzZEui": {
+    "name": "Zhejiang University · Cycling at Zijingang",
+    "why": "A Blender scene built using material from an earlier public project.",
+    "act": "Trace credits for the base model and later work."
+  },
+  "b1cbUKztERM": {
+    "name": "Xinjiang University of Finance and Economics · Zhishan Hall",
+    "why": "A study focused on one teaching building.",
+    "act": "Check the facade and main entrance."
+  },
+  "b1PSm2zGEJC": {
+    "name": "Fuzhou University · Campus Recreation",
+    "why": "The title names the school and tool. Campus and file availability are unclear.",
+    "act": "Ask which campus the author modeled."
+  },
+  "b1u7UMzCENJ": {
+    "name": "Chengdu Medical College · Scene Study",
+    "why": "A video of a campus modeling experiment.",
+    "act": "Add the campus, reference year and workflow."
+  },
+  "b1YpUNzkEfL": {
+    "name": "University of Toronto · Campus Render",
+    "why": "Conspicor shared two renders on Bilibili. No interactive model has been verified.",
+    "act": "Ask which campus and references were used."
+  },
+  "b18GUKzuE6r": {
+    "name": "Hangzhou Xuejun High School · Xixi",
+    "why": "A campus reconstruction linked to the public post.",
+    "act": "Check the building exterior without sharing personal information."
+  },
+  "b1nwUczrE3i": {
+    "name": "Cixi High School · Campus Recreation",
+    "why": "The title and description mention Astra. Similar repositories have not been linked to this film.",
+    "act": "Ask for the original project and references."
+  },
+  "b1iqCDzwE47": {
+    "name": "Jinshan High School, Shantou",
+    "why": "A modeling study identified in the video description.",
+    "act": "Confirm the campus and which assets were used."
+  },
+  "b14cUTziEKy": {
+    "name": "Guangzhou Xiehe School · After Graduation",
+    "why": "The author compares memories of school with the renovated campus.",
+    "act": "Date the cafeteria renovation and keep both versions."
+  },
+  "b1d1CCzkE63": {
+    "name": "Harbin · North Third Street",
+    "why": "A WebGPU scene reconstructs street corners, shops and pedestrians in autumn 2001.",
+    "act": "Invite two independent sketches of the intersection."
+  },
+  "b1oFCXzNEEA": {
+    "name": "Laizhou · Temple of the Eastern Sea",
+    "why": "The site compares ruins with a speculative late Qing reconstruction.",
+    "act": "Find evidence for or against one assumption."
+  },
+  "b1hbCQz4EHK": {
+    "name": "Old Summer Palace · Turning Back Time",
+    "why": "A historical reconstruction from the ruins, including the Great Fountain and Fuhai Lake.",
+    "act": "Separate documented forms from artistic additions."
+  },
+  "b1vpCQzhELt": {
+    "name": "Old Summer Palace · Along the Water",
+    "why": "The first twelve of the Forty Views are linked by water.",
+    "act": "Check the waterways against the intended era."
+  },
+  "b1U6UFzREUD": {
+    "name": "Nanjing Ming Palace · Six Centuries Ago",
+    "why": "An artistic interpretation modeled and rendered in Blender.",
+    "act": "Distinguish surviving ruins from speculative roofs."
+  },
+  "b1uJCCzhE1r": {
+    "name": "Forbidden City · Morning Light",
+    "why": "A study of Meridian Gate, the Hall of Supreme Harmony and roof structures.",
+    "act": "Compare details visible from opposite sides."
+  },
+  "b1Kfywz2Ei6": {
+    "name": "Ming Xiaoling Mausoleum · The Tower",
+    "why": "A single landmark shown through successive revisions.",
+    "act": "Check how one arch meets the platform."
+  },
+  "b1JGCQzMEPg": {
+    "name": "Epang Palace · A Single Take",
+    "why": "A speculative palace shot. It does not establish the historical form of the site.",
+    "act": "Separate archaeological evidence from conjecture."
+  },
+  "b1VDCCzgEkj": {
+    "name": "Along the River · Rainbow Bridge Market",
+    "why": "A boat passes under Rainbow Bridge in a scene inspired by a scroll.",
+    "act": "Compare the bridge structure from above and below."
+  },
+  "b1HbywzTE9G": {
+    "name": "Along the River · Beneath the Bridge",
+    "why": "A second Blender interpretation looks up at passersby.",
+    "act": "Compare both accounts of the bridge and keep their differences."
+  },
+  "b1Tvycz5ELD": {
+    "name": "Wuxi Metro · Driver’s View",
+    "why": "A web simulation of trains and stations for exploration.",
+    "act": "Check one station name and its neighbors."
+  },
+  "b1t5ywz2EjN": {
+    "name": "Hong Kong MTR · Driving Simulator",
+    "why": "An interactive transit experience. It is not an operational route guide.",
+    "act": "Compare a public landmark with the view from the train."
+  },
+  "b11FUNztEHp": {
+    "name": "Shibuya · From Footage to 3D",
+    "why": "The author used video references and feedback to reconstruct the scene in Blender.",
+    "act": "Match the shot to a street corner and facade."
+  },
+  "b1jTC1z7EB3": {
+    "name": "Ochanomizu · Bridges and Rail",
+    "why": "A Blender study of layered urban space based on reference footage.",
+    "act": "Check the levels of the river and bridges."
+  },
+  "b1wyUNzbEDY": {
+    "name": "Edo Castle · Historical Study",
+    "why": "An interpretation of the castle that needs historical review.",
+    "act": "Ask for the period and castle plans used."
+  },
+  "b12SU3zEEB1": {
+    "name": "Sagrada Família · Construction Timeline",
+    "why": "An architectural visualization of changes over time.",
+    "act": "Identify and source major construction phases."
+  },
+  "b1NxUMzMEJK": {
+    "name": "Jeju Island · Landscape Study",
+    "why": "A landscape modeling experiment with limited published details.",
+    "act": "Confirm its scale and reference area."
+  },
+  "b1p1UNzoESF": {
+    "name": "Wuxi · Turtle Head Isle",
+    "why": "An artistic tour with notes on modeling, animation and finishing.",
+    "act": "Identify one public landscape and its real setting."
+  },
+  "b1aaUTz5EwT": {
+    "name": "Cyber Shanxi · Imagined Streets",
+    "why": "A fictional streetscape drawing from local architecture.",
+    "act": "Document the fictional setting."
+  },
+  "b15KCCzgEWQ": {
+    "name": "A Seamless Town · Scene Study",
+    "why": "An experiment in continuous town generation, not tied to a real location.",
+    "act": "Study how adjoining sections meet."
+  },
+  "b1TsUgz2Erx": {
+    "name": "Abandoned Station · A New Life",
+    "why": "A Blender film rendered with a custom C++ engine. Location unconfirmed.",
+    "act": "Compare the lighting in the model and film."
+  },
+  "xsharif-sutro-baths": {
+    "name": "Sutro Baths · A Lost Building",
+    "why": "The creator refers to architectural drawings and archival imagery for a Blender reconstruction.",
+    "act": "Check one lost space against plans and photographs."
+  },
+  "xdimillian-crystal-palace": {
+    "name": "Crystal Palace · Glass Gallery",
+    "why": "A Blender reconstruction of London’s lost landmark.",
+    "act": "Explain how one structural bay repeats."
+  },
+  "xkhazix-qingming-blender": {
+    "name": "Along the River · Inside the Scroll",
+    "why": "A spatial adaptation of the scroll by another creator.",
+    "act": "Distinguish visible details from imagined areas beyond the frame."
+  },
+  "xnunez-year-in-blossom": {
+    "name": "A Garden Through the Seasons",
+    "why": "Light and plants change across a garden scene.",
+    "act": "Record seasonal changes from one fixed view."
+  },
+  "xvib3coded-sunset-village": {
+    "name": "Sunset on the Water",
+    "why": "A game scene built around a Japanese village, sunset and reflections.",
+    "act": "Suggest a camera path that shows how the river runs."
+  },
+  "xnorio-abandoned-platform": {
+    "name": "The Last Platform · After the End",
+    "why": "An example of overlapping surfaces causing depth conflicts.",
+    "act": "Identify two viewpoints where the flicker appears."
+  },
+  "ytrome": {
+    "name": "Ancient Rome · What Went Wrong",
+    "why": "The creator revisits a failed Blender reconstruction of a Roman street.",
+    "act": "Which details need independent historical evidence?"
+  },
+  "hkblock": {
+    "name": "Victoria Harbour · A Voxel Scene",
+    "why": "A Hong Kong sequence with scripted scenes and cameras. Music rights are separate.",
+    "act": "Focus on skyline and camera placement."
+  }
+}

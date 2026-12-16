@@ -1,0 +1,359 @@
+import { peerDevice } from './peers.js'
+import { tr, english } from './locale.js'
+import { traceHTML, attachTrace } from './submission.js'
+import { validateMail } from '../web/intake.mjs'
+import { coordinate, parseCoord } from './world-index.js'
+
+const $ = (id) => document.getElementById(id)
+export const hosted = !!$('community')
+export const community = hosted ? JSON.parse($('community').textContent) : []
+export const additions = community.map((w) => ({
+  ...w,
+  community: true,
+  author: w.author || '匿名致谢',
+  area: w.place,
+  kind: '共建作品',
+  platform: '共建作品',
+  cat: '城市与街区',
+  permission: '',
+  why: '',
+  pointId: 'pin-' + coordinate(w.lat, w.lon),
+}))
+
+const stateText = {
+  queued: '已收件，等待分配评审',
+  review: '同行评审中',
+  accepted: '已采纳，仅供整理',
+  published: '已上图',
+  declined: '本次未采纳',
+  withdrawn: '已撤回',
+}
+const makeKey = () =>
+  Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) => n.toString(16).padStart(2, '0')).join(
+    '',
+  )
+const validKey = (k) => /^[a-f0-9]{64}$/.test(k)
+async function post(action, data) {
+  let res
+  try {
+    res = await fetch('/api/' + action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+      signal: AbortSignal.timeout(22000),
+    })
+    if (res.ok) {
+      const value = await res.json()
+      if (/^JL-[A-F0-9]{8}$/.test(value.id) && Object.hasOwn(stateText, value.state)) return value
+    }
+  } catch {}
+  throw Error(
+    {
+      404: '找不到这份回执，请检查查询码。',
+      429: '投稿较多，请稍后再试。',
+      422: '请核对链接、坐标和署名，删除联系方式或敏感信息。',
+    }[res?.status] || '暂时无法确认结果，请用原查询码再查一次。',
+  )
+}
+export function webDesk({ body, display, link, title, esc, href, earth, root, byId, save }) {
+  function guide() {
+    display('read', '接力集')
+    body.innerHTML =
+      title('留下一笔') +
+      '<p>投稿不需要登录。你可以把自己的作品放上地图，也可以只给评审留一条线索。</p><div class="flow">' +
+      link('start', '提交作品', 'small-btn') +
+      link('write', '只提线索') +
+      link('review', '同行评审') +
+      link('track', '查询或撤回') +
+      '</div><hr><h3>什么会公开？</h3><p>勾选开放评审后，作品名、地点和链接会先出现在评审页。坐标与署名在通过后展示。说明和过程摘要只给维护者。</p><h3>谁来评审？</h3><p>大家都可以在网页评审。至少三人投票、两人熟悉题材，三分之二赞成后，维护者核对并发布。未开放的稿件只进行内部审核。</p><h3>想改动或撤回？</h3><p>保存好私密查询码。可以随时查进度、撤回后重新投稿。查询码请勿公开。</p><div class="flow">' +
+      link('track', '查询或撤回') +
+      link('about', '共建手册') +
+      '</div>'
+  }
+  function listing(w) {
+    display('read', '共建作品', 'earth/' + w.pointId)
+    body.innerHTML =
+      '<div class="overline">共建作品</div><h2 id="dt" data-verbatim>' +
+      esc(w.name) +
+      '</h2><p class="desc" data-verbatim>' +
+      esc(w.place) +
+      '</p><p><span>署名</span>　<span ' +
+      (w.author === '匿名致谢' ? '' : 'data-verbatim') +
+      '>' +
+      esc(w.author) +
+      '</span></p><div class="flow">' +
+      href(w.url, '打开作品') +
+      link('earth/' + w.pointId, '在地图查看', 'small-btn') +
+      '</div><hr><p class="muted">作品由投稿人提供，链接指向外部网站。素材权利由原作者保留。</p><div class="flow">' +
+      link('write/' + w.id, '接这一棒') +
+      link('correct/' + w.id, '纠错或撤下') +
+      '</div>'
+  }
+  function track(key = '', info = null, publicReview = false) {
+    display('read', '接力回执', 'collect')
+    body.innerHTML =
+      title(info ? '投稿回执' : '查询或撤回') +
+      '<form id="tracking"><label>私密查询码<input name="key" required autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" value="' +
+      esc(key) +
+      '"></label><p class="muted">持码人可以撤稿。请保存到私人位置，不要发在评论里。</p><button class="link" type="submit">查询进度</button></form><p class="error" id="problem" role="alert"></p><section id="progress" aria-live="polite"></section>'
+    const form = $('tracking'),
+      progress = $('progress'),
+      error = $('problem')
+    function draw(k, x) {
+      progress.innerHTML =
+        '<hr><div class="overline">' +
+        esc(x.id) +
+        '</div><h3 id="status">' +
+        stateText[x.state] +
+        '</h3>' +
+        (publicReview && ['queued', 'review'].includes(x.state)
+          ? '<div class="flow">' + link('review/' + x.id, '分享评审页') + '</div>'
+          : '') +
+        (x.onMap ? '<a class="small-btn" id="findPublished" href="/">在地图查看</a>' : '') +
+        (x.state === 'queued'
+          ? '<p>已保存到线上收件箱。每小时尝试分配评审，稍后可用查询码查看。</p>'
+          : '') +
+        '<div class="flow"><button class="small-btn" id="keepReceipt">保存私密回执</button>' +
+        (x.state !== 'withdrawn' ? '<button class="link" id="removePost">撤回投稿</button>' : '') +
+        '</div>' +
+        '<div id="warn" hidden><p>撤回会取消评审并从地图下架，已进入私有 Issue 的记录仍会保留。操作无法撤销。</p><div class="flow"><button class="accent" id="confirmRemove">确认撤回</button><button class="link" id="cancelRemove">取消</button></div></div>'
+      if (x.onMap)
+        $('findPublished').href =
+          '/?view=' + x.id + '&lang=' + (english() ? 'en' : 'zh') + '#work/' + x.id
+      $('keepReceipt').onclick = () =>
+        save(
+          x.id + '-private.txt',
+          'text/plain',
+          'Relay Atlas · ' +
+            x.id +
+            '\n' +
+            location.origin +
+            '/#track\n' +
+            tr('私密查询码') +
+            '\n' +
+            k +
+            '\n' +
+            tr('持码人可以撤稿。请保存到私人位置，不要发在评论里。'),
+        )
+      if ($('removePost'))
+        $('removePost').onclick = () => {
+          $('warn').hidden = false
+          $('warn').scrollIntoView({ block: 'nearest' })
+        }
+      $('cancelRemove').onclick = () => {
+        $('warn').hidden = true
+      }
+      $('confirmRemove').onclick = async (e) => {
+        const btn = e.currentTarget
+        btn.disabled = true
+        try {
+          const res = await post('withdraw', { key: k })
+          if (progress.isConnected) {
+            draw(k, res)
+            if (additions.some((w) => w.id === res.id)) location.replace('/?removed=1#track')
+          }
+        } catch (err) {
+          error.textContent = err.message
+          btn.disabled = false
+        }
+      }
+    }
+    form.elements.key.oninput = () => {
+      progress.innerHTML = ''
+      error.textContent = ''
+    }
+    form.onsubmit = async (e) => {
+      e.preventDefault()
+      const k = form.elements.key.value.trim()
+      if (!validKey(k)) {
+        error.textContent = '找不到这份回执，请检查查询码。'
+        return
+      }
+      error.textContent = ''
+      try {
+        const result = await post('check', { key: k })
+        if (progress.isConnected && form.elements.key.value.trim() === k) draw(k, result)
+      } catch (err) {
+        error.textContent = err.message
+      }
+    }
+    if (info) draw(key, info)
+    else if (new URLSearchParams(location.search).get('removed') === '1')
+      progress.textContent = '已撤回'
+  }
+  function propose(kind, id) {
+    const w = byId(id)
+    const c = id?.startsWith('@')
+      ? earth.point(id.slice(1))
+      : w
+        ? earth.forWork(w.id)
+        : earth.point(id)
+    display('entry', '投稿方式', 'collect')
+    const map = ['start', 'submit'].includes(kind)
+    body.innerHTML =
+      title('在线投稿') +
+      '<div class="flow intake-links"><span>无需登录</span>' +
+      link('track', '查询或撤回') +
+      '</div>' +
+      '<form id="sendGuest"><div class="modes"><button type="button" id="mapMode">提交作品</button><button type="button" id="privateMode">只提线索</button></div>' +
+      '<label>作品名或题目<input name="subject" required maxlength="52" value="' +
+      esc(w?.name || '') +
+      '"></label>' +
+      '<div id="pinFields"><label>公开地点<input name="place" maxlength="42" placeholder="输入城市名搜索，或写下地点" autocomplete="off" value="' +
+      esc(c && !c.free ? (english() && c.english ? c.english : c.name) : '') +
+      '"></label>' +
+      '<div class="pick-list" id="placesPick"></div><label>地图坐标<input name="pin" maxlength="50" autocomplete="off" value="' +
+      esc(c ? coordinate(c.lat, c.lon) : '') +
+      '" placeholder="纬度, 经度"></label><small>可用城市中心代替具体位置。请勿填写私人住址。</small></div>' +
+      '<label>作品链接<input name="source" type="url" maxlength="380" placeholder="https://" value="' +
+      esc(!map && w ? w.url : '') +
+      '"></label>' +
+      '<div id="creditFields" class="pair"><label>署名方式<select name="credit"><option value="用昵称署名">用昵称署名</option><option value="匿名致谢">匿名致谢</option></select></label><label id="nickBox">公开昵称<input name="nick" autocomplete="off" maxlength="24"></label></div>' +
+      '<label>给评审的说明<textarea name="note" required maxlength="400" placeholder="写下创作经过、年代、依据或需要核对的地方。"></textarea></label>' +
+      traceHTML +
+      '<p class="muted">说明与可选摘要仅发给网站及私有仓库评审。只提交有权分享的材料。</p>' +
+      '<input name="trap" hidden tabindex="-1" autocomplete="off">' +
+      '<div id="publicPreview"><h3>审核后公开的内容</h3><p id="previewCard" data-verbatim></p><label class="checkline"><input type="checkbox" name="consent"><span>我有权投稿，同意审核后在地图和署名簿公开以上内容。</span></label><label class="checkline"><input type="checkbox" name="peer"><span>允许大家先在网页评审。立即公开作品名、地点和链接，暂不显示署名与坐标。</span></label></div>' +
+      '<p id="privateText" class="muted">这条线索仅供评审，不在地图上展示。</p><p id="problem" class="error" role="alert"></p><div class="flow"><button type="submit" class="accent">送交评审</button>' +
+      link('collect', '投稿方式') +
+      '</div></form>'
+    const form = $('sendGuest'),
+      f = form.elements,
+      submit = form.querySelector('[type=submit]'),
+      attached = attachTrace(form)
+    let publicMode = map,
+      key = makeKey(),
+      lastAttempt = ''
+    const change = () => {
+      $('pinFields').hidden = $('creditFields').hidden = $('publicPreview').hidden = !publicMode
+      $('privateText').hidden = publicMode
+      $('mapMode').setAttribute('aria-pressed', String(publicMode))
+      $('privateMode').setAttribute('aria-pressed', String(!publicMode))
+      f.place.required = f.pin.required = f.source.required = f.consent.required = publicMode
+      f.peer.disabled = !publicMode
+      f.pin.disabled = f.place.disabled = f.consent.disabled = !publicMode
+      f.nick.required = publicMode && f.credit.value === '用昵称署名'
+      $('nickBox').hidden = !f.nick.required
+      const pt = parseCoord(f.pin.value)
+      $('previewCard').textContent = [
+        f.subject.value.trim(),
+        f.place.value.trim(),
+        pt ? pt.id : '',
+        f.source.value.trim(),
+        f.nick.required ? f.nick.value.trim() : tr('匿名致谢'),
+      ]
+        .filter(Boolean)
+        .join('\n')
+    }
+    function selectCity(p) {
+      f.place.value = (p.free ? f.place.value : english() && p.english ? p.english : p.name).slice(
+        0,
+        42,
+      )
+      f.pin.value = coordinate(p.lat, p.lon)
+      $('placesPick').replaceChildren()
+      f.peer.checked = f.consent.checked = false
+      change()
+    }
+    f.place.oninput = () => {
+      if (!c) f.pin.value = ''
+      const names = earth
+        .find(f.place.value)
+        .filter((p) => !p.w && !p.free)
+        .slice(0, 5)
+      const list = $('placesPick')
+      list.innerHTML = names
+        .map(
+          (p, i) =>
+            '<button type="button" data-n="' +
+            i +
+            '">' +
+            esc(english() && p.english ? p.english : p.name) +
+            ' · ' +
+            esc(p.code || '') +
+            '　' +
+            coordinate(p.lat, p.lon) +
+            '</button>',
+        )
+        .join('')
+      list
+        .querySelectorAll('button')
+        .forEach((b) => (b.onclick = () => selectCity(names[+b.dataset.n])))
+    }
+    f.pin.oninput = () => {
+      $('placesPick').replaceChildren()
+    }
+    form.oninput = (e) => {
+      if (['subject', 'place', 'pin', 'credit', 'nick', 'source'].includes(e.target.name))
+        f.peer.checked = f.consent.checked = false
+      change()
+    }
+    $('mapMode').onclick = () => {
+      publicMode = true
+      change()
+    }
+    $('privateMode').onclick = () => {
+      publicMode = false
+      f.peer.checked = f.consent.checked = false
+      change()
+    }
+    change()
+    form.addEventListener('update-language', change)
+    form.onsubmit = async (e) => {
+      e.preventDefault()
+      const button = submit
+      const pt = parseCoord(f.pin.value)
+      const value = {
+        submit: true,
+        trap: f.trap.value,
+        peer: publicMode && f.peer.checked,
+        device: publicMode && f.peer.checked ? peerDevice() : undefined,
+        consent: publicMode && f.consent.checked,
+        place: f.place.value,
+        point: publicMode && pt ? { lat: pt.lat, lon: pt.lon } : null,
+        entry: {
+          subject: f.subject.value,
+          note: f.note.value,
+          source: f.source.value,
+          nick: publicMode ? f.nick.value : '',
+          credit: publicMode ? f.credit.value : '先不公开',
+          role: publicMode ? '做模型' : kind === 'correct' ? '校对细节' : '补充记忆',
+          work: w?.id || '',
+          ...attached(),
+        },
+      }
+      if (value.peer && !value.device) {
+        $('problem').textContent = '请允许本站保存本机投票标识后再试。'
+        return
+      }
+      if (publicMode && !pt) {
+        $('problem').textContent = '请选择城市或填写有效的纬度、经度。'
+        return
+      }
+      try {
+        validateMail(value)
+      } catch {
+        $('problem').textContent = '请核对链接、坐标和署名，删除联系方式或敏感信息。'
+        return
+      }
+      const payload = JSON.stringify(value)
+      if (lastAttempt && payload !== lastAttempt) key = makeKey()
+      lastAttempt = payload
+      button.disabled = true
+      button.textContent = '正在送交…'
+      const error = $('problem')
+      try {
+        const res = await post('submit', { ...value, key })
+        if (!form.isConnected) return
+        history.replaceState(null, '', '#track')
+        track(key, res, value.peer)
+      } catch (err) {
+        error.textContent = err.message
+        if (err.message.startsWith('暂时')) error.textContent += ' ' + key
+        button.disabled = false
+        button.textContent = '送交评审'
+      }
+    }
+  }
+  return { guide, propose, listing, track }
+}

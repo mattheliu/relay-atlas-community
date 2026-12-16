@@ -1,0 +1,1171 @@
+.global-view #atlas {
+  background: radial-gradient(ellipse at 65% 46%, #e4eadf 0%, #f2efdf 42%, #f7f3e9 72%);
+}
+.global-view #contour {
+  opacity: 0.18;
+  mask-image: radial-gradient(ellipse at 20% 46%, transparent 20%, #000 72%);
+}
+.global-view nav {
+  gap: clamp(18px, 2.18vw, 48px);
+}
+#planet {
+  position: absolute;
+  inset: 0;
+}
+#globeview,
+#streets {
+  position: absolute;
+  left: 34%;
+  right: 3%;
+  top: 10%;
+  bottom: 10%;
+  isolation: isolate;
+  overflow: hidden;
+}
+#globeview {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+#globeview:active {
+  cursor: grabbing;
+}
+#globeview canvas,
+#orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#globeview canvas {
+  opacity: 0;
+  transition: opacity 0.32s;
+}
+#globeview.ready canvas {
+  opacity: 1;
+}
+#sphere-shadow,
+#limb {
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--diameter);
+  height: var(--diameter);
+  border-radius: 50%;
+}
+#sphere-shadow {
+  background: #a6beaf;
+  box-shadow:
+    0 24px 50px -15px #102c2a65,
+    4px 10px 12px #4e4c3228;
+}
+#limb {
+  width: calc(var(--diameter) * 1.1);
+  height: calc(var(--diameter) * 1.1);
+}
+#globeview.closer {
+  border-radius: 8px;
+  mask-image:
+    linear-gradient(to right, transparent, black 5%, black 95%, transparent),
+    linear-gradient(to bottom, transparent, black 5%, black 95%, transparent);
+  mask-composite: intersect;
+}
+.closer #limb,
+.closer #sphere-shadow {
+  opacity: 0;
+}
+#orbit {
+  z-index: 2;
+}
+.earthpoint {
+  display: block;
+  pointer-events: auto;
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  transition: none;
+  color: #122d26;
+}
+.earthpoint i {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 2px solid #fff9e8;
+  box-shadow:
+    0 1px 4px #18302955,
+    0 0 0 4px #9b3e2d35;
+  background: #cb4124;
+  border-radius: 50%;
+}
+.earthpoint i:before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+.earthpoint b,
+.earthpoint span {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+}
+.earthpoint b {
+  background: #fcf8e9f7;
+  font: 600 14px/1.1 var(--serif);
+  white-space: nowrap;
+  padding: 6px 9px;
+  box-shadow:
+    0 2px 9px #16333035,
+    0 0 0 0.75px #8a8765aa;
+  border-radius: 3px;
+  max-width: 115px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.earthpoint span {
+  transform-origin: left;
+  height: 1px;
+  background: #fffce2;
+  box-shadow: 0 0.5px 1px #16332777;
+  pointer-events: none;
+}
+.earthpoint em,
+#globe-overlap em {
+  font: italic 14px/1 Georgia;
+  margin-left: 6px;
+  color: var(--rust);
+}
+.earthpoint:is(:hover, :focus-visible, .chosen) {
+  z-index: 24 !important;
+}
+.earthpoint:is(:hover, :focus-visible, .chosen) b {
+  background: #1a332e;
+  color: #fff;
+}
+.earthpoint:is(:hover, :focus-visible, .chosen) em {
+  color: #ffca8e;
+}
+.earthpoint:is(:hover, :focus-visible, .chosen) i {
+  box-shadow:
+    0 0 0 6px #ffdb9b6b,
+    0 0 0 7px #fff6cb;
+}
+.earthpoint:has(b[hidden]):is(:hover, :focus-visible):after {
+  position: absolute;
+  content: attr(aria-label);
+  width: max-content;
+  background: #21382e;
+  bottom: 17px;
+  color: #fff;
+  font-size: 12px;
+  padding: 3px 8px;
+  left: -18px;
+}
+#globe-overlap {
+  position: absolute;
+  z-index: 9;
+  width: 180px;
+  max-height: 200px;
+  overflow: auto;
+  background: #fffaef;
+  padding: 9px 13px;
+  box-shadow: 0 4px 24px #182a2a44;
+  touch-action: pan-y;
+}
+#globe-overlap a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+}
+#globe-overlap button {
+  float: right;
+}
+#globe-overlap small {
+  display: block;
+  color: var(--dim);
+  padding-bottom: 6px;
+}
+#globe-error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  padding: 10px;
+}
+#planetpanel {
+  position: absolute;
+  left: calc(var(--x) + 0.5vw);
+  top: 49%;
+  transform: translateY(-50%);
+  width: 27%;
+  max-width: 555px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  z-index: 3;
+}
+#planetpanel .titling {
+  margin: clamp(18px, 3.1vh, 36px) 0 16px -0.6vw;
+}
+#planetpanel h1 {
+  font-size: clamp(58px, 8.1vw, 175px);
+}
+.earth-text {
+  font: 500 clamp(15px, 1.27vw, 24px) / 1.7 var(--serif);
+  letter-spacing: 0.085em;
+}
+.worldfind {
+  position: relative;
+  width: 97%;
+  margin-top: clamp(22px, 5vh, 54px);
+}
+.worldfind label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #787e6e;
+  padding: 9px 0;
+}
+.worldfind label:focus-within {
+  border-color: var(--rust);
+}
+.worldfind input {
+  flex: 1;
+  outline: 0;
+  min-width: 0;
+  font-size: 15px;
+}
+.worldfind input::placeholder {
+  color: #6d7062;
+}
+.worldfind button {
+  transform: none;
+}
+#worldmatches {
+  position: absolute;
+  z-index: 5;
+  left: -3%;
+  top: 100%;
+  width: 106%;
+  background: #faf8ee;
+  max-height: 27vh;
+  overflow: auto;
+  box-shadow: 0 8px 28px #392c191c;
+}
+#worldmatches p {
+  padding: 12px;
+  font-size: 14px;
+}
+.shortcut,
+.world-routes,
+.worldaction,
+.worldtools,
+.other-work,
+#motionhint {
+  display: flex;
+  align-items: center;
+}
+.shortcut {
+  gap: clamp(12px, 1.75vw, 32px);
+  margin-top: 13px;
+  color: #4b5348;
+  font-size: 13px;
+}
+.shortcut button {
+  position: relative;
+}
+.shortcut button + button:before {
+  position: absolute;
+  left: calc(clamp(12px, 1.75vw, 32px) * -0.5);
+  top: 48%;
+  width: 2px;
+  height: 2px;
+  border-radius: 100%;
+  content: '';
+  background: #a49879;
+}
+.world-routes,
+.worldaction {
+  gap: clamp(16px, 2vw, 32px);
+  margin-top: clamp(25px, 4.7vh, 55px);
+}
+.world-routes .geo-start,
+.worldaction .geo-start {
+  gap: 10px;
+  padding: 12px 19px;
+}
+.world-routes .geo-start .ic,
+.worldaction .geo-start .ic {
+  transform: none;
+  width: 17px;
+}
+.world-routes .geo-start i {
+  font: italic 16px Georgia;
+}
+.other-work {
+  font-size: 14px;
+  gap: 6px;
+  white-space: nowrap;
+}
+.other-work .ic {
+  width: 15px;
+}
+.worldtools,
+#motionhint {
+  position: absolute;
+  bottom: clamp(27px, 5.7vh, 61px);
+  gap: 23px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  left: var(--x);
+  z-index: 3;
+}
+#motionhint {
+  left: 65.5%;
+  color: #52594b;
+  gap: 9px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+#motionhint .ic {
+  width: 18px;
+}
+.pin-mode #planetpanel {
+  max-height: 74%;
+  overflow: auto;
+  padding: 2px 8px 5px 0;
+  display: block;
+}
+.worldback,
+.worldback a,
+.nearest {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.worldback {
+  justify-content: space-between;
+  color: var(--dim);
+  font-size: 13px;
+}
+#planetpanel h2 {
+  font: 500 clamp(30px, 3.65vw, 70px) / 1.25 var(--serif);
+  margin: 18px 0 3px;
+  overflow-wrap: anywhere;
+}
+.earth-coord,
+.nearest i {
+  font: italic 15px Georgia;
+  color: #6d735c;
+}
+.worldaction {
+  margin: 24px 0 12px;
+}
+.worldnote,
+.empty-here {
+  font-size: 13px;
+  color: var(--dim);
+  margin: 10px 0 18px;
+}
+.empty-here {
+  border-top: 1px solid var(--line);
+  padding: 15px 0 0;
+  font: 16px var(--serif);
+  color: var(--ink);
+}
+.nearest {
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 14px;
+}
+.nearest i {
+  font-size: 13px;
+}
+.earth-work {
+  display: block;
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding: 12px 24px 11px 1px;
+}
+.earth-work strong {
+  display: block;
+  font: 600 16px/1.45 var(--serif);
+}
+.earth-work small {
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+.earth-work .ic {
+  position: absolute;
+  right: 1px;
+  top: 16px;
+  width: 16px;
+}
+.local-map {
+  font-size: 13px;
+  color: var(--rust);
+}
+.pin-mode .worldfind {
+  margin-top: 18px;
+}
+.pin-mode #worldmatches {
+  position: static;
+  width: 100%;
+  box-shadow: none;
+}
+.foreign > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #91462c;
+  margin: 0 0 16px;
+}
+.foreign > div .ic {
+  width: 14px;
+  transform: none;
+}
+.foreign > div .link .ic {
+  transform: none;
+}
+.street-mode #motionhint {
+  display: none;
+}
+#streets {
+  top: 12%;
+  bottom: 12%;
+  background: #dfe6d9;
+  overflow: hidden;
+  border: 1px solid #c4c9b6;
+  border-radius: 7px;
+}
+#streetmap {
+  position: absolute;
+  inset: 0;
+}
+.street-top,
+.street-bottom,
+.attribution {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #1e352f;
+  background: #fdf8ebf5;
+  border-radius: 3px;
+  box-shadow: 0 2px 10px #2c3b3022;
+  font-size: 13px;
+  padding: 8px 14px;
+  z-index: 3;
+}
+.street-top {
+  top: 14px;
+  left: 14px;
+}
+.street-bottom {
+  bottom: 27px;
+  left: 14px;
+}
+.street-bottom a:last-child {
+  color: #ac381d;
+}
+#crossplace {
+  font: italic 15px Georgia;
+}
+.attribution {
+  bottom: 0;
+  right: 0;
+  font:
+    11px/1.4 Arial,
+    sans-serif;
+  padding: 3px 6px;
+  gap: 4px;
+}
+.map-cross {
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 1px white);
+}
+.map-cross:before,
+.map-cross:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  background: #94280f;
+  width: 18px;
+  height: 2px;
+}
+.map-cross:after {
+  transform: rotate(90deg);
+}
+#mapstate {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff9ecde;
+  font-size: 14px;
+  padding: 8px;
+  pointer-events: none;
+  max-width: 90%;
+  width: max-content;
+}
+@media (max-width: 1100px) {
+  .global-view nav {
+    gap: 17px;
+    font-size: 13px;
+  }
+  .global-view .brand {
+    font-size: 19px;
+    gap: 5px;
+  }
+  .global-view .mark {
+    width: 31px;
+  }
+  .world-routes .geo-start,
+  .worldaction .geo-start {
+    font-size: 13px;
+    padding: 10px 14px;
+    gap: 6px;
+  }
+  .other-work,
+  .shortcut {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .shortcut {
+    gap: 16px;
+  }
+  .earth-text {
+    letter-spacing: 0.025em;
+  }
+}
+@media (max-width: 920px) {
+  .global-view nav {
+    gap: 13px;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .global-view nav a:before {
+    left: -8px;
+    width: 4px;
+    height: 4px;
+  }
+  .global-view .new {
+    font-size: 12px;
+    gap: 6px;
+    padding: 8px 11px;
+  }
+  .world-routes .geo-start,
+  .worldaction .geo-start {
+    padding: 9px 11px;
+  }
+  .world-routes,
+  .worldaction {
+    gap: 10px;
+  }
+  #motionhint {
+    left: 58%;
+  }
+  .world-routes .geo-start .ic {
+    display: none;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 23/25) {
+  #planetpanel {
+    width: 90%;
+    max-width: 520px;
+    top: calc(71px + env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    align-items: center;
+    pointer-events: none;
+  }
+  #planetpanel > * {
+    pointer-events: auto;
+  }
+  #planetpanel .geo-over {
+    display: none;
+  }
+  #planetpanel .titling {
+    margin: 0;
+  }
+  #planetpanel h1 {
+    font-size: min(16vw, 8.1vh);
+  }
+  .earth-text {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-top: 4px;
+  }
+  .worldfind {
+    margin: 9px auto 0;
+    width: 94%;
+    max-width: 390px;
+  }
+  .worldfind label {
+    padding: 6px 0;
+  }
+  .worldfind input {
+    font-size: 16px;
+  }
+  .worldfind label .ic {
+    width: 18px;
+  }
+  #worldmatches {
+    text-align: left;
+    max-height: 38vh;
+  }
+  .shortcut {
+    margin-top: 9px;
+    gap: 23px;
+  }
+  #globeview {
+    top: 30.6%;
+    bottom: 16.4%;
+    left: 1%;
+    right: 1%;
+  }
+  .earthpoint b {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  .earthpoint em {
+    font-size: 12px;
+    margin-left: 4px;
+  }
+  .earthpoint i {
+    inset: 1px;
+  }
+  .world-routes {
+    position: fixed;
+    top: calc(84.5dvh - 71px);
+    margin: 0;
+    justify-content: center;
+    gap: 24px;
+  }
+  .world-routes .geo-start,
+  .worldaction .geo-start {
+    font-size: 13px;
+    padding: 9px 14px;
+    gap: 9px;
+  }
+  .world-routes .geo-start .ic {
+    display: block;
+  }
+  .other-work {
+    font-size: 13px;
+  }
+  .worldtools {
+    bottom: calc(4.1vh + env(safe-area-inset-bottom));
+    gap: 13px;
+    font-size: 12px;
+  }
+  #motionhint {
+    display: none;
+  }
+  #planet.pin-mode #globeview,
+  #streets {
+    top: 8.5%;
+    height: 39%;
+    bottom: auto;
+    left: 1%;
+    right: 1%;
+  }
+  .pin-mode #planetpanel {
+    top: 48%;
+    height: 42.1%;
+    left: 0;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    pointer-events: auto;
+    padding: 12px 6% 6px;
+    text-align: left;
+    background: var(--paper);
+    box-shadow: 0 -5px 20px #292b2114;
+  }
+  .pin-mode #planetpanel h2 {
+    margin: 7px 0 2px;
+    font-size: 30px;
+  }
+  .worldback {
+    font-size: 12px;
+  }
+  .earth-coord {
+    font-size: 13px;
+  }
+  .worldaction {
+    margin: 10px 0 8px;
+    gap: 20px;
+  }
+  .worldnote {
+    font-size: 12px;
+    margin: 7px 0;
+  }
+  .earth-work {
+    padding: 8px 20px 7px 0;
+  }
+  .earth-work strong {
+    font-size: 15px;
+  }
+  .pin-mode .worldfind {
+    width: 100%;
+  }
+  .street-top,
+  .street-bottom {
+    font-size: 12px;
+    gap: 8px;
+    padding: 5px 8px;
+    left: 6px;
+  }
+  .street-top {
+    top: 6px;
+  }
+  .street-bottom {
+    bottom: 21px;
+  }
+  #crossplace {
+    font-size: 12px;
+  }
+  .attribution {
+    font-size: 9px;
+    padding: 2px 3px;
+  }
+}
+@media (max-height: 740px) and (max-width: 760px) {
+  #planetpanel {
+    top: 59px;
+  }
+  .earth-text {
+    display: none;
+  }
+  .world-routes {
+    top: calc(83dvh - 59px);
+  }
+  #globeview {
+    top: 31%;
+    bottom: 18%;
+  }
+  .worldfind {
+    margin-top: 3px;
+  }
+  .shortcut {
+    margin-top: 6px;
+  }
+  .worldtools {
+    bottom: 26px;
+  }
+}
+@media (max-height: 615px) and (max-width: 760px) {
+  #planetpanel h1 {
+    font-size: 39px;
+  }
+  .worldfind label {
+    padding: 3px 0;
+  }
+  .world-routes {
+    top: calc(82dvh - 59px);
+  }
+  .shortcut {
+    font-size: 11px;
+  }
+  .world-routes .geo-start {
+    padding: 6px 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #globeview canvas {
+    transition: none;
+  }
+}
+
+.worldback .ic,
+#streetback .ic {
+  transform: rotate(180deg);
+}
+.global-view #globeview.closer {
+  clip-path: inset(0 round 6px);
+}
+@media (min-width: 761px) and (min-aspect-ratio: 23/25) {
+  #globeview.closer {
+    top: max(11.7%, 82px);
+    bottom: max(11.7%, 75px);
+  }
+  #streets {
+    top: max(12%, 83px);
+    bottom: max(12%, 72px);
+  }
+}
+
+.flatjump .ic {
+  width: 14px;
+  height: 14px;
+}
+.flat-mode .flatjump {
+  color: var(--rust);
+}
+.flat-mode .worldnote {
+  font-size: 15px;
+  line-height: 1.9;
+  margin-top: 18px;
+}
+.flat-mode .nearest {
+  margin: 24px 0 5px;
+  color: #933d29;
+}
+.flat-mode #worldmatches {
+  position: static;
+}
+@media (max-width: 760px), (max-aspect-ratio: 23/25) {
+  .global-view .worldtools {
+    gap: 12px;
+    left: 4.25vw;
+  }
+  .global-view .worldtools a {
+    font-size: 12px;
+  }
+  .flatjump .ic {
+    display: none;
+  }
+  .flat-mode .worldnote {
+    font-size: 13px;
+    margin: 10px 0;
+    line-height: 1.6;
+  }
+  .flat-mode .nearest {
+    margin: 12px 0;
+  }
+}
+@media (max-width: 365px) {
+  .global-view .worldtools {
+    gap: 8px;
+  }
+  .global-view .worldtools a {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .global-view .adjust {
+    gap: 4px;
+  }
+}
+[data-language] {
+  font: 500 13px/1.4 var(--serif);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--rust);
+  padding: 4px 0;
+  letter-spacing: 0.04em;
+}
+.tools [data-language] {
+  margin-right: 18px;
+}
+#bar [data-language] {
+  margin-left: auto;
+  margin-right: 18px;
+}
+html[lang='zh-CN'] #body .source-title {
+  display: none;
+}
+#body .source-title {
+  font: 15px var(--serif);
+  color: var(--dim);
+  margin: 8px 0;
+}
+:lang(en) body {
+  --serif: Georgia, 'Times New Roman', serif;
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+html[lang='en'] nav {
+  gap: clamp(18px, 2vw, 36px);
+  letter-spacing: 0;
+  font-size: 14px;
+}
+html[lang='en'] #planetpanel h1,
+html[lang='en'] .titling h1 {
+  font: italic 500 clamp(45px, 5.7vw, 108px) / 1.02 Georgia;
+  letter-spacing: -0.064em;
+  white-space: nowrap;
+}
+html[lang='en'] #planetpanel .geo-over,
+html[lang='en'] #geopanel .geo-over {
+  letter-spacing: 0.085em;
+  font-size: 12px;
+  text-transform: uppercase;
+  gap: 10px;
+}
+html[lang='en'] .earth-text,
+html[lang='en'] .atlas-caption {
+  letter-spacing: 0;
+  font: italic clamp(16px, 1.38vw, 25px) / 1.35 Georgia;
+  white-space: normal;
+}
+html[lang='en'] .other-work,
+html[lang='en'] .new {
+  letter-spacing: 0;
+}
+html[lang='en'] .shortcut {
+  gap: clamp(14px, 1.3vw, 24px);
+  white-space: nowrap;
+}
+html[lang='en'] .shortcut button + button:before {
+  display: none;
+}
+html[lang='en'] .worldtools {
+  letter-spacing: 0;
+  gap: 18px;
+}
+html[lang='en'] #motionhint {
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+html[lang='en'] .geo-summary {
+  letter-spacing: 0;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+html[lang='en'] .earthpoint b {
+  font-size: 13px;
+  max-width: 140px;
+  padding: 6px 7px;
+}
+html[lang='en'] .pin {
+  font-size: 16px;
+  gap: 5px;
+  letter-spacing: 0;
+}
+html[lang='en'] .map-caption {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+html[lang='en'] .geo-routes {
+  gap: 14px;
+}
+html[lang='en'] #body h2.big {
+  font: italic 54px/1.18 Georgia;
+}
+html[lang='en'] #body h2 {
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+html[lang='en'] #body .row {
+  flex-wrap: wrap;
+}
+html[lang='en'] .geo-browse,
+html[lang='en'] .geo-start {
+  letter-spacing: 0;
+}
+html[lang='en'] #body .record strong {
+  font: 600 16px/1.34 var(--serif);
+}
+html[lang='en'] #body .record small {
+  white-space: normal;
+}
+html[lang='en'] .cover p {
+  letter-spacing: 0;
+  font-style: italic;
+}
+html[lang='en'] .cover h1 {
+  font-size: 5vw;
+}
+html[lang='en'] #body .attach summary {
+  line-height: 1.45;
+}
+html[lang='en'] #body .take-route p {
+  line-height: 1.55;
+}
+html[lang='en'] #body .take-route h3 {
+  font-size: 20px;
+}
+@media (min-width: 761px) and (max-width: 1130px) and (min-aspect-ratio: 23/25) {
+  html[lang='en'] nav {
+    font-size: 12px;
+    gap: 13px;
+  }
+  html[lang='en'] nav a:before {
+    left: -9px;
+    width: 4px;
+    height: 4px;
+  }
+  html[lang='en'] .brand {
+    font-size: 17px;
+    gap: 4px;
+  }
+  html[lang='en'] .mark {
+    width: 26px;
+  }
+  html[lang='en'] .shortcut {
+    gap: 10px;
+    font-size: 11px;
+  }
+  html[lang='en'] .tools [data-language] {
+    margin-right: 9px;
+  }
+  html[lang='en'] .new {
+    padding: 9px 13px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  html[lang='en'] .geo-start .ic {
+    display: none;
+  }
+  html[lang='en'] .geo-start {
+    white-space: nowrap;
+  }
+  html[lang='en'] .world-routes,
+  html[lang='en'] .worldaction {
+    gap: 10px;
+  }
+  html[lang='en'] .world-routes .geo-start,
+  html[lang='en'] .worldaction .geo-start {
+    padding: 9px 12px;
+  }
+  html[lang='en'] #worldq {
+    font-size: 13px;
+  }
+  html[lang='en'] .worldfind label {
+    gap: 6px;
+  }
+  html[lang='en'] #motionhint {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 23/25) {
+  .tools [data-language] {
+    margin: 0 2px;
+    font-size: 12px;
+  }
+  html[lang='en'] .tools {
+    gap: 11px;
+  }
+  html[lang='en'] #planetpanel h1,
+  html[lang='en'] .titling h1 {
+    font-size: min(12vw, 6.4vh);
+  }
+  html[lang='en'] #planetpanel .titling {
+    margin-top: 3px;
+  }
+  html[lang='en'] .worldtools {
+    gap: 11px;
+  }
+  html[lang='en'] .earth-text {
+    font-size: 15px;
+  }
+  html[lang='en'] .shortcut {
+    gap: 16px;
+  }
+  html[lang='en'] .pin {
+    font-size: 13px;
+    gap: 4px;
+    padding: 4px 8px;
+  }
+  html[lang='en'] .earthpoint b,
+  html[lang='en'] .map-caption {
+    font-size: 11px;
+    padding: 4px 5px;
+  }
+  html[lang='en'] .geo-toolbar {
+    gap: 13px;
+  }
+  html[lang='en'] .geo-toolbar a {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  html[lang='en'] .street-bottom {
+    gap: 9px;
+    font-size: 11px;
+  }
+  html[lang='en'] .cover .issue {
+    letter-spacing: 0.04em;
+  }
+  html[lang='en'] .cover .issue span {
+    display: none;
+  }
+  html[lang='en'] .new {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+  html[lang='en'] .issue {
+    font-size: 12px;
+  }
+  html[lang='en'] .cover p {
+    font-size: 14px;
+  }
+  html[lang='en'] .cover .titling {
+    margin: 5px 0;
+  }
+  html[lang='en'] .earth-coord {
+    font-size: 12px;
+  }
+  html[lang='en'] .geo-summary {
+    gap: 8px;
+    white-space: nowrap;
+  }
+  html[lang='en'] .atlas-caption {
+    font-size: 14px;
+  }
+  html[lang='en'] .worldtools a {
+    font-size: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .tools {
+    gap: 7px;
+  }
+  .brand,
+  .global-view .brand {
+    font-size: 16px;
+    gap: 4px;
+  }
+  .tools .new {
+    gap: 5px;
+    padding: 7px 10px;
+  }
+  html[lang='en'] .global-view .worldtools {
+    gap: 8px;
+  }
+  html[lang='en'] .global-view .worldtools a {
+    font-size: 10px;
+  }
+  html[lang='en'] #motionhint {
+    display: none;
+  }
+}
+@media (max-width: 385px) {
+  header .brand span {
+    white-space: nowrap;
+  }
+  header .brand .mark {
+    width: 23px;
+  }
+  header .brand {
+    flex-shrink: 0;
+  }
+  html[lang='en'] header .tools {
+    gap: 7px;
+  }
+  html[lang='en'] header .new {
+    padding: 7px 10px;
+    gap: 5px;
+  }
+}
+html[lang='en'] .earth-text {
+  text-wrap: balance;
+}

@@ -1,0 +1,47 @@
+[
+  [
+    "长沙 · 西园北里",
+    "https://github.com/zhanglunet/gpt-6-3-playground/tree/main/video/002-xiyuan-beili",
+    "有居民回忆与多轮改稿记录。工程所在仓库写 GPT-6.3，未在本条单独找到明确的 Astra 标注。优先问版本。"
+  ],
+  [
+    "耒阳 · 通往附小的小路",
+    "https://github.com/zhanglunet/gpt-6-3-playground/tree/main/video/003-leiyang",
+    "口述和地图对照有参考价值，具体场景使用的模型全称待确认。"
+  ],
+  [
+    "圆明园 · 上下天光",
+    "https://github.com/zhanglunet/gpt-6-3-playground/tree/main/video/006-shangxia",
+    "可见 Blender 工程。站点名含 Astra，单项制作记录仍需核对版本。"
+  ],
+  [
+    "西安交通大学 · 校园雪景",
+    "https://www.bilibili.com/video/BV1u7UMzCELy/",
+    "原帖写 GPT-6.3，未查到明确的 Astra 标注。"
+  ],
+  [
+    "华南理工大学 · 三校区",
+    "https://www.bilibili.com/video/BV1oWyNzTEnP/",
+    "本条只写 GPT 6.3 Ultra，同一作者另有已明确 Astra 的作品，两个工程不能直接等同。"
+  ],
+  [
+    "泉州一中 · 风过一峰",
+    "https://www.bilibili.com/video/BV1axUNz6Erp/",
+    "标题写 Astra，未找到 6.3 字段。已追溯到 Xuefu_Film 工程。"
+  ],
+  [
+    "东莞中学 · 校友协作流程",
+    "https://github.com/subtitleOra/dgzx-team",
+    "协作指南建议有权限者选择 GPT-6.3 Astra，不能证明模型本身由该版本制作。"
+  ],
+  [
+    "南京大学 · 仙林",
+    "https://github.com/super-xinz/nju-xianlin-campus-3d",
+    "README 写 GPT-6 Astra，早于本轮版本。除非有新版本依据，否则不计入。"
+  ],
+  [
+    "宝鸡 · 渭水光影",
+    "",
+    "共建提名。已有本地宝鸡原型，本次未找到同时满足版本与公开原帖标准的宝鸡外部工程。欢迎补链。"
+  ]
+]

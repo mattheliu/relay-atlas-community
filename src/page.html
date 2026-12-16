@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ed">
+<title>接力集 · 全民建模计划</title>
+<meta name="description" content="在地球上找一座城，走进街区，逛世界各地的三维作品、找原作者，或发起一次创作接力。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ce4325' d='m1 10 15-8 15 8-15 8zm0 10 5-3 10 5 10-5 5 3-15 9z'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+ <symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+ <symbol id="spin" viewBox="0 0 24 24"><path d="M5 16c-2-1-4-2-4-4 0-3 5-5 11-5s11 2 11 5-5 5-11 5H9m3-3-3 3 3 3"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+ <symbol id="dice" viewBox="0 0 24 24"><g transform="rotate(-14 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.7 8h.6m7.4 0h.6m-4.6 4h.6m-4.6 4h.6m7.4 0h.6" stroke-linecap="round" stroke-width="2.45"/></g></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h14M8 12h14M8 19h14M2 5h2M2 12h2M2 19h2"/></symbol>
+</svg>
+<main id="atlas">
+ <svg id="contour" aria-hidden="true" viewBox="0 0 1550 900" preserveAspectRatio="xMidYMid slice"></svg>
+ <header>
+   <a href="#earth" class="brand" aria-label="接力集，回到地图"><svg viewBox="0 0 48 40" class="mark" aria-hidden="true"><path d="M1 25 15 7h11L12 25l9 9H10zm46-10L33 33H22l14-18-9-9h11z"/><path d="m13 27 17-21 5 6-17 21z"/></svg><span>Relay Atlas</span></a>
+   <nav aria-label="主导航"><a href="#earth" aria-current="page">地球</a><a href="#china">中国地图</a><a href="#map">主题岛</a><a href="#index">作品录<sup class="total"></sup></a><a href="#people">署名簿</a><a href="#collect">投稿方式</a></nav>
+   <div class="tools"><button type="button" data-language aria-label="切换语言 / Switch language">EN</button><a href="#start" class="new">发起接力 <svg class="ic"><use href="#up"/></svg></a><a href="#menu" class="mobile-menu" aria-label="导航菜单"><svg class="ic"><use href="#menu"/></svg></a></div>
+ </header>
+ <section id="planet" hidden aria-label="全球作品地图">
+  <section id="globeview" aria-label="地球，拖动旋转，点击任意位置选点">
+   <div id="sphere-shadow"></div>
+   <svg id="limb" viewBox="-550 -550 1100 1100" aria-hidden="true"></svg>
+   <canvas id="sphere"></canvas>
+   <div id="orbit"></div>
+   <div id="globe-error" hidden>地球图层不可用，请用搜索或地点目录浏览。</div>
+   <div id="globe-overlap" hidden></div>
+  </section>
+  <section id="streets" hidden aria-label="联网街道图">
+    <div id="streetmap"></div><span class="map-cross" aria-hidden="true"></span>
+    <div class="street-top"><a id="streetback" href="#earth">地球</a><button id="tilt">俯视</button><a id="openstreet" target="_blank" rel="noreferrer">原地图 ↗</a></div>
+    <span id="mapstate" role="status"></span>
+    <div class="street-bottom"><span id="crossplace"></span><a id="markhere">在地球上看</a><a id="makehere">在这里发起 ↗</a></div>
+    <div class="attribution"><a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a></div>
+  </section>
+  <article id="planetpanel"></article>
+  <div class="worldtools"><a class="flatjump" href="#streets/world">平面地图 <svg class="ic"><use href="#up"/></svg></a><a href="#destinations">地点目录</a><a href="#earthinfo">地图说明</a></div>
+  <div id="motionhint"><svg class="ic"><use href="#spin"/></svg><span>拖动旋转　点选任意地点</span></div>
+ </section>
+ <section id="china" aria-label="中国作品地图" hidden>
+  <div id="geopanel"></div>
+  <div id="geoview">
+   <svg id="country" role="group" aria-label="中国地形与作品分布" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 686" preserveAspectRatio="xMidYMid meet"></svg>
+   <div id="dots"></div><div id="province-tip"></div>
+  </div>
+  <div class="geo-toolbar"><a href="#map" class="island-switch">主题岛 <svg class="ic"><use href="#up"/></svg></a><a href="#locations">分省目录</a><a href="#geoinfo" class="map-info">底图说明</a></div>
+ </section>
+ <div id="stage">
+   <img alt="" id="poster" src="PREVIEW">
+   <canvas id="world" aria-label="可以旋转的三维场景地图，使用下方片区按钮查看作品"></canvas>
+   <div id="pins" aria-label="按片区浏览"></div>
+ </div>
+ <div class="cover">
+  <div class="issue"><span></span>全民建模计划<span></span><i>卷一</i></div>
+  <div class="titling"><h1>接力集</h1><em class="seal">共<br>建</em></div>
+  <p>从一所学校，到一座想象中的城。<br>看看谁已经动手，哪儿还缺一笔。</p>
+  <div class="actions"><a href="#index" class="accent">浏览作品 <svg class="ic"><use href="#arrow"/></svg></a><button id="random"><svg class="ic"><use href="#dice"/></svg>随机逛逛</button></div>
+ </div>
+ <div class="compass" aria-hidden="true"><svg viewBox="0 0 84 92" fill="none"><g transform="translate(42 51)" stroke="currentColor" stroke-width=".75"><circle r="29"/><circle r="34" stroke-dasharray="1 5.674" stroke-width="3"/><path d="M0-39V39M-39 0h78M-22 22l44-44M22 22l-44-44"/><g id="needle"><path d="M0-31-6 0H6Z" stroke="none" fill="#c43e24"/><path d="M0 31-6 0H6Z" stroke="none" fill="#272d27"/><circle r="3" fill="#faf8ef"/></g></g><text x="42" y="10" font-size="13" text-anchor="middle" fill="currentColor" font-family="Georgia">N</text></svg></div>
+ <footer>
+   <div class="edition"><a id="districts" class="link" href="#places"><svg class="ic"><use href="#list"/></svg>按地域找</a><span class="fine"></span><span>五个片区　<span class="total"></span> 组作品</span></div>
+   <div class="hints"><svg class="ic"><use href="#spin"/></svg><span id="helper">拖动旋转　滚轮缩放</span></div>
+   <div class="adjust">
+    <button id="sound" aria-label="开启声音" title="环境声" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button>
+    <button id="reset" aria-label="复位地图" title="复位地图"><svg class="ic"><use href="#aim"/></svg></button>
+    <button id="smaller" aria-label="缩小" title="缩小"><svg class="ic"><use href="#minus"/></svg></button>
+    <button id="larger" aria-label="放大" title="放大"><svg class="ic"><use href="#plus"/></svg></button>
+   </div>
+ </footer>
+</main>
+<dialog id="panel" aria-labelledby="dt"><div id="bar"></div><div id="body"></div></dialog>
+<div id="msg" role="status"></div>
+<noscript>请在浏览器启用 JavaScript 查看互动图鉴。</noscript>
+<!--COMMUNITY-->
+<script id="towns" type="text/plain">TOWN_DATA</script>
+<script>/*LIBRARY*/</script>
+<script>/*JS*/</script>
+<!--LICENSES-->
+</body></html>

@@ -1,5 +1,4 @@
-import { english } from './locale.js'
-import { packet, origin, remoteIssue, validId } from '../skills/relay-atlas-submit/scripts/packet.mjs'
+import { packet, origin, validId } from '../skills/relay-atlas-submit/scripts/packet.mjs'
 import { describeTrace, summarize, maxBytes } from '../skills/relay-atlas-submit/scripts/trace.mjs'
 const $ = (id) => document.getElementById(id)
 export function intake({ display, body, link, href, icon, load }) {
@@ -15,13 +14,9 @@ export function intake({ display, body, link, href, icon, load }) {
     '<section class="take-route"><i>02</i><div><h3>交给 Codex 整理</h3><p>安装投稿 Skill 后，把作品链接和你的说明发给 Codex。默认先在本地预览，过程摘要自愿附加。</p>' +
     '<blockquote>用 $relay-atlas-submit 整理我的校园作品。先给我看接力单，暂不上传。</blockquote><div class="flow">' +
     href(origin + '/tree/main/skills/relay-atlas-submit', '查看 Skill') +
-    href(origin + '/blob/main/docs/submit.md', '安装与示例') +
+    href(origin + '/blob/main/skills/relay-atlas-submit/README.md', '安装与示例') +
     '</div></div></section>' +
-    '<section class="take-route"><i>03</i><div><h3>仓库成员直接投稿</h3><p>仓库成员能看到你的 GitHub 账号和正文。只贴愿意共享的内容，原始会话、私有日志和未授权附件请留在本机。</p><div class="flow">' +
-    href(origin + '/issues/new/choose', '新建 Issue') +
-    href(origin, '打开私有仓库') +
-    link('about', '共建手册') +
-    '</div></div></section>'
+    link('open', '开源共建')
   const input = $('loadTicket')
   input.onchange = async () => {
     const f = input.files[0]
@@ -92,38 +87,4 @@ export function attachTrace(form) {
   }
   $('dropTrace').onclick = reset
   return () => (attached ? { trace: attached } : {})
-}
-export function githubPanel(ticket, esc, href) {
-  let issue
-  try {
-    issue = remoteIssue(ticket, english())
-  } catch (e) {
-    return '<p class="error">暂不适合提交到 GitHub。' + esc(e.message) + '</p>'
-  }
-  return (
-    '<details class="attach ghdrop"><summary>提交到 GitHub <small>仅限仓库成员</small></summary>' +
-    '<p class="muted">核对下面的内容，复制后粘贴到新 Issue 的正文，最后在 GitHub 点击创建。成员会看到账号和完整正文。请勿贴入原始会话。已有编号请先查重。</p>' +
-    '<textarea class="copybox" rows="7" aria-label="待提交的 Issue 正文" id="issueBody" readonly>' +
-    esc(issue.body) +
-    '</textarea><div class="flow"><button type="button" id="copyIssue" class="link">复制正文</button>' +
-    href(origin + '/issues/new?title=' + encodeURIComponent(issue.title), '打开 GitHub') +
-    href(origin + '/issues?q=' + ticket.id, '查找编号') +
-    '</div><p class="muted" id="copyStatus" role="status"></p></details>'
-  )
-}
-export function bindIssue() {
-  const b = $('copyIssue')
-  if (!b) return
-  const contents = $('issueBody'),
-    out = $('copyStatus')
-  b.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(contents.value)
-      out.textContent = '正文已复制。请粘贴到新 Issue 并提交。'
-    } catch {
-      contents.focus()
-      contents.select()
-      out.textContent = '已选中正文，请手动复制。'
-    }
-  }
 }

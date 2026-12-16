@@ -722,5 +722,18 @@
   "投票后显示统计。理由仅供维护者核查并同步到私有仓库。同一浏览器每件作品一票，开放期间可改票或撤票。": "Results appear after voting. Reasons go to maintainers in the private repository. One vote per browser and entry. Edit or remove your vote while review is open.",
   "保存修改": "Save changes",
   "提交评审": "Submit review",
-  "跳过这件": "Skip this entry"
+  "跳过这件": "Skip this entry",
+  "开源共建": "Open source",
+  "记得校门朝哪边开？这样的细节，也能帮人把一所学校搭得更像。": "Remember which way the school gate faced? That detail can help someone rebuild a familiar place.",
+  "放一件作品上地图": "Put a work on the map",
+  "贴上原作链接，选好地点和署名。无需账号。": "Share a link, pick a place and choose your credit. No account needed.",
+  "帮忙看一看": "Review a place",
+  "找一处熟悉的地方，写下依据，再投一票。": "Choose a place you know, explain what you saw and vote.",
+  "一起做网站 · GitHub": "Build the site on GitHub",
+  "看源码，提改进，或从修正一个地名开始。": "Read the code, suggest a change or fix a place name.",
+  "用 AI 整理投稿": "Draft with AI",
+  "安装投稿 Skill，先在本地预览。原始对话留在本机。": "Install the skill to preview a draft locally. Original chats stay on your device.",
+  "贡献指南": "Contributing",
+  "公开讨论": "Public issues",
+  "GitHub 讨论对所有人可见。私密线索请走网页投稿，别贴回执或会话记录。": "GitHub issues are public. Use the website for private notes. Keep receipts and chat logs to yourself."
 }

@@ -65,6 +65,7 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
       link('write', '只提线索') +
       link('review', '同行评审') +
       link('track', '查询或撤回') +
+      link('open', '开源共建') +
       '</div><hr><h3>什么会公开？</h3><p>勾选开放评审后，作品名、地点和链接会先出现在评审页。坐标与署名在通过后展示。说明和过程摘要只给维护者。</p><h3>谁来评审？</h3><p>大家都可以在网页评审。至少三人投票、两人熟悉题材，三分之二赞成后，维护者核对并发布。未开放的稿件只进行内部审核。</p><h3>想改动或撤回？</h3><p>保存好私密查询码。可以随时查进度、撤回后重新投稿。查询码请勿公开。</p><div class="flow">' +
       link('track', '查询或撤回') +
       link('about', '共建手册') +

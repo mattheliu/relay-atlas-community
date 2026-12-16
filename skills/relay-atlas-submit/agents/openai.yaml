@@ -1,0 +1,4 @@
+interface:
+  display_name: "接力集投稿 · Relay Atlas"
+  short_description: "在本机整理一份作品草稿，可选工具统计 · Draft a local contribution"
+  default_prompt: "用 $relay-atlas-submit 整理我的作品，先预览，不上传。 / Prepare a local draft only."

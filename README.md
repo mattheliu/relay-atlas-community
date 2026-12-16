@@ -1,28 +1,45 @@
 # 接力集 · Relay Atlas
 
-[地图 Map](https://relay-atlas.leonliuzx.chatgpt.site/) · [投稿 Submit](https://relay-atlas.leonliuzx.chatgpt.site/#start) · [同行评审 Review](https://relay-atlas.leonliuzx.chatgpt.site/#review)
+[打开地图](https://relay-atlas.leonliuzx.chatgpt.site/) · [放一件作品](https://relay-atlas.leonliuzx.chatgpt.site/#start) · [帮忙校对](https://relay-atlas.leonliuzx.chatgpt.site/#review) · [English](#english)
 
-打开地图，看看有没有人为你熟悉的街口、校园或车站建过模型。你可以写一条勘误，也可以提交自己的作品。
+你还记得校门朝哪边开吗？
 
-**参与评审**　无需账号。选择新稿或已经收录的作品，查看出处，给出能核实的依据。作者和直接利益相关者请回避。投票后才显示统计。同一浏览器在评审期间可以修改或撤票。投稿人选择是否提前展示作品名、地点和链接。私密说明和投票理由交由维护团队核对。
+有人用三维模型搭起一座学校，有人记得钟楼改建前的模样。两个人遇见，地图上就多了一个可以走进去的地方。
 
-**参与开发**　欢迎改进地图、无障碍、翻译和审核流程。公开 Issue 和 PR 只用于程序、资料出处和不含隐私的建议。请勿粘贴私密查询码、投稿原文、用户日志或未授权附件。
+[![接力集全球地图，浏览校园、街区、城市与想象中的地点](docs/atlas.png)](https://relay-atlas.leonliuzx.chatgpt.site/#open)
 
-## 本地预览 / Local preview
+## 怎么接一棒
 
-使用 Node.js 24 和 npm。运行以下命令，打开终端显示的本机链接。
+| 你想做的事 | 从这里开始 |
+| --- | --- |
+| 分享自己的三维作品，留下昵称或匿名致谢 | [在线投稿](https://relay-atlas.leonliuzx.chatgpt.site/#start) |
+| 校对一条街、一个年代或一处署名 | [同行评审](https://relay-atlas.leonliuzx.chatgpt.site/#review) |
+| 用 AI 整理作品和自选的工具调用统计 | [安装投稿 Skill](skills/relay-atlas-submit) |
+| 改进地图、翻译、评审规则或无障碍体验 | [贡献指南](CONTRIBUTING.md) · [公开讨论](https://github.com/mattheliu/relay-atlas-community/issues) |
+
+投稿和评审都无需登录。勾选参与网页评审后，标题、地点和外链会先展示。只有通过审核的作品才在地图上展示获准公开的字段。私密回执可用于[查询或撤稿](https://relay-atlas.leonliuzx.chatgpt.site/#track)，请妥善保存。
+
+这是接力集网站的开发主仓库。[地图与界面](src) · [公开作品索引](data/works.json) · [投稿、计票与服务端](web) · [治理与发布](GOVERNANCE.md)。线上新增作品按作者授权动态展示，网站收录不代表获得模型再发布许可。
+
+## 本地运行
+
+使用 Node.js 24 和 npm，在仓库根目录执行以下命令。
 
 ~~~sh
 npm ci
 npm start
 ~~~
 
-运行 `npm test` 检查收件、隐私、撤回和计票，`npm run check` 运行中英文 Chrome 实机测试。本地测试使用内存 SQLite，关闭服务后清空数据。生产发布、GitHub 私有同步、管理凭据、真实投票和收件记录均未打包。
+打开终端显示的本地链接。预览使用内存 SQLite，退出后清空。地图街区需联网。运行 `npm test` 检查投稿、隐私、撤稿、计票和同步逻辑。已安装 Chrome 时运行 `npm run check` 验证中英文和手机布局。运行 `npm run build:site` 构建 Worker 与数据库迁移文件，默认关闭管理接口。
 
-Explore projects, submit a public link, or review a place you know. No account is needed. Reviewers leave evidence before seeing the vote totals. Authors choose whether to share an early preview. A maintainer must verify the evidence and consent before publication.
+## English
 
-Use Node.js 24 and run the commands above. The local app starts with an empty in-memory database and does not write to production. Run `npm test` for logic tests and `npm run check` with Chrome for browser tests. Public issues are for code and non-sensitive feedback only. Keep private receipts and review material out of pull requests.
+[Explore](https://relay-atlas.leonliuzx.chatgpt.site/?lang=en) · [Submit](https://relay-atlas.leonliuzx.chatgpt.site/?lang=en#start) · [Review](https://relay-atlas.leonliuzx.chatgpt.site/?lang=en#review) · [Get involved](https://relay-atlas.leonliuzx.chatgpt.site/?lang=en#open)
 
-## 来源与许可 / Attribution
+Relay Atlas is a community map of 3D places. Share a campus model, check a street you remember, or improve the atlas itself. Anyone can submit and review without a GitHub account. Keep receipts, private notes and raw chats out of public issues.
 
-原创代码使用 [MIT](LICENSE)。第三方作品的著作权和许可分别归其权利人，收录只指向来源。地理数据和字体单独署名，详见 [Sources](SOURCES.md)。Original code is MIT licensed. Credits for data and fonts are separate. Project links do not grant rights to the original works.
+This is the main development repository. With Node.js 24, run `npm ci` and `npm start` for a local, in-memory preview. Use `npm test` for logic tests and `npm run check` with Chrome for browser tests. See [Contributing](CONTRIBUTING.md) and [Governance](GOVERNANCE.md).
+
+## 许可与署名 · License and credits
+
+原创代码按 [MIT](LICENSE) 授权。地图数据、字体与第三方作品适用各自的条款。Original code is MIT licensed. Data, fonts, and linked works have separate terms. See [Sources](SOURCES.md).

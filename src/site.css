@@ -1584,3 +1584,77 @@ body.inspecting #stage:after {
   font-size: 24px;
   font-family: var(--serif);
 }
+
+/* Community desk */
+#body .open-atlas p {
+  font-size: 16px;
+  line-height: 1.65;
+}
+.open-paths {
+  margin: 22px 0 18px;
+  border-top: 1px solid var(--line);
+}
+.open-route {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.open-route svg {
+  fill: none;
+  stroke: var(--rust);
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 30px;
+}
+.open-route strong {
+  display: block;
+  font: 600 20px/1.4 var(--serif);
+  margin-bottom: 4px;
+}
+.open-route span span {
+  display: block;
+  color: #4b544c;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.open-route:is(:focus-visible, :hover) strong,
+.open-links a:is(:focus-visible, :hover) {
+  color: var(--rust);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.open-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 23px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.open-links a {
+  padding: 7px 0;
+}
+#body .open-atlas .privacy {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--dim);
+}
+@media (max-width: 480px) {
+  .open-route {
+    grid-template-columns: 24px 1fr;
+    gap: 12px;
+    padding: 12px 0;
+  }
+  .open-route svg {
+    width: 23px;
+  }
+  .open-route strong {
+    font-size: 18px;
+  }
+  .open-links {
+    column-gap: 16px;
+  }
+}

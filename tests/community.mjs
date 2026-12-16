@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core'
 import { strict as assert } from 'node:assert'
 import { readFile, mkdir } from 'node:fs/promises'
 import { fixture } from './queue.mjs'
-import { decision } from '../web/review.mjs'
+import { decision as evaluate } from '../web/review.mjs'
 const site = 'https://site.test'
 const { handle, sync, close } = await fixture(await readFile('dist/hosted.html', 'utf8'))
 const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] })
@@ -142,4 +142,8 @@ try {
   console.log('Errors', errors.slice(0, 5))
   await browser.close()
   close()
+}
+
+function decision(...args) {
+  return evaluate(...args, 900000)
 }

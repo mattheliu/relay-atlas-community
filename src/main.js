@@ -1,7 +1,8 @@
+import { openCommunity } from './open.js'
 import { reviewRoom } from './peers.js'
 import { localized, englishTrace } from '../skills/relay-atlas-submit/scripts/language.mjs'
 import { tr, english, initLocale, localeButton, searchable } from './locale.js'
-import { intake, traceHTML, attachTrace, githubPanel, bindIssue } from './submission.js'
+import { intake, traceHTML, attachTrace } from './submission.js'
 import { describeTrace } from '../skills/relay-atlas-submit/scripts/trace.mjs'
 import { earthMap } from './earth.js'
 import { chinaMap } from './china.js'
@@ -563,6 +564,7 @@ function about() {
     '<h3>先独立写，再互相看</h3><p>真实场景注明年代和依据。不同年代分别留档，存疑之处保留异议。第一期试行 72 小时讨论、至少 3 张独立有效票，其中至少 2 人熟悉题材或当地，三分之二赞成才建议合入。作者和直接利益相关者回避。票数不能替代授权。</p>' +
     '<h3>每一笔都有回执</h3><p>可选匿名、昵称或先不公开。即使建议暂时没采用，也可以署名。整理人确认公开范围后，才会把摘要列入署名簿。照片、代码和模型另外确认可用范围。</p>' +
     '<div class="flow">' +
+    link('open', '开源共建') +
     link('people', '去署名簿') +
     link('sources', '资料来源') +
     '</div><hr>' +
@@ -653,7 +655,7 @@ function proposal(kind, id) {
     '<p class="muted" id="privacy">' +
     (server
       ? '发送到本机收件箱，不会同步 GitHub。'
-      : '先在本地预览。可保存文件，或另行提交到私有 GitHub。') +
+      : '先在本地预览。') +
     ' 公开前另行核对摘要，素材授权单独确认。</p><p class="error" id="problem" role="alert"></p>' +
     '<div class="flow"><button class="accent" type="submit">' +
     (server ? '提交接力' : '生成接力单') +
@@ -737,18 +739,16 @@ function receipt() {
     '<p>' +
     (memo === '已送达'
       ? '本机收件箱已记录，尚未发送到 GitHub。请保留编号。'
-      : '本页没有上传。可保存文件交给整理人，或由仓库成员提交 Issue。') +
+      : '本页没有上传。') +
     '</p>' +
     '<textarea class="copybox" rows="7" aria-label="接力单正文" readonly>' +
     esc(lines) +
     '</textarea>' +
     '<div class="flow"><button id="download" class="small-btn">保存接力单 ↓</button><button class="link" id="clip">复制文字</button></div><p class="muted" id="clipResult" role="status">署名与素材复用需另行确认。</p>' +
-    githubPanel(x, esc, href) +
     '<hr>' +
     link(root, '回到地图 ' + icon('arrow')) +
     '　' +
     link('collect', '投稿方式')
-  bindIssue()
   $('download').onclick = () =>
     save(x.id + '.json', 'application/json', JSON.stringify(localized(ticket, english()), null, 2))
   $('clip').onclick = async () => {
@@ -871,6 +871,7 @@ function route() {
   else if (name === 'places') cityList()
   else if (name === 'sources') sources()
   else if (name === 'people') people()
+  else if (name === 'open') openCommunity({ body, display, title })
   else if (name === 'about') about()
   else if (hosted && name === 'track') desk.track()
   else if (hosted && name === 'collect') desk.guide()
@@ -902,6 +903,7 @@ function route() {
           ['index', '作品录'],
           ['places', '按地域找'],
           ['people', '署名簿'],
+          ['open', '开源共建'],
           ['collect', '投稿方式'],
           ...(hosted
             ? [

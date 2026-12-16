@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 在线投稿 · Submit a work
+    url: https://relay-atlas.leonliuzx.chatgpt.site/#start
+    about: 不用 GitHub 账号。私密材料请勿发到公开 Issue。 No login needed.
+  - name: 同行评审 · Review
+    url: https://relay-atlas.leonliuzx.chatgpt.site/#review
+    about: 校对作品或投票。 Check a work or cast a vote.

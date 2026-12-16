@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { fixture, sample } from './queue.mjs'
-import { webDecision, tally } from '../web/review.mjs'
+import { webDecision as evaluate, tally } from '../web/review.mjs'
 const cast = (id, key, choice = 'yes', familiar = true) => ({
   id,
   key,
@@ -34,7 +34,10 @@ test('Only explicit peer previews, own ballot controls, fresh quorum and immutab
       (await call('ballot', { ...cast(id, key), reason: 'buyer@example.org' })).status,
       422,
     )
-    assert.equal((await call('ballot', cast(id, key), { origin: 'https://other.test' })).status, 403)
+    assert.equal(
+      (await call('ballot', cast(id, key), { origin: 'https://other.test' })).status,
+      403,
+    )
     assert.equal((await body(call('ballot', cast(id, key)))).yes, 1)
     const edit = await body(call('ballot', cast(id, key, 'no')))
     assert.equal(edit.total, 1)
@@ -92,3 +95,7 @@ test('Archive checks never count as new works and never leak browser keys', asyn
     close()
   }
 })
+
+function webDecision(...args) {
+  return evaluate(...args, 900000)
+}

@@ -1,6 +1,6 @@
-const owner = 900000 // local test fixture only
 // Only the first line is a command. The rest is the reviewer's reasoning.
-export function decision(comments) {
+export function decision(comments, owner) {
+  if (!Number.isSafeInteger(owner) || owner < 1) return 'review'
   const votes = new Map()
   let approveAt = 0,
     verdict = 'review'
@@ -46,7 +46,8 @@ const safe = (o) =>
     (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'),
   )
 const block = (o) => '\n\n```json\n' + safe(o) + '\n```\n'
-export function webDecision(comments, panel) {
+export function webDecision(comments, panel, owner) {
+  if (!Number.isSafeInteger(owner) || owner < 1) return 'review'
   let state = 'review'
   for (const c of [...comments].sort(
     (a, b) => Date.parse(a.created_at) - Date.parse(b.created_at) || a.id - b.id,

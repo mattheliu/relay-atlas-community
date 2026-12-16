@@ -2,14 +2,15 @@
   "name": "relay-atlas-community",
   "version": "0.1.0",
   "private": true,
-  "description": "接力集 · 全民共建的三维场景展厅",
+  "description": "接力集 · Relay Atlas | A community atlas of 3D places",
   "type": "module",
   "license": "MIT",
   "scripts": {
     "build": "node tools/build.mjs",
     "start": "npm run build && node tools/preview.mjs",
     "test": "node --test tests/*.test.mjs",
-    "check": "npm run build && node tests/peers.mjs && node tests/community.mjs"
+    "check": "npm run build && node tests/peers.mjs && node tests/community.mjs && node tests/open.mjs",
+    "build:site": "npm run build && node tools/site-build.mjs"
   },
   "dependencies": {
     "maplibre-gl": "5.13.0",
@@ -21,5 +22,7 @@
   },
   "engines": {
     "node": ">=24"
-  }
+  },
+  "repository": "github:mattheliu/relay-atlas-community",
+  "homepage": "https://relay-atlas.leonliuzx.chatgpt.site/"
 }

@@ -1,7 +1,7 @@
 import { localized, englishTrace } from './language.mjs'
 import { validate, makeId } from './records.mjs'
 import { describeTrace } from './trace.mjs'
-export const origin = 'https://github.com'
+export const origin = 'https://github.com/mattheliu/relay-atlas-community'
 export const validId = (id) => typeof id === 'string' && /^JL-[0-9A-F]{8}$/.test(id)
 export function packet(input) {
   const fields = validate({ area: '其他', role: '补充记忆', credit: '先不公开', ...input })

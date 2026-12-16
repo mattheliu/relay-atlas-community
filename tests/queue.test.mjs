@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { fixture, sample } from './queue.mjs'
-import { decision, reviewBody } from '../web/review.mjs'
+import { decision as evaluate, reviewBody } from '../web/review.mjs'
 test('Public intake is isolated, consented, revocable and idempotent', async () => {
   const { call, sync, close } = await fixture()
   const v = sample()
@@ -99,8 +99,13 @@ test('Independent votes, subject expertise, owner approval and withdrawal', () =
   assert.equal(decision([...votes, c(1, '/abstain')]), 'review')
   assert.equal(decision([...votes, c(owner, '/withdraw')]), 'withdrawn')
   assert(
-    !reviewBody({ id: 'JL-12345678', payload: { note: '@issuer </script> \x60\x60\x60' } }).includes(
-      '@issuer',
-    ),
+    !reviewBody({
+      id: 'JL-12345678',
+      payload: { note: '@issuer </script> \x60\x60\x60' },
+    }).includes('@issuer'),
   )
 })
+
+function decision(...args) {
+  return evaluate(...args, 900000)
+}

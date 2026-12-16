@@ -1,3 +1,4 @@
+import { extraBallot, connectBallot, remember } from './desk.js'
 import { tr, searchable } from './locale.js'
 
 const $ = (id) => document.getElementById(id)
@@ -20,6 +21,11 @@ export function reviewRoom({ display, body, title, href, esc, link, baseWorks, t
     display('read', '接力集')
     body.innerHTML =
       title('同行评审') +
+      link(
+        'desk',
+        '<strong>我的评审</strong><span id="deskHint">查看邀请、进度和署名</span>',
+        'desk-jump',
+      ) +
       '<p class="peer-lead">你熟悉这座校门、这条路吗？看看原作，留下一条能核实的意见。无需登录。</p>' +
       '<h3>待审新作</h3><div id="pendingList" aria-live="polite">正在读取…</div><div class="flow">' +
       '<button id="morePeers" class="link" hidden>加载更多</button>' +
@@ -127,7 +133,7 @@ export function reviewRoom({ display, body, title, href, esc, link, baseWorks, t
             409: '这份稿件已结束评审或未开放。',
             403: '投稿人应回避本人作品。',
             429: '操作太频繁，请稍后再试。',
-            422: '请写 6 到 240 字的具体依据，避免联系方式和敏感信息。',
+            422: '请核对依据和昵称，勿填联系方式或特殊符号。',
           }[r.status] || '暂时无法读取，请稍后重试。',
         )
       return r.json()
@@ -185,7 +191,8 @@ export function reviewRoom({ display, body, title, href, esc, link, baseWorks, t
         const controls = state.querySelectorAll('button')
         controls.forEach((b) => (b.disabled = true))
         try {
-          const next = await request(action, payload)
+          const next = await request(action, { ...payload, cycle: data.cycle })
+          remember()
           if (!state.isConnected) return
           render(next)
           toast(action === 'undo' ? '已撤票。' : '已记录你的评审。')
@@ -208,6 +215,7 @@ export function reviewRoom({ display, body, title, href, esc, link, baseWorks, t
           data.familiar +
           '</b> 熟悉题材</span></div></div>' +
           '<div class="flow"><button class="link" id="editBallot">修改评审</button><button id="undoBallot" class="link">撤票</button>' +
+          link('desk', '我的评审') +
           link('review', '评审其他作品', 'small-btn') +
           '</div>'
         $('editBallot').onclick = () => render(data, true)
@@ -218,6 +226,7 @@ export function reviewRoom({ display, body, title, href, esc, link, baseWorks, t
         '<form id="ballot"><div class="peer-options"><label><input type="radio" name="choice" value="yes" required><span>赞成</span></label><label><input type="radio" name="choice" value="no" required><span>反对</span></label></div>' +
         '<label>你的依据<textarea required name="reason" minlength="6" maxlength="240" placeholder="例如，原帖照片中的钟楼位于图书馆北侧。"></textarea></label>' +
         '<label class="peer-check"><input type="checkbox" name="familiar"><span>我熟悉这个地点、年代或题材</span></label>' +
+        extraBallot(!!w) +
         '<label class="peer-check"><input required type="checkbox" name="independent"><span>我是独立评审，与该作品没有直接利益关系</span></label>' +
         '<p class="muted">投票后显示统计。理由仅供维护者核查并同步到私有仓库。同一浏览器每件作品一票，开放期间可改票或撤票。</p>' +
         '<div class="flow"><button class="accent" type="submit">' +
@@ -227,6 +236,7 @@ export function reviewRoom({ display, body, title, href, esc, link, baseWorks, t
         '</div></form>'
       const form = $('ballot'),
         f = form.elements
+      connectBallot(f, mine)
       if (mine) {
         f.choice.value = mine.choice
         f.reason.value = mine.reason
@@ -238,6 +248,9 @@ export function reviewRoom({ display, body, title, href, esc, link, baseWorks, t
           choice: f.choice.value,
           reason: f.reason.value,
           independent: f.independent.checked,
+          credit: f.credit.checked,
+          nick: f.nick.value,
+          advice: f.advice?.value,
           familiar: f.familiar.checked,
         })
       }

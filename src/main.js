@@ -1,3 +1,4 @@
+import { myDesk, reminders, showCredits } from './desk.js'
 import { openCommunity } from './open.js'
 import { reviewRoom } from './peers.js'
 import { localized, englishTrace } from '../skills/relay-atlas-submit/scripts/language.mjs'
@@ -88,7 +89,9 @@ function label(points, k, angle = 0) {
       endY = bounded(y + dy * unit, fh, h - fh)
     if (narrow.matches) endY += Math.sign(dy) * 8
     for (let j = 0; j < 7; j++) {
-      if (busy.some(([x, y]) => Math.abs(x - endX) < fw * 2 + 3 && Math.abs(y - endY) < fh * 2 + 8)) {
+      if (
+        busy.some(([x, y]) => Math.abs(x - endX) < fw * 2 + 3 && Math.abs(y - endY) < fh * 2 + 8)
+      ) {
         endY = bounded(endY + (endY > h - 60 ? -1 : 1) * (fh * 2 + 8), fh, h - fh)
       } else break
     }
@@ -138,7 +141,8 @@ $('smaller').onclick = () =>
   earthActive ? earth.zoom(0.78) : geoActive ? atlas.zoom(0.78) : stage?.zoom(0.8)
 $('larger').onclick = () =>
   earthActive ? earth.zoom(1.45) : geoActive ? atlas.zoom(1.45) : stage?.zoom(1.25)
-$('reset').onclick = () => (earthActive ? earth.reset() : geoActive ? atlas.reset() : stage?.reset())
+$('reset').onclick = () =>
+  earthActive ? earth.reset() : geoActive ? atlas.reset() : stage?.reset()
 
 world.addEventListener('spot', (ev) => (location.hash = 'area/' + ev.detail))
 import { actions, creditChoices, zones, validate, makeId } from './records.js'
@@ -499,7 +503,8 @@ function sources() {
     '<hr><h2>待核实</h2><p class="muted">这些线索与提名不计入作品录。</p>' +
     join(
       pending,
-      ([n, u, t]) => '<h3>' + (u ? href(u, n) : esc(n)) + '</h3><p class="muted">' + esc(t) + '</p>',
+      ([n, u, t]) =>
+        '<h3>' + (u ? href(u, n) : esc(n)) + '</h3><p class="muted">' + esc(t) + '</p>',
     ) +
     '<div class="flow">' +
     link('submit', '补充原帖 ' + icon('arrow')) +
@@ -520,6 +525,7 @@ function people() {
   display('read', '全民建模计划')
   body.innerHTML =
     title('署名簿') +
+    '<div id="peerThanks"></div>' +
     '<p>提供原帖、描述一个转角、补一块模型、帮忙核对，都可以单独署名。同一处地方有不同记忆，也都能留在这里。</p>' +
     (additions.length ? '<h3>共建作品</h3>' + join(additions, (w, i) => row(w, i)) : '') +
     (credits.length
@@ -538,9 +544,7 @@ function people() {
             esc(c.id) +
             '</p></div>',
         )
-      : additions.length
-        ? ''
-        : '<div class="indent"><p>第一期正在征集，暂时没有经本人确认的公开署名。</p></div>') +
+      : '') +
     '<h3>作品作者</h3><p>每条作品的作者都标在标题下方，原作许可和链接在详情里。</p><div class="flow">' +
     link('index', '查找原作者 ' + icon('arrow')) +
     '</div><hr>' +
@@ -548,6 +552,7 @@ function people() {
     link('correct', '更正署名') +
     link('start', '发起接力 ' + icon('arrow')) +
     '</div>'
+  showCredits($('peerThanks'), esc, link)
 }
 function about() {
   display('read', '全民建模计划')
@@ -653,9 +658,7 @@ function proposal(kind, id) {
     '</select></label><label hidden id="nickBox">公开昵称<input autocomplete="off" name="nick" maxlength="24"></label></div>' +
     traceHTML +
     '<p class="muted" id="privacy">' +
-    (server
-      ? '发送到本机收件箱，不会同步 GitHub。'
-      : '先在本地预览。') +
+    (server ? '发送到本机收件箱，不会同步 GitHub。' : '先在本地预览。') +
     ' 公开前另行核对摘要，素材授权单独确认。</p><p class="error" id="problem" role="alert"></p>' +
     '<div class="flow"><button class="accent" type="submit">' +
     (server ? '提交接力' : '生成接力单') +
@@ -737,9 +740,7 @@ function receipt() {
   body.innerHTML =
     title(memo, ticket.id) +
     '<p>' +
-    (memo === '已送达'
-      ? '本机收件箱已记录，尚未发送到 GitHub。请保留编号。'
-      : '本页没有上传。') +
+    (memo === '已送达' ? '本机收件箱已记录，尚未发送到 GitHub。请保留编号。' : '本页没有上传。') +
     '</p>' +
     '<textarea class="copybox" rows="7" aria-label="接力单正文" readonly>' +
     esc(lines) +
@@ -797,7 +798,13 @@ function route() {
   for (const a of document.querySelectorAll('nav a')) {
     if (
       a.hash ===
-      (hosted && root === 'china' ? '#china' : earthActive ? '#earth' : geoActive ? '#china' : '#map')
+      (hosted && root === 'china'
+        ? '#china'
+        : earthActive
+          ? '#earth'
+          : geoActive
+            ? '#china'
+            : '#map')
     )
       a.setAttribute('aria-current', 'page')
     else a.removeAttribute('aria-current')
@@ -843,7 +850,8 @@ function route() {
     ticket = null
     return
   }
-  if (hosted && name === 'review') peerRoom(id)
+  if (hosted && name === 'desk') myDesk({ display, body, link, title, esc, toast })
+  else if (hosted && name === 'review') peerRoom(id)
   else if (name === 'destinations') earth.directory()
   else if (name === 'abroad') earth.abroad()
   else if (name === 'earthinfo') earth.info()
@@ -908,6 +916,7 @@ function route() {
           ...(hosted
             ? [
                 ['review', '同行评审'],
+                ['desk', '我的评审'],
                 ['track', '查询或撤回'],
               ]
             : []),
@@ -959,7 +968,8 @@ for (let i = 0; i < pins.length; i++) {
   const hint = $('helper'),
     original = hint.textContent
   const reveal = () => {
-    if (!narrow.matches) hint.textContent = r.name + '　/　' + items.length + ' 组作品　·　' + r.title
+    if (!narrow.matches)
+      hint.textContent = r.name + '　/　' + items.length + ' 组作品　·　' + r.title
   }
   const hide = () => {
     hint.textContent = original
@@ -970,6 +980,7 @@ for (let i = 0; i < pins.length; i++) {
   pin.addEventListener('blur', hide)
 }
 initLocale()
+if (hosted) reminders()
 window.addEventListener('relay-language', () => {
   $('sendGuest')?.dispatchEvent(new Event('update-language'))
   if (panel.open && last === 'receipt' && ticket) receipt()

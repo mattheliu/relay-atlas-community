@@ -1,3 +1,16 @@
+import {
+  memberKey,
+  watchKey,
+  clean,
+  assign,
+  dispatch,
+  topics,
+  dashboard,
+  credits,
+  revise,
+  receipt,
+  authorFields,
+} from './desk.mjs'
 import { validateMail } from './intake.mjs'
 import { makeId } from '../skills/relay-atlas-submit/scripts/records.mjs'
 import {
@@ -43,15 +56,14 @@ async function parse(req) {
   if (!x || Array.isArray(x) || typeof x !== 'object') throw Error()
   return x
 }
-const status = (r) => ({ id: r.id, state: r.state, onMap: r.state === 'published' })
-async function rate(db, req) {
+async function rate(db, req, domain = 'post') {
   const now = Date.now(),
     h = Math.floor(now / 3600000)
   const ip = req.headers.get('cf-connecting-ip') || 'unknown'
-  const slot = await hash(h + '|' + ip)
+  const slot = await hash(domain + h + '|' + ip)
   const [, a, b] = await db.batch([
     db.prepare('DELETE FROM limits WHERE until_time<?').bind(now),
-    ...[slot, 'all' + h].map((k) =>
+    ...[slot, domain + 'all' + h].map((k) =>
       db
         .prepare(
           'INSERT INTO limits VALUES(?,?,1) ON CONFLICT(slot) DO UPDATE SET hits=hits+1 RETURNING hits',
@@ -59,6 +71,8 @@ async function rate(db, req) {
         .bind(k, (h + 1) * 3600000),
     ),
   ])
+  if (domain === 'desk')
+    return a.results[0].hits <= (ip === 'unknown' ? 250 : 40) && b.results[0].hits <= 800
   return a.results[0].hits <= (ip === 'unknown' ? 60 : 10) && b.results[0].hits <= 120
 }
 export async function serve(req, db, digest, html) {
@@ -66,6 +80,7 @@ export async function serve(req, db, digest, html) {
     const { pathname: path, origin } = new URL(req.url)
     const get = req.method === 'GET' || req.method === 'HEAD'
     if (get && path === '/favicon.ico') return new Response(null, { status: 204 })
+    if (get && path === '/api/credits') return json(await credits(db))
     if (get && path === '/api/peers') {
       const page = await candidates(db, Number(new URL(req.url).searchParams.get('after') || 0))
       return page ? json(page) : error(400)
@@ -107,9 +122,17 @@ export async function serve(req, db, digest, html) {
     if (req.method !== 'POST') return error(404)
     const sync = path === '/api/review'
     if (sync) {
-      if (!digest || (await hash(req.headers.get('X-Relay-Key') || '')) !== digest) return error(403)
+      if (!digest || (await hash(req.headers.get('X-Relay-Key') || '')) !== digest)
+        return error(403)
     } else if (
-      !['/api/submit', '/api/check', '/api/withdraw', '/api/ballot'].includes(path) ||
+      ![
+        '/api/submit',
+        '/api/check',
+        '/api/withdraw',
+        '/api/ballot',
+        '/api/desk',
+        '/api/revise',
+      ].includes(path) ||
       req.headers.get('origin') !== origin ||
       !['same-origin', null].includes(req.headers.get('sec-fetch-site'))
     )
@@ -120,8 +143,26 @@ export async function serve(req, db, digest, html) {
     } catch {
       return error(400)
     }
+    if (path === '/api/desk') {
+      if (x.action !== 'read' && !(await rate(db, req, 'desk'))) return error(429)
+      return await dashboard(db, x, json, error)
+    }
     if (path === '/api/ballot') return await ballot(req, db, x, json, error)
     if (sync) {
+      if (x.action === 'dispatch') {
+        if (!Number.isSafeInteger(x.after) || x.after < 0) return error(400)
+        return json(await dispatch(db, x.after))
+      }
+      if (x.action === 'credit') {
+        if (typeof x.code !== 'string' || !/^[0-9a-f-]{36}$/.test(x.code)) return error(400)
+        const res = await db
+          .prepare(
+            "UPDATE ballots SET approved=1 WHERE target NOT LIKE 'JL-%' AND public_nick<>'' AND approved=0 AND nonce=?",
+          )
+          .bind(x.code)
+          .run()
+        return json({ changed: res.meta.changes })
+      }
       if (x.action === 'catalog') return json(await archiveSummary(db))
       if (x.action === 'queue') {
         const { results } = await db
@@ -136,7 +177,7 @@ export async function serve(req, db, digest, html) {
       if (x.action === 'list') {
         const { results } = await db
           .prepare(
-            "SELECT id,issue,revision,state,peer FROM submissions WHERE issue IS NOT NULL AND state NOT IN ('withdrawn','declined') AND issue>? ORDER BY issue LIMIT 100",
+            "SELECT id,issue,revision,state,peer,cycle,created,request,manager_note,command_id,card IS NOT NULL AS mapped FROM submissions WHERE issue IS NOT NULL AND state NOT IN ('withdrawn','declined') AND issue>? ORDER BY issue LIMIT 100",
           )
           .bind(x.after || 0)
           .all()
@@ -149,6 +190,37 @@ export async function serve(req, db, digest, html) {
         !Number.isSafeInteger(x.revision)
       )
         return error(400)
+      if (x.action === 'feedback') {
+        const msg = clean(x.message, 240, 3)
+        if (
+          !msg ||
+          !Number.isSafeInteger(x.command) ||
+          x.command < 1 ||
+          !['request', 'feedback'].includes(x.kind)
+        )
+          return error(422)
+        const r = await db
+          .prepare(
+            `UPDATE submissions SET command_id=?, revision=revision+1,
+         request=CASE WHEN ?='request' THEN ? ELSE request END,
+         manager_note=CASE WHEN ?='feedback' THEN ? ELSE manager_note END
+         WHERE id=? AND issue=? AND revision=? AND command_id<? AND state='review'`,
+          )
+          .bind(x.command, x.kind, msg, x.kind, msg, x.id, x.issue, x.revision, x.command)
+          .run()
+        return r.meta.changes === 1 ? json({ ok: true }) : error(409)
+      }
+      if (x.action === 'revision') {
+        const r = await db
+          .prepare(
+            "SELECT card,payload,peer,cycle FROM submissions WHERE id=? AND issue=? AND revision=? AND state='review'",
+          )
+          .bind(x.id, x.issue, x.revision)
+          .first()
+        return r
+          ? json({ ...r, card: JSON.parse(r.card), payload: JSON.parse(r.payload) })
+          : error(409)
+      }
       if (x.action === 'panel') {
         const item = await db
           .prepare(
@@ -169,7 +241,11 @@ export async function serve(req, db, digest, html) {
         x.action === 'decision' &&
         ['review', 'published', 'declined', 'withdrawn'].includes(x.state)
       ) {
-        const current = await db.prepare('SELECT peer FROM submissions WHERE id=?').bind(x.id).first()
+        const current = await db
+          .prepare('SELECT peer,request FROM submissions WHERE id=?')
+          .bind(x.id)
+          .first()
+        if (x.state === 'published' && current?.request) return error(409)
         if (x.state === 'published' && current?.peer) {
           const { nonces, panel } = await snapshot(db, x.id)
           if (!panel.ready || panel.version !== x.version) return error(409)
@@ -192,20 +268,25 @@ export async function serve(req, db, digest, html) {
     }
     if (typeof x.key !== 'string' || !/^[a-f0-9]{64}$/.test(x.key)) return error(400)
     const key = await hash(x.key)
-    const row = await db.prepare('SELECT id,state FROM submissions WHERE receipt=?').bind(key).first()
-    if (path === '/api/check') return row ? json(status(row)) : error(404)
+    const row = await db
+      .prepare('SELECT ' + authorFields + ' FROM submissions WHERE receipt=?')
+      .bind(key)
+      .first()
+    if (path === '/api/revise') return await revise(db, x, row, key, json, error)
+    if (path === '/api/check') return row ? json(await receipt(db, row)) : error(404)
     if (path === '/api/withdraw') {
       if (!row) return error(404)
       await db
         .prepare(
-          "UPDATE submissions SET state='withdrawn',payload='{}',card=NULL,proposer=NULL,revision=revision+1 WHERE receipt=?",
+          "UPDATE submissions SET state='withdrawn',payload='{}',card=NULL,proposer=NULL,maker=NULL,watching=NULL,manager_note='',request='',revision=revision+1 WHERE receipt=?",
         )
         .bind(key)
         .run()
       await db.prepare('DELETE FROM ballots WHERE target=?').bind(row.id).run()
+      await db.prepare('DELETE FROM assignments WHERE target=?').bind(row.id).run()
       return json({ id: row.id, state: 'withdrawn', onMap: false })
     }
-    if (row) return json(status(row))
+    if (row) return json(await receipt(db, row))
     let mail
     try {
       mail = validateMail(x)
@@ -217,9 +298,11 @@ export async function serve(req, db, digest, html) {
     const peer = x.peer === true
     if (peer && (!mail.card || !isDevice(x.device))) return error(422)
     const proposer = peer ? await voterId(id, x.device) : null
+    const maker = isDevice(x.device) ? await memberKey(x.device) : null
+    const watching = maker && x.watch === true ? await watchKey(x.device) : null
     await db
       .prepare(
-        'INSERT INTO submissions(id,receipt,created,payload,card,peer,proposer) VALUES (?,?,?,?,?,?,?) ON CONFLICT(receipt) DO NOTHING',
+        'INSERT INTO submissions(id,receipt,created,payload,card,peer,proposer,maker,watching,topic) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(receipt) DO NOTHING',
       )
       .bind(
         id,
@@ -229,12 +312,17 @@ export async function serve(req, db, digest, html) {
         mail.card ? JSON.stringify(mail.card) : null,
         +peer,
         proposer,
+        maker,
+        watching,
+        peer && topics.includes(x.topic) ? x.topic : '',
       )
       .run()
-    return json(
-      status(await db.prepare('SELECT id,state FROM submissions WHERE receipt=?').bind(key).first()),
-      201,
-    )
+    const saved = await db
+      .prepare('SELECT ' + authorFields + ' FROM submissions WHERE receipt=?')
+      .bind(key)
+      .first()
+    if (saved.peer) await assign(db, saved.id)
+    return json(await receipt(db, saved), 201)
   } catch {
     return error(503)
   }

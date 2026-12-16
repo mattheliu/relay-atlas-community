@@ -47,19 +47,21 @@ test('CI opens each private issue once and publishes only after eligible votes p
     if (path === '/issues') return Response.json(issues)
     if (path.endsWith('/comments') && data) {
       const record = {
-        id: 1000,
+        scope: path,
+        id: 1000 + comments.length,
         body: data.body,
         user: { login: 'github-actions[bot]', type: 'Bot' },
       }
       comments.push(record)
       return Response.json(record)
     }
-    if (path === '/issues/comments/1000' && opts.method === 'PATCH') {
-      const record = comments.find((c) => c.id === 1000)
+    if (path.startsWith('/issues/comments/') && opts.method === 'PATCH') {
+      const record = comments.find((c) => c.id === Number(path.split('/').at(-1)))
       record.body = data.body
       return Response.json(record)
     }
-    if (path.endsWith('/comments')) return Response.json(comments)
+    if (path.endsWith('/comments'))
+      return Response.json(comments.filter((c) => !c.scope || c.scope === path))
     if (path === '/issues/1' && broken) return Response.json({}, { status: 410 })
     return Response.json(issues[Number(path.split('/')[2]) - 1])
   }
@@ -103,7 +105,11 @@ test('CI opens each private issue once and publishes only after eligible votes p
       await call('submit', { ...entry, device: sample().key, peer: true })
     ).json()
     await run()
-    const bot = comments.find((c) => c.id === 1000)
+    vote(900000, '/feedback 1 Please add your source.')
+    await run()
+    const followup = await (await call('check', { key: entry.key })).json()
+    assert.equal(followup.message, 'Please add your source.')
+    const bot = comments.find((c) => c.body.includes('Quorum not reached'))
     assert(bot.body.includes('Quorum not reached'))
     for (let i = 0; i < 3; i++) {
       const cast = await call('ballot', {
@@ -126,7 +132,7 @@ test('CI opens each private issue once and publishes only after eligible votes p
     assert.equal(await check(entry), 'published')
     await run()
     assert.equal(await check(entry), 'published')
-    assert.equal(comments.filter((c) => c.id === 1000).length, 1)
+    assert.equal(comments.filter((c) => c.id === bot.id).length, 1)
   } finally {
     global.fetch = old
     for (const [k, v] of Object.entries(saved))

@@ -12,6 +12,12 @@ export async function fixture(html = '<!--COMMUNITY-->') {
       '',
     ),
   )
+  d.exec(
+    readFileSync('web/drizzle/0002_review_desk.sql', 'utf8').replaceAll(
+      '--> statement-breakpoint',
+      '',
+    ),
+  )
   const db = {
     prepare(q) {
       const stmt = d.prepare(q)
@@ -33,7 +39,15 @@ export async function fixture(html = '<!--COMMUNITY-->') {
       }
     },
     batch(items) {
-      return items.map((s) => s.all())
+      d.exec('BEGIN')
+      try {
+        const result = items.map((s) => s.all())
+        d.exec('COMMIT')
+        return result
+      } catch (e) {
+        d.exec('ROLLBACK')
+        throw e
+      }
     },
   }
   const digest = await hash('test-key')
@@ -47,7 +61,7 @@ export async function fixture(html = '<!--COMMUNITY-->') {
       }),
     )
   const sync = async (data) => call('review', data, { 'x-relay-key': 'test-key' })
-  return { handle, call, sync, close: () => d.close() }
+  return { handle, call, sync, db, close: () => d.close() }
 }
 export const sample = () => ({
   key: crypto.randomUUID().replaceAll('-', '').repeat(2),

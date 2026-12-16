@@ -1,3 +1,4 @@
+import { feedback, topicSelect, watchOption, remember, showCredits } from './desk.js'
 import { peerDevice } from './peers.js'
 import { tr, english } from './locale.js'
 import { traceHTML, attachTrace } from './submission.js'
@@ -29,9 +30,9 @@ const stateText = {
   withdrawn: '已撤回',
 }
 const makeKey = () =>
-  Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) => n.toString(16).padStart(2, '0')).join(
-    '',
-  )
+  Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) =>
+    n.toString(16).padStart(2, '0'),
+  ).join('')
 const validKey = (k) => /^[a-f0-9]{64}$/.test(k)
 async function post(action, data) {
   let res
@@ -49,6 +50,7 @@ async function post(action, data) {
   } catch {}
   throw Error(
     {
+      409: '记录已有变化，请重新查询后再操作。',
       404: '找不到这份回执，请检查查询码。',
       429: '投稿较多，请稍后再试。',
       422: '请核对链接、坐标和署名，删除联系方式或敏感信息。',
@@ -64,9 +66,10 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
       link('start', '提交作品', 'small-btn') +
       link('write', '只提线索') +
       link('review', '同行评审') +
+      link('desk', '我的评审') +
       link('track', '查询或撤回') +
       link('open', '开源共建') +
-      '</div><hr><h3>什么会公开？</h3><p>勾选开放评审后，作品名、地点和链接会先出现在评审页。坐标与署名在通过后展示。说明和过程摘要只给维护者。</p><h3>谁来评审？</h3><p>大家都可以在网页评审。至少三人投票、两人熟悉题材，三分之二赞成后，维护者核对并发布。未开放的稿件只进行内部审核。</p><h3>想改动或撤回？</h3><p>保存好私密查询码。可以随时查进度、撤回后重新投稿。查询码请勿公开。</p><div class="flow">' +
+      '</div><hr><h3>什么会公开？</h3><p>勾选开放评审后，作品名、地点和链接会先出现在评审页。坐标与署名在通过后展示。说明和过程摘要只给维护者。</p><h3>谁来评审？</h3><p>大家都可以在网页评审。至少三人投票、两人熟悉题材，三分之二赞成后，维护者核对并发布。未开放的稿件只进行内部审核。</p><h3>想改动或撤回？</h3><p>保存好私密查询码。可以查进度、补交材料或撤回。查询码请勿公开。</p><div class="flow">' +
       link('track', '查询或撤回') +
       link('about', '共建手册') +
       '</div>'
@@ -88,12 +91,14 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
       '</div><hr><p class="muted">作品由投稿人提供，链接指向外部网站。素材权利由原作者保留。</p><div class="flow">' +
       link('write/' + w.id, '接这一棒') +
       link('correct/' + w.id, '纠错或撤下') +
-      '</div>'
+      '</div><div id="workThanks"></div>'
+    showCredits($('workThanks'), esc, link, w.id)
   }
-  function track(key = '', info = null, publicReview = false) {
+  function track(key = '', info = null) {
     display('read', '接力回执', 'collect')
     body.innerHTML =
       title(info ? '投稿回执' : '查询或撤回') +
+      link('desk', '我的评审') +
       '<form id="tracking"><label>私密查询码<input name="key" required autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" value="' +
       esc(key) +
       '"></label><p class="muted">持码人可以撤稿。请保存到私人位置，不要发在评论里。</p><button class="link" type="submit">查询进度</button></form><p class="error" id="problem" role="alert"></p><section id="progress" aria-live="polite"></section>'
@@ -107,8 +112,12 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
         '</div><h3 id="status">' +
         stateText[x.state] +
         '</h3>' +
-        (publicReview && ['queued', 'review'].includes(x.state)
+        (x.peer && !x.request && ['queued', 'review'].includes(x.state)
           ? '<div class="flow">' + link('review/' + x.id, '分享评审页') + '</div>'
+          : '') +
+        '<div id="privateReply"></div>' +
+        (x.message && !['queued', 'review'].includes(x.state)
+          ? '<h3>维护者回复</h3><p data-verbatim>' + esc(x.message) + '</p>'
           : '') +
         (x.onMap ? '<a class="small-btn" id="findPublished" href="/">在地图查看</a>' : '') +
         (x.state === 'queued'
@@ -118,6 +127,7 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
         (x.state !== 'withdrawn' ? '<button class="link" id="removePost">撤回投稿</button>' : '') +
         '</div>' +
         '<div id="warn" hidden><p>撤回会取消评审并从地图下架，已进入私有 Issue 的记录仍会保留。操作无法撤销。</p><div class="flow"><button class="accent" id="confirmRemove">确认撤回</button><button class="link" id="cancelRemove">取消</button></div></div>'
+      feedback(x, k, { post, draw, error, esc, link })
       if (x.onMap)
         $('findPublished').href =
           '/?view=' + x.id + '&lang=' + (english() ? 'en' : 'zh') + '#work/' + x.id
@@ -200,7 +210,9 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
       '<label>作品名或题目<input name="subject" required maxlength="52" value="' +
       esc(w?.name || '') +
       '"></label>' +
-      '<div id="pinFields"><label>公开地点<input name="place" maxlength="42" placeholder="输入城市名搜索，或写下地点" autocomplete="off" value="' +
+      '<div id="pinFields">' +
+      topicSelect +
+      '<label>公开地点<input name="place" maxlength="42" placeholder="输入城市名搜索，或写下地点" autocomplete="off" value="' +
       esc(c && !c.free ? (english() && c.english ? c.english : c.name) : '') +
       '"></label>' +
       '<div class="pick-list" id="placesPick"></div><label>地图坐标<input name="pin" maxlength="50" autocomplete="off" value="' +
@@ -212,6 +224,7 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
       '<div id="creditFields" class="pair"><label>署名方式<select name="credit"><option value="用昵称署名">用昵称署名</option><option value="匿名致谢">匿名致谢</option></select></label><label id="nickBox">公开昵称<input name="nick" autocomplete="off" maxlength="24"></label></div>' +
       '<label>给评审的说明<textarea name="note" required maxlength="400" placeholder="写下创作经过、年代、依据或需要核对的地方。"></textarea></label>' +
       traceHTML +
+      watchOption +
       '<p class="muted">说明与可选摘要仅发给网站及私有仓库评审。只提交有权分享的材料。</p>' +
       '<input name="trap" hidden tabindex="-1" autocomplete="off">' +
       '<div id="publicPreview"><h3>审核后公开的内容</h3><p id="previewCard" data-verbatim></p><label class="checkline"><input type="checkbox" name="consent"><span>我有权投稿，同意审核后在地图和署名簿公开以上内容。</span></label><label class="checkline"><input type="checkbox" name="peer"><span>允许大家先在网页评审。立即公开作品名、地点和链接，暂不显示署名与坐标。</span></label></div>' +
@@ -308,7 +321,9 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
         submit: true,
         trap: f.trap.value,
         peer: publicMode && f.peer.checked,
-        device: publicMode && f.peer.checked ? peerDevice() : undefined,
+        device: publicMode || f.watch.checked ? peerDevice() : undefined,
+        watch: f.watch.checked,
+        topic: f.topic.value,
         consent: publicMode && f.consent.checked,
         place: f.place.value,
         point: publicMode && pt ? { lat: pt.lat, lon: pt.lon } : null,
@@ -323,7 +338,7 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
           ...attached(),
         },
       }
-      if (value.peer && !value.device) {
+      if ((value.peer || value.watch) && !value.device) {
         $('problem').textContent = '请允许本站保存本机投票标识后再试。'
         return
       }
@@ -347,7 +362,8 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
         const res = await post('submit', { ...value, key })
         if (!form.isConnected) return
         history.replaceState(null, '', '#track')
-        track(key, res, value.peer)
+        if (res.watching) remember()
+        track(key, res)
       } catch (err) {
         error.textContent = err.message
         if (err.message.startsWith('暂时')) error.textContent += ' ' + key

@@ -20,3 +20,6 @@ Visitors can submit and vote without an account. Authors opt in to early review.
 For web reviews of new works, at least three votes are required, two from people declaring familiarity and at least two-thirds in favor. Vote changes invalidate earlier release commands. A maintainer checks independence, evidence, permissions and credit before an administrator publishes. Checks on existing works are advisory.
 
 Propose rule changes through public issues. The public project tests synthetic submissions and includes the UI, Worker, migrations and review logic. Maintainers choose a reviewed revision for release. Live records, receipts, deployment access and privileged synchronization remain separate. A withdrawal removes the live listing. Private review history may remain.
+
+
+[评审分配、补证、通知与自愿署名 / Assignments, revisions, reminders and opt-in credit](docs/review.md)

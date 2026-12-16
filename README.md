@@ -8,6 +8,8 @@
 
 [![接力集全球地图，浏览校园、街区、城市与想象中的地点](docs/atlas.png)](https://relay-atlas.leonliuzx.chatgpt.site/#open)
 
+[我的评审 · My reviews](https://relay-atlas.leonliuzx.chatgpt.site/#desk) · [分配、反馈与署名指南 / Review guide](docs/review.md)
+
 ## 怎么接一棒
 
 | 你想做的事 | 从这里开始 |

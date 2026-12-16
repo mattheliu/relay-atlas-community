@@ -6,6 +6,9 @@ import {
   webTag,
   tally,
   archiveBody,
+  moderation,
+  ownerCommand,
+  due,
 } from '../web/review.mjs'
 // Run only from a trusted, separately configured private inbox.
 const repo = process.env.INBOX_REPOSITORY
@@ -55,7 +58,8 @@ async function all(path) {
 const meta = await api()
 if (meta.id !== repoId || meta.private !== true || meta.full_name !== repo || !meta.has_issues)
   throw Error('Private repository required')
-const queue = await sync('queue')
+let queue = await sync('queue'),
+  total = 0
 const issues = await all('/issues?state=all&creator=github-actions%5Bbot%5D')
 let opened = 0,
   changed = 0,
@@ -65,27 +69,47 @@ const isReview = (i, id) =>
 // A withdrawn submission or damaged issue must not block the remaining queue.
 // Never send response bodies or raw exception messages to workflow logs.
 let failures = 0
-for (const r of queue) {
-  try {
-    let item = issues.find((i) => isReview(i, r.id))
-    if (!item) {
-      item = await api('/issues', {
-        title: '[Atlas] ' + r.id + ' · 同行评审 / Peer review',
-        body: reviewBody(r),
-      })
-      opened++
+for (let batch = 0; batch < 6 && queue.length; batch++) {
+  total += queue.length
+  for (const r of queue) {
+    try {
+      let item = issues.find((i) => isReview(i, r.id))
+      if (!item) {
+        item = await api('/issues', {
+          title: '[Atlas] ' + r.id + ' · 同行评审 / Peer review',
+          body: reviewBody(r),
+        })
+        issues.push(item)
+        opened++
+      }
+      if (!isReview(item, r.id)) throw Error('Unexpected issue owner')
+      await sync('link', { id: r.id, issue: item.number, revision: r.revision })
+    } catch {
+      failures++
+      console.warn('A queue item could not be bound. Check the inbox and retry.')
     }
-    if (!isReview(item, r.id)) throw Error('Unexpected issue owner')
-    await sync('link', { id: r.id, issue: item.number, revision: r.revision })
-  } catch {
-    failures++
-    console.warn('A queue item could not be bound. Check the inbox and retry.')
   }
+  if (queue.length < 20 || failures) break
+  queue = await sync('queue')
+  if (batch === 5 && queue.length) console.warn('Intake backlog remains after six batches')
+}
+for (let offset = 0; offset < 2500; offset += 25) {
+  const jobs = await sync('dispatch', { after: offset })
+  if (jobs.length < 25) break
 }
 try {
   const notes = await sync('catalog')
   const item = issues.find((i) => isReview(i, 'catalog'))
   if (notes.length || item) {
+    if (item && notes.some((n) => n.creditCode)) {
+      const comments = await all('/issues/' + item.number + '/comments')
+      const codes = new Set(comments.map((c) => ownerCommand(c, owner)))
+      for (const note of notes)
+        if (note.creditCode && codes.has('/credit ' + note.creditCode)) {
+          await sync('credit', { code: note.creditCode })
+          note.creditCode = ''
+        }
+    }
     const body = archiveBody(notes)
     if (!item) await api('/issues', { title: '[Atlas] 作品录校对 / Catalogue checks', body })
     else if (item.body !== body) await update('/issues/' + item.number, body)
@@ -97,22 +121,66 @@ try {
 let after = 0
 for (;;) {
   const rows = await sync('list', { after })
-  for (const { id, issue, state, revision, peer } of rows) {
+  for (const row of rows) {
+    const { id, issue, state, peer, cycle, mapped } = row
+    let { revision } = row
     after = issue
     try {
       const item = await api('/issues/' + issue)
       if (!isReview(item, id)) throw Error('Check review issue #' + issue)
       const comments = await all('/issues/' + issue + '/comments')
+      if (state === 'review' && cycle > 1) {
+        const fresh = await sync('revision', { id, issue, revision })
+        const body = reviewBody({ ...fresh, id })
+        if (item.body !== body) await update('/issues/' + issue, body)
+      }
+      if (state === 'review') {
+        const op = moderation(comments, owner, row)
+        if (op) {
+          await sync('feedback', { id, issue, revision, ...op })
+          revision++
+          if (op.kind === 'request') row.request = op.message
+        }
+      }
       const panel = peer ? await sync('panel', { id, issue, revision }) : null
-      if (panel && state === 'review') {
+      const alert = due(row, panel)
+      if (
+        state === 'review' &&
+        (panel || row.request || !mapped || cycle > 1 || Date.now() - row.created >= 72 * 3600000)
+      ) {
         const old = comments.find(
           (c) => c.user?.login === 'github-actions[bot]' && c.body?.startsWith(webTag),
         )
-        const body = tally(panel, id, origin)
+        const body =
+          (panel ? tally({ ...panel, paused: !!row.request }, id, origin) : webTag) +
+          '\n\n' +
+          alert +
+          '\n\n轮次 ' +
+          cycle +
+          ' · Round ' +
+          cycle +
+          '  |  /feedback ' +
+          cycle +
+          ' 给作者的说明  |  /request ' +
+          cycle +
+          ' 需要补证的内容' +
+          (!mapped ? '  |  /resolve ' + cycle : '')
+        if (alert) console.log('Review #' + issue + ' · ' + alert)
         if (!old) await api('/issues/' + issue + '/comments', { body })
         else if (old.body !== body) await update('/issues/comments/' + old.id, body)
       }
-      const result = panel ? webDecision(comments, panel, owner) : decision(comments, owner)
+      const current =
+        cycle === 1
+          ? comments
+          : comments.filter((c) => Date.parse(c.created_at) + 999 >= row.created)
+      let result = panel ? webDecision(current, panel, owner) : decision(current, owner)
+      if (
+        !mapped &&
+        current.some((c) => ownerCommand(c, owner) === '/resolve ' + cycle) &&
+        !['withdrawn', 'declined'].includes(result)
+      )
+        result = 'published'
+      if (row.request && result === 'published') result = 'review'
       checked++
       if (result === state || (state === 'accepted' && result === 'published')) continue
       await sync('decision', { id, issue, revision, state: result, version: panel?.version })
@@ -125,6 +193,6 @@ for (;;) {
   if (rows.length < 100) break
 }
 console.log(
-  'Queue ' + queue.length + ', opened ' + opened + ', reviewed ' + checked + ', changed ' + changed,
+  'Queue ' + total + ', opened ' + opened + ', reviewed ' + checked + ', changed ' + changed,
 )
 if (failures) throw Error(failures + ' item(s) need attention. Other items were processed.')

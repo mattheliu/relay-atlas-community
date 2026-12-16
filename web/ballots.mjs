@@ -1,9 +1,10 @@
+import { memberKey, adviceTypes, clean } from './desk.mjs'
 import works from '../data/works.json' with { type: 'json' }
 import { remoteIssue } from '../skills/relay-atlas-submit/scripts/packet.mjs'
 
 const catalog = new Set(works.map((w) => w.id))
-const invited = "peer=1 AND card IS NOT NULL AND state IN ('queued','review')"
-const enrolled = 'SELECT id FROM submissions WHERE ' + invited
+const invited = "request='' AND peer=1 AND card IS NOT NULL AND state IN ('queued','review')"
+const enrolled = 'SELECT id FROM submissions WHERE cycle=? AND ' + invited
 const nonceList =
   'SELECT group_concat(nonce) FROM (SELECT nonce FROM ballots WHERE target=? ORDER BY voter)'
 export const isDevice = (k) => typeof k === 'string' && /^[a-f0-9]{64}$/.test(k)
@@ -54,18 +55,25 @@ async function throttle(req, db, target) {
 }
 export async function ballot(req, db, x, json, error) {
   const { id, key, action } = x
-  if (!isDevice(key) || typeof id !== 'string' || (!catalog.has(id) && !/^JL-[A-F0-9]{8}$/.test(id)))
+  if (
+    !isDevice(key) ||
+    typeof id !== 'string' ||
+    (!catalog.has(id) && !/^JL-[A-F0-9]{8}$/.test(id))
+  )
     return error(400)
   const voter = await voterId(id, key)
   const archive = catalog.has(id)
   const row = archive
     ? null
     : await db
-        .prepare('SELECT id,card,proposer FROM submissions WHERE id=? AND ' + invited)
+        .prepare('SELECT id,card,cycle,proposer,maker FROM submissions WHERE id=? AND ' + invited)
         .bind(id)
         .first()
   if (!archive && !row) return error(404)
-  const blocked = row?.proposer === voter
+  const member = await memberKey(key)
+  const blocked = row?.proposer === voter || row?.maker === member
+  const cycle = row?.cycle || 1
+  if (action !== 'read' && (x.cycle ?? 1) !== cycle) return error(409)
   if (action === 'vote') {
     if (blocked) return error(403)
     if (
@@ -85,23 +93,44 @@ export async function ballot(req, db, x, json, error) {
       return error(422)
     }
     if (!(await throttle(req, db, id))) return error(429)
+    const nick = x.credit === true ? clean(x.nick, 22) : ''
+    if (x.credit === true && (!nick || !/^[-\p{L}\p{M}\p{N} _·.]+$/u.test(nick))) return error(422)
+    const advice = !archive && adviceTypes.includes(x.advice) ? x.advice : ''
     const ok = await db
       .prepare(
-        'INSERT INTO ballots(target,voter,choice,familiar,reason,changed,nonce) SELECT ?,?,?,?,?,?,? WHERE ?=1 OR ? IN (' +
+        'INSERT INTO ballots(target,voter,choice,familiar,reason,changed,nonce,member,public_nick,advice) SELECT ?,?,?,?,?,?,?,?,?,? WHERE ?=1 OR ? IN (' +
           enrolled +
-          ') ON CONFLICT(target,voter) DO UPDATE SET choice=excluded.choice,familiar=excluded.familiar,reason=excluded.reason,changed=excluded.changed,nonce=excluded.nonce',
+          ') ON CONFLICT(target,voter) DO UPDATE SET choice=excluded.choice,familiar=excluded.familiar,reason=excluded.reason,changed=excluded.changed,nonce=excluded.nonce,approved=0,member=excluded.member,public_nick=excluded.public_nick,advice=excluded.advice',
       )
-      .bind(id, voter, x.choice, +x.familiar, reason, Date.now(), crypto.randomUUID(), +archive, id)
+      .bind(
+        id,
+        voter,
+        x.choice,
+        +x.familiar,
+        reason,
+        Date.now(),
+        crypto.randomUUID(),
+        member,
+        nick,
+        advice,
+        +archive,
+        id,
+        cycle,
+      )
       .run()
     if (ok.meta.changes !== 1) return error(409)
   } else if (action === 'undo') {
     await db
-      .prepare('DELETE FROM ballots WHERE target=? AND voter=? AND (?=1 OR ? IN (' + enrolled + '))')
-      .bind(id, voter, +archive, id)
+      .prepare(
+        'DELETE FROM ballots WHERE target=? AND voter=? AND (?=1 OR ? IN (' + enrolled + '))',
+      )
+      .bind(id, voter, +archive, id, cycle)
       .run()
   } else if (action !== 'read') return error(400)
   const mine = await db
-    .prepare('SELECT choice,familiar,reason FROM ballots WHERE target=? AND voter=?')
+    .prepare(
+      'SELECT choice,familiar,reason,public_nick AS nick,advice FROM ballots WHERE target=? AND voter=?',
+    )
     .bind(id, voter)
     .first()
   const count = await db
@@ -112,6 +141,7 @@ export async function ballot(req, db, x, json, error) {
     .first()
   return json({
     card: row ? asPreview(row) : null,
+    cycle,
     blocked: !!blocked,
     mine: mine || null,
     total: count.total,
@@ -121,7 +151,9 @@ export async function ballot(req, db, x, json, error) {
 // The review snapshot changes on every edit. Re-check it in the same SQL statement as release.
 export async function snapshot(db, id) {
   const { results } = await db
-    .prepare('SELECT choice,familiar,reason,nonce FROM ballots WHERE target=? ORDER BY voter')
+    .prepare(
+      'SELECT choice,familiar,reason,nonce,public_nick AS nick,advice FROM ballots WHERE target=? ORDER BY voter',
+    )
     .bind(id)
     .all()
   const yes = results.filter((v) => v.choice === 'yes').length,
@@ -131,13 +163,19 @@ export async function snapshot(db, id) {
   const version = (await hash(id + '|' + nonces)).slice(0, 12)
   const reviews = results
     .slice(0, 60)
-    .map(({ choice, familiar, reason }) => ({ choice, familiar, reason }))
+    .map(({ choice, familiar, reason, nick, advice }) => ({
+      choice,
+      familiar,
+      reason,
+      nick,
+      advice,
+    }))
   return { nonces, panel: { version, yes, no, local, ready: quota(yes, no, local), reviews } }
 }
 export async function archiveSummary(db) {
   const { results } = await db
     .prepare(
-      "SELECT target,choice,familiar,reason FROM ballots WHERE target NOT LIKE 'JL-%' ORDER BY changed DESC LIMIT 60",
+      "SELECT target,choice,familiar,reason,public_nick AS nick,CASE WHEN public_nick<>'' AND approved=0 THEN nonce ELSE '' END AS creditCode FROM ballots WHERE target NOT LIKE 'JL-%' ORDER BY changed DESC LIMIT 60",
     )
     .all()
   return results.filter((r) => catalog.has(r.target))
@@ -145,7 +183,7 @@ export async function archiveSummary(db) {
 export function publishGuard(db, nonces, x) {
   return db
     .prepare(
-      "UPDATE submissions SET state='published',revision=revision+1 WHERE id=? AND issue=? AND revision=? AND state='review' AND peer=1 AND card IS NOT NULL AND (" +
+      "UPDATE submissions SET state='published',revision=revision+1 WHERE id=? AND issue=? AND revision=? AND state='review' AND request='' AND peer=1 AND card IS NOT NULL AND (" +
         nonceList +
         ')=?',
     )

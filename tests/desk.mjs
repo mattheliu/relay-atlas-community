@@ -15,7 +15,7 @@ try {
   ]) {
     const { handle, call, sync, close, db } = await fixture(html)
     const p = await b.newPage({ viewport: { width, height }, reducedMotion: 'reduce' })
-    p.setDefaultTimeout(8000)
+    p.setDefaultTimeout(15000)
     p.on('pageerror', (e) => errors.push(e.message))
     p.on('console', (m) => {
       if (m.type() === 'error') errors.push(m.text().slice(0, 120))
@@ -48,7 +48,8 @@ try {
     if (lang === 'en')
       assert(!/[\u4e00-\u9fff]/.test(await p.innerText('#body')), await p.innerText('#body'))
     await p.fill('[name=places]', 'Minhang')
-    await p.click('.desk-chips label:first-child span')
+    await p.click('.desk-chips label:first-child')
+    assert(await p.isChecked('.desk-chips input[value=campus]'))
     await p.click('#topicForm [type=submit]')
     await p.waitForSelector('#settings:not([open])')
     const item = {

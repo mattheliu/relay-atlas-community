@@ -337,7 +337,20 @@ export function earthMap({ works, link, esc, icon, display, body, join, href }) 
           esc(w.author) +
           '</span>' +
           '　·　' +
-          (w.live ? '在线体验' : w.platform === 'GitHub' ? '查看仓库' : '看原帖') +
+          (w.pending ? '<span class="discover-tag">发现 · 待评</span>　' : '') +
+          (w.assembly
+            ? '模型试拼'
+            : w.checked === true
+              ? '实测体验'
+              : w.discovered
+                ? w.live
+                  ? '体验入口'
+                  : w.kind
+                : w.live
+                  ? '在线体验'
+                  : w.platform === 'GitHub'
+                    ? '查看仓库'
+                    : '看原帖') +
           '</small>' +
           icon('up'),
         'earth-work',
@@ -435,6 +448,16 @@ export function earthMap({ works, link, esc, icon, display, body, join, href }) 
         ? link('review', '同行评审 ' + icon('up'), 'other-work')
         : link('abroad', '海外作品 ' + icon('up'), 'other-work')) +
       '</div>'
+    if (!china && works.some((w) => w.pending)) {
+      panel.insertAdjacentHTML(
+        'beforeend',
+        '<div class="discovery-nav">' +
+          link('discover', '发现 · 待评 <b>' + works.filter((w) => w.pending).length + '</b>', '') +
+          link('play', '体验入口', '') +
+          link('models', '模型试拼', '') +
+          '</div>',
+      )
+    }
     if (china) {
       panel.querySelector('.geo-over').textContent = '全民建模计划'
       panel.querySelector('.titling h1').textContent = '中国'

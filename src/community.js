@@ -8,18 +8,30 @@ import { coordinate, parseCoord } from './world-index.js'
 const $ = (id) => document.getElementById(id)
 export const hosted = !!$('community')
 export const community = hosted ? JSON.parse($('community').textContent) : []
-export const additions = community.map((w) => ({
-  ...w,
-  community: true,
-  author: w.author || '匿名致谢',
-  area: w.place,
-  kind: '共建作品',
-  platform: '共建作品',
-  cat: '城市与街区',
-  permission: '',
-  why: '',
-  pointId: 'pin-' + coordinate(w.lat, w.lon),
-}))
+const order = (w) => (w.pending ? (w.checked === true ? 1 : w.assembly ? 2 : w.live ? 3 : 4) : 0)
+export const additions = community
+  .slice()
+  .sort((a, b) => order(a) - order(b))
+  .map((w) => ({
+    ...w,
+    community: true,
+    name: w.discovered && english() ? w.en : w.name,
+    originalName: w.name,
+    author: w.author || '匿名致谢',
+    area: w.discovered && english() ? w.placeEn : w.place,
+    kind: w.discovered
+      ? w.assembly
+        ? '模型试拼'
+        : w.medium === 'repository'
+          ? '项目仓库'
+          : '项目页面'
+      : '共建作品',
+    platform: w.pending ? '发现 · 待评' : w.discovered ? '已收录' : '共建作品',
+    cat: w.topic === 'campus' ? '高校' : w.topic === 'heritage' ? '古建与历史' : '城市与街区',
+    permission: w.assembly ? 'CC BY 4.0' : '',
+    why: '',
+    pointId: w.discovered && !w.assembly ? w.cityId : 'pin-' + coordinate(w.lat, w.lon),
+  }))
 
 const stateText = {
   queued: '已收件，等待分配评审',
@@ -75,6 +87,97 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
       '</div>'
   }
   function listing(w) {
+    if (w.discovered) {
+      const en = english()
+      display('read', en ? 'World map' : '世界地图', 'earth/' + w.pointId)
+      const btn = (u, n) =>
+        '<a class="primary-launch" href="' +
+        esc(u) +
+        '" ' +
+        (u.startsWith('/') ? '' : 'target="_blank" rel="noopener noreferrer"') +
+        '>' +
+        esc(n) +
+        '</a>'
+      const kind =
+        w.medium === 'repository'
+          ? en
+            ? 'Public repository'
+            : '公开仓库'
+          : w.medium === 'service'
+            ? en
+              ? 'Scene service'
+              : '三维服务'
+            : en
+              ? 'Source page'
+              : '项目原页'
+      const proof = w.checked
+        ? en
+          ? 'Opened and tested in a desktop browser.'
+          : '已在桌面浏览器实测交互。'
+        : en
+          ? 'The creator links this experience. Full loading was not verified.'
+          : '作者提供的体验入口，尚未确认完整加载。'
+      body.innerHTML =
+        '<div class="overline discovery-label">' +
+        (w.pending
+          ? en
+            ? 'Discovered · In review'
+            : '系统发现 · 待评'
+          : en
+            ? 'Listed'
+            : '已收录') +
+        '</div><h2 id="dt" data-verbatim>' +
+        esc(en ? w.en : w.originalName) +
+        '</h2><p class="desc" data-verbatim>' +
+        esc(en ? w.placeEn : w.place) +
+        ' · ' +
+        (w.assembly
+          ? en
+            ? 'Model origin, approximate'
+            : '采样原点近似位置'
+          : en
+            ? 'City-level location'
+            : '城市级位置') +
+        '</p><p>' +
+        (en ? 'Source credit' : '原页署名') +
+        '　<span data-verbatim>' +
+        esc(w.author) +
+        '</span></p>' +
+        '<div class="flow">' +
+        (w.assembly
+          ? btn(
+              '/world/' + w.assembly + '?lang=' + (en ? 'en' : 'zh'),
+              en ? 'Explore buildings' : '进入试拼',
+            )
+          : w.live
+            ? btn(w.live, en ? 'Open experience' : '直接体验')
+            : '') +
+        (w.live === w.url ? '' : href(w.url, kind)) +
+        '</div>' +
+        '<p class="muted">' +
+        (w.assembly
+          ? en
+            ? 'Local origin and triangulated buildings. CC BY 4.0.'
+            : '采用局部原点，建筑已三角化。CC BY 4.0。'
+          : w.live
+            ? proof
+            : en
+              ? 'Reference only. No verified interactive link.'
+              : '仅供查阅，尚无已核实的在线体验。') +
+        '</p><hr><p class="muted">' +
+        (en
+          ? 'Found through public sources. This listing does not imply that the creator submitted or licensed the work.'
+          : '来源为公开检索。原作者未以此条目投稿，外链索引不代表授权使用模型。') +
+        '</p><div class="flow">' +
+        (w.pending
+          ? link('review/' + w.id, en ? 'Review this work' : '参与评审', 'small-btn')
+          : '') +
+        link('earth/' + w.pointId, en ? 'Show on map' : '在地图查看') +
+        link('correct/' + w.id, en ? 'Report or request removal' : '纠错或撤下') +
+        '</div><div id="workThanks"></div>'
+      if (!w.pending) showCredits($('workThanks'), esc, link, w.id)
+      return
+    }
     display('read', '共建作品', 'earth/' + w.pointId)
     body.innerHTML =
       '<div class="overline">共建作品</div><h2 id="dt" data-verbatim>' +

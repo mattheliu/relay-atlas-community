@@ -17,8 +17,8 @@ export async function hash(s) {
 export const voterId = (target, key) => hash('peer-v1|' + target + '|' + key)
 export const quota = (yes, no, local) => yes + no >= 3 && local >= 2 && yes * 3 >= 2 * (yes + no)
 const asPreview = (r) => {
-  const { name, place, url } = JSON.parse(r.card)
-  return { id: r.id, name, place, url }
+  const { name, place, url, discovered, en, placeEn } = JSON.parse(r.card)
+  return { id: r.id, name, place, url, ...(discovered ? { discovered: true, en, placeEn } : {}) }
 }
 export async function candidates(db, after) {
   if (!Number.isSafeInteger(after) || after < 0) return null
@@ -161,15 +161,13 @@ export async function snapshot(db, id) {
     local = results.filter((v) => v.familiar).length
   const nonces = results.map((v) => v.nonce).join(',')
   const version = (await hash(id + '|' + nonces)).slice(0, 12)
-  const reviews = results
-    .slice(0, 60)
-    .map(({ choice, familiar, reason, nick, advice }) => ({
-      choice,
-      familiar,
-      reason,
-      nick,
-      advice,
-    }))
+  const reviews = results.slice(0, 60).map(({ choice, familiar, reason, nick, advice }) => ({
+    choice,
+    familiar,
+    reason,
+    nick,
+    advice,
+  }))
   return { nonces, panel: { version, yes, no, local, ready: quota(yes, no, local), reviews } }
 }
 export async function archiveSummary(db) {
@@ -183,9 +181,9 @@ export async function archiveSummary(db) {
 export function publishGuard(db, nonces, x) {
   return db
     .prepare(
-      "UPDATE submissions SET state='published',revision=revision+1 WHERE id=? AND issue=? AND revision=? AND state='review' AND request='' AND peer=1 AND card IS NOT NULL AND (" +
+      "UPDATE submissions SET state='published',revision=revision+1,index_rights=CASE WHEN origin_key IS NOT NULL THEN ? ELSE NULL END WHERE id=? AND issue=? AND revision=? AND state='review' AND request='' AND peer=1 AND card IS NOT NULL AND (" +
         nonceList +
         ')=?',
     )
-    .bind(x.id, x.issue, x.revision, x.id, nonces)
+    .bind(x.rights || null, x.id, x.issue, x.revision, x.id, nonces)
 }

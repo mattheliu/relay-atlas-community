@@ -45,3 +45,7 @@ This is the main development repository. With Node.js 24, run `npm ci` and `npm 
 ## 许可与署名 · License and credits
 
 原创代码按 [MIT](LICENSE) 授权。地图数据、字体与第三方作品适用各自的条款。Original code is MIT licensed. Data, fonts, and linked works have separate terms. See [Sources](SOURCES.md).
+
+### 在地图上找作品 · Explore the map
+
+[发现待评 / In review](https://relay-atlas.leonliuzx.chatgpt.site/#discover) · [体验入口 / Experiences](https://relay-atlas.leonliuzx.chatgpt.site/#play) · [模型试拼 / 3D lab](https://relay-atlas.leonliuzx.chatgpt.site/world/delft) · [新增来源和模型的核验办法 / Registration guide](docs/DISCOVERY.md)

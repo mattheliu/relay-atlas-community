@@ -12,7 +12,10 @@ await build({
   outfile: out + '/worker/index.js',
   bundle: true,
   format: 'esm',
-  define: { __REVIEW_DIGEST__: JSON.stringify(digest) },
+  define: {
+    __REVIEW_DIGEST__: JSON.stringify(digest),
+    __DISCOVERY_PUBLIC__: JSON.stringify(process.env.DISCOVERY_PUBLIC || ''),
+  },
   loader: { '.html': 'text' },
   target: 'es2022',
   legalComments: 'none',

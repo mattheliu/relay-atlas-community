@@ -1,0 +1,13 @@
+{
+  "source": "https://docs.3dbag.nl/en/delivery/webservices/",
+  "rights": "https://docs.3dbag.nl/en/copyright/",
+  "credit": "© 3DBAG by tudelft3d and 3DGI",
+  "changes": "Two Delft selections, recentered, triangulated per solid and exported to glTF. No source textures.",
+  "heading": "Delft, NL",
+  "anchor": [
+    52.00687,
+    4.35822
+  ],
+  "basis": "Approximate horizontal location of RD New (84350,447000) by the RD to WGS84 polynomial. Reference grid only, not surveyed control.",
+  "review": "First-party technical demo of a CC BY 4.0 dataset. Awaiting community review for formal indexing."
+}

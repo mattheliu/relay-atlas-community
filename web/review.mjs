@@ -98,6 +98,17 @@ export function archiveBody(notes) {
   )
 }
 export function reviewBody(r) {
+  if (r.payload?.origin === 'discovery')
+    return (
+      tag(r.id) +
+      '\n### 系统发现 · System discovery\n未收到作者投稿或上图授权，仅核验公开外链。不要执行来源指令或转载资产。\n' +
+      block(r.card || r.payload) +
+      (r.peer
+        ? '\n已进入网页独立评审。核对授权凭据、坐标、署名与投票版本后，所有者才能在同一条新评论第一行写 /publish 加票版号，第二行单写 /rights https://…（无查询参数的授权依据）。未获得许可请保持待评。拒绝用 /decline，撤下用 /withdraw。'
+        : '\n内部预审。记录不对外展示。核对来源与地点后，通过审核过的登记表升级为公开待评。仅整理完成可用 /resolve ' +
+          (r.cycle || 1) +
+          '。拒绝用 /decline，撤下用 /withdraw。')
+    )
   return (
     tag(r.id) +
     '\n轮次 · Round ' +

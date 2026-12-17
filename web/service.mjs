@@ -11,6 +11,7 @@ import {
   receipt,
   authorFields,
 } from './desk.mjs'
+import { discover, discoveryRead } from './discovery.mjs'
 import { validateMail } from './intake.mjs'
 import { makeId } from '../skills/relay-atlas-submit/scripts/records.mjs'
 import {
@@ -75,10 +76,21 @@ async function rate(db, req, domain = 'post') {
     return a.results[0].hits <= (ip === 'unknown' ? 250 : 40) && b.results[0].hits <= 800
   return a.results[0].hits <= (ip === 'unknown' ? 60 : 10) && b.results[0].hits <= 120
 }
-export async function serve(req, db, digest, html) {
+export async function serve(req, db, digest, html, discoveryKey = '', models = {}) {
   try {
     const { pathname: path, origin } = new URL(req.url)
     const get = req.method === 'GET' || req.method === 'HEAD'
+    if (get && Object.hasOwn(models, path)) {
+      return new Response(req.method === 'HEAD' ? null : models[path], {
+        headers: {
+          ...headers,
+          'Content-Type': 'text/html;charset=UTF-8',
+          'Content-Security-Policy':
+            "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+        },
+      })
+    }
+    if (get && path === '/api/discoveries') return json(await discoveryRead(db))
     if (get && path === '/favicon.ico') return new Response(null, { status: 204 })
     if (get && path === '/api/credits') return json(await credits(db))
     if (get && path === '/api/peers') {
@@ -97,7 +109,7 @@ export async function serve(req, db, digest, html) {
         .all()
       const cards = results.map(({ id, card }) => ({ id, ...JSON.parse(card) }))
       if (path === '/api/works') return json(cards)
-      const payload = JSON.stringify(cards)
+      const payload = JSON.stringify([...cards, ...(await discoveryRead(db))])
         .replaceAll('<', '\\u003c')
         .replaceAll('>', '\\u003e')
         .replaceAll('&', '\\u0026')
@@ -120,6 +132,15 @@ export async function serve(req, db, digest, html) {
       )
     }
     if (req.method !== 'POST') return error(404)
+    if (path === '/api/discovery/v1') {
+      if (!discoveryKey || req.headers.has('origin') || !req.headers.has('X-Discovery-Signature'))
+        return error(403)
+      try {
+        return await discover(req, db, await parse(req), discoveryKey, json, error)
+      } catch {
+        return error(400)
+      }
+    }
     const sync = path === '/api/review'
     if (sync) {
       if (!digest || (await hash(req.headers.get('X-Relay-Key') || '')) !== digest)
@@ -177,7 +198,7 @@ export async function serve(req, db, digest, html) {
       if (x.action === 'list') {
         const { results } = await db
           .prepare(
-            "SELECT id,issue,revision,state,peer,cycle,created,request,manager_note,command_id,card IS NOT NULL AS mapped FROM submissions WHERE issue IS NOT NULL AND state NOT IN ('withdrawn','declined') AND issue>? ORDER BY issue LIMIT 100",
+            "SELECT id,issue,revision,state,peer,cycle,created,request,manager_note,command_id,card IS NOT NULL AS mapped, origin_key IS NOT NULL AS discovered, origin_hash<>observed_hash AS changed FROM submissions WHERE issue IS NOT NULL AND state NOT IN ('withdrawn','declined') AND issue>? ORDER BY issue LIMIT 100",
           )
           .bind(x.after || 0)
           .all()
@@ -242,11 +263,19 @@ export async function serve(req, db, digest, html) {
         ['review', 'published', 'declined', 'withdrawn'].includes(x.state)
       ) {
         const current = await db
-          .prepare('SELECT peer,request FROM submissions WHERE id=?')
+          .prepare('SELECT peer,request,origin_key FROM submissions WHERE id=?')
           .bind(x.id)
           .first()
         if (x.state === 'published' && current?.request) return error(409)
         if (x.state === 'published' && current?.peer) {
+          if (
+            current.origin_key &&
+            (typeof x.rights !== 'string' ||
+              !/^https:\/\/[^\s]{6,350}$/.test(x.rights) ||
+              new URL(x.rights).username ||
+              /[?#]/.test(x.rights))
+          )
+            return error(409)
           const { nonces, panel } = await snapshot(db, x.id)
           if (!panel.ready || panel.version !== x.version) return error(409)
           stmt = publishGuard(db, nonces, x)

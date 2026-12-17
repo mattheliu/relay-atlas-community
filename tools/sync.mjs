@@ -76,7 +76,16 @@ for (let batch = 0; batch < 6 && queue.length; batch++) {
       let item = issues.find((i) => isReview(i, r.id))
       if (!item) {
         item = await api('/issues', {
-          title: '[Atlas] ' + r.id + ' · 同行评审 / Peer review',
+          title:
+            '[Atlas] ' +
+            r.id +
+            (r.payload?.origin === 'discovery'
+              ? r.payload.category === 'geometry'
+                ? ' · 资产核验 / Geometry'
+                : r.peer
+                  ? ' · 发现待评 / Discovery'
+                  : ' · 内部核验 / Source check'
+              : ' · 同行评审 / Peer review'),
           body: reviewBody(r),
         })
         issues.push(item)
@@ -180,10 +189,27 @@ for (;;) {
         !['withdrawn', 'declined'].includes(result)
       )
         result = 'published'
+      let rights
+      if (row.discovered && mapped && result === 'published') {
+        const approval = current
+          .filter((c) => ownerCommand(c, owner) === '/publish ' + panel?.version)
+          .sort((a, b) => b.id - a.id)[0]
+        rights = approval?.body
+          ?.split(/\r?\n/)[1]
+          ?.match(/^\/rights (https:\/\/[^\s?#]{6,350})$/)?.[1]
+        if (!rights) result = 'review'
+      }
       if (row.request && result === 'published') result = 'review'
       checked++
       if (result === state || (state === 'accepted' && result === 'published')) continue
-      await sync('decision', { id, issue, revision, state: result, version: panel?.version })
+      await sync('decision', {
+        id,
+        issue,
+        revision,
+        state: result,
+        version: panel?.version,
+        rights,
+      })
       changed++
     } catch {
       failures++

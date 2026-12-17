@@ -262,7 +262,15 @@ function row(x, i) {
       '>' +
       esc(x.area) +
       '</small><small class="kind">' +
-      esc(x.live ? '可体验' : x.kind) +
+      esc(
+        x.checked === true
+          ? '实测体验'
+          : x.discovered && x.live
+            ? '体验入口'
+            : x.live
+              ? '可体验'
+              : x.kind,
+      ) +
       '</small>' +
       icon('arrow'),
     'record',
@@ -345,6 +353,10 @@ function chapter() {
     '</select><select id="use" aria-label="可用范围">' +
     choice('', '全部形式', filter.use) +
     choice('live', '有体验入口', filter.use) +
+    choice('pending', '发现 · 待评', filter.use) +
+    choice('listed', '已收录', filter.use) +
+    choice('tested', '实测体验', filter.use) +
+    choice('models', '模型试拼', filter.use) +
     choice('assets', '含开放资产', filter.use) +
     choice('repo', '项目仓库', filter.use) +
     '</select></div>' +
@@ -353,16 +365,37 @@ function chapter() {
     let q = filter.q.toLowerCase().replace(/[’‘]/g, "'").trim().split(/\s+/)
     const found = works.filter(
       (x) =>
-        (!filter.cat || (x.community ? 'community' : groupFor(x).id) === filter.cat) &&
+        (!filter.cat ||
+          (filter.cat === 'community' ? x.community : groupFor(x)?.id === filter.cat)) &&
         (!filter.city || city(x) === filter.city) &&
         (!filter.use ||
-          (filter.use === 'live'
-            ? x.live
-            : filter.use === 'assets'
-              ? x.permission.startsWith('CC')
-              : x.platform === 'GitHub')) &&
+          (filter.use === 'pending'
+            ? x.pending
+            : filter.use === 'listed'
+              ? !x.pending
+              : filter.use === 'tested'
+                ? x.checked === true
+                : filter.use === 'models'
+                  ? x.assembly
+                  : filter.use === 'live'
+                    ? x.live
+                    : filter.use === 'assets'
+                      ? x.permission.startsWith('CC')
+                      : x.platform === 'GitHub' || x.medium === 'repository')) &&
         q.every((s) =>
-          searchable(x.name, x.area, x.author, x.why, x.kind, x.cat, x.platform).includes(s),
+          searchable(
+            x.name,
+            x.area,
+            x.author,
+            x.why,
+            x.kind,
+            x.cat,
+            x.platform,
+            x.originalName || '',
+            x.placeEn || '',
+            x.en || '',
+            x.place || '',
+          ).includes(s),
         ),
     )
     $('count').textContent = '找到 ' + found.length + ' 组作品'
@@ -857,7 +890,15 @@ function route() {
   else if (name === 'earthinfo') earth.info()
   else if (name === 'locations') atlas.directory()
   else if (name === 'geoinfo') atlas.info()
-  else if (name === 'index') chapter()
+  else if (['discover', 'play', 'models'].includes(name)) {
+    filter = {
+      q: '',
+      cat: '',
+      city: '',
+      use: { discover: 'pending', play: 'live', models: 'models' }[name],
+    }
+    chapter()
+  } else if (name === 'index') chapter()
   else if (name === 'city') {
     try {
       id = decodeURIComponent(id)

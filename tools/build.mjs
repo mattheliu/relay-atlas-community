@@ -67,3 +67,4 @@ async function license(p) {
   return (await read(p)).replaceAll('--', '—')
 }
 await writeFile(hosted ? 'dist/hosted.html' : 'dist/index.html', html)
+await import('./assemblies.mjs')

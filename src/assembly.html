@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>代尔夫特 · 五栋建筑的替换实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeeade;color:#1c3533;font:16px/1.5 system-ui,sans-serif}
+#c{display:block;width:100%;height:100dvh;touch-action:none}header,main,footer,aside{position:absolute;z-index:1}header{left:4%;top:5%;pointer-events:none}
+h1{font:500 clamp(28px,4vw,65px)/1 Georgia,serif;margin:20px 0 12px;letter-spacing:-.04em}small{font:12px/1.6 ui-monospace,monospace;letter-spacing:.05em}
+aside{right:4%;top:5%;text-align:right}#count{font:44px/1.3 Georgia}#current{color:#a5411c}
+main{left:4%;bottom:10%;max-width:92%}nav{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+button{padding:10px 13px;font:inherit;color:inherit;background:#fffcf0d9;border:none;border-radius:4px;cursor:pointer}button.on,button:hover{color:#fff;background:#193b38}
+button[data-lod=swap].on{background:#af4f28}footer{bottom:1%;right:4%;font:12px/1.5 system-ui;text-align:right;width:92%}a{color:inherit}#error{color:#af4f28}
+@media(max-width:715px){small,footer{font-size:12px}main{bottom:17%}body,button{font-size:14px}button{padding:7px}#count{font-size:27px}header p{display:none}header,aside{top:3%}}
+</style><body><canvas id=c></canvas><header><small>接力集　/　模型试拼</small><h1>Delft, NL</h1>代尔夫特 · 五栋建筑<p>赤陶色为替换对象 <span id=id></span><br>建成年 <span id=built></span>　/　点云年份 2023<br>地面为示意，网格边长 10 米</p></header>
+<aside>全场三角面<br><b id=count>…</b><br><span id=current></span></aside>
+<main><div id=error hidden>显示失败，请用支持 WebGL 2 的浏览器打开。</div>拖动环视 · 滚轮缩放 · 右键平移
+<nav><button data-region=0>单栋近看</button><button data-region=1>西南两栋</button><button data-region=3>东北三栋</button><button data-region=2>全部定位</button></nav>
+<nav><button data-lod="1.2">LOD 1.2</button><button data-lod="1.3">1.3</button><button data-lod="2.2">2.2</button><button data-lod=swap>仅替换一栋</button><button id=undo>还原至 1.2</button></nav></main>
+<footer><a id="back" href="/#models">返回地图</a>　|　<a href="https://docs.3dbag.nl/en/copyright/">© 3DBAG by tudelft3d and 3DGI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>已选区、重设原点、三角化、分层着色并转换为 GLB。<a href="https://docs.3dbag.nl/en/delivery/webservices/">数据服务</a></footer>
+<script type=application/json id=model>@@MODEL@@</script><script>@@BUNDLE@@</script></body></html>

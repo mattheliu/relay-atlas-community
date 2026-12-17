@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite'
 import { readFileSync } from 'node:fs'
 import { serve, hash } from '../web/service.mjs'
-export async function fixture(html = '<!--COMMUNITY-->') {
+export async function fixture(html = '<!--COMMUNITY-->', discoveryKey = '', models = {}) {
   const d = new DatabaseSync(':memory:')
   d.exec(
     readFileSync('web/drizzle/0000_queue.sql', 'utf8').replaceAll('--> statement-breakpoint', ''),
@@ -14,6 +14,12 @@ export async function fixture(html = '<!--COMMUNITY-->') {
   )
   d.exec(
     readFileSync('web/drizzle/0002_review_desk.sql', 'utf8').replaceAll(
+      '--> statement-breakpoint',
+      '',
+    ),
+  )
+  d.exec(
+    readFileSync('web/drizzle/0003_discovery.sql', 'utf8').replaceAll(
       '--> statement-breakpoint',
       '',
     ),
@@ -51,7 +57,7 @@ export async function fixture(html = '<!--COMMUNITY-->') {
     },
   }
   const digest = await hash('test-key')
-  const handle = (req) => serve(req, db, digest, html)
+  const handle = (req) => serve(req, db, digest, html, discoveryKey, models)
   const call = async (route, data, headers = {}) =>
     handle(
       new Request('https://site.test/api/' + route, {

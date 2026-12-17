@@ -94,10 +94,12 @@ export function worldIndex(data, works) {
         lat: w.lat,
         lon: w.lon,
         community: true,
-        keys: [norm(w.place)],
+        keys: [norm(w.place), norm(w.placeEn || w.place)],
         items: [],
       })
-    points.get(w.pointId).items.push(w)
+    const p = points.get(w.pointId)
+    if (w.discovered) p.keys.push(norm(w.place), norm(w.placeEn))
+    p.items.push(w)
   }
   const spots = [...points.values()].filter((c) => c.items.length)
   const byWork = new Map(spots.flatMap((c) => c.items.map((w) => [w.id, c])))
@@ -131,7 +133,19 @@ export function worldIndex(data, works) {
     }
     exact.sort((a, b) => Number(!!b.items.length) - Number(!!a.items.length))
     const records = works
-      .filter((w) => norm(searchable(w.name, w.author, w.area)).includes(q.replace(/[’‘]/g, "'")))
+      .filter((w) =>
+        norm(
+          searchable(
+            w.name,
+            w.author,
+            w.area,
+            w.en || '',
+            w.originalName || '',
+            w.placeEn || '',
+            w.place || '',
+          ),
+        ).includes(q.replace(/[’‘]/g, "'")),
+      )
       .map((w) => ({ w, c: byWork.get(w.id) }))
     return [
       ...exact.slice(0, 3),

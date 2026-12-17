@@ -809,5 +809,15 @@
   "已署名": "Credited",
   "已收意见": "Responses",
   "等待作者补证": "Waiting for evidence",
-  "作者可在回执页查看问题类别、回复补证。": "Authors can see suggestions and respond on the receipt page."
+  "作者可在回执页查看问题类别、回复补证。": "Authors can see suggestions and respond on the receipt page.",
+  "发现 · 待评": "Discovered · In review",
+  "系统发现 · 待评": "Found · In review",
+  "系统发现的公开外链。请核对地点、作者与授权。": "Public link found by the index. Check the location, credit and rights.",
+  "实测体验": "Tested",
+  "体验入口": "Experiences",
+  "模型试拼": "3D lab",
+  "已收录": "Listed",
+  "项目页面": "Project page",
+  "代尔夫特": "Delft",
+  "查看项目详情": "Open project details"
 }

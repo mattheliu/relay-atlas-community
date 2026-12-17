@@ -1,0 +1,487 @@
+{
+  "origin": [
+    84350,
+    447000,
+    0
+  ],
+  "crs": "EPSG:7415",
+  "unit": "m",
+  "axes": "E, H(NAP), -N",
+  "by": "© 3DBAG by tudelft3d and 3DGI",
+  "rights": "https://docs.3dbag.nl/en/copyright/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "modified": "Two Delft selections, recentered, triangulated per solid and exported to glTF. No source textures.",
+  "docs": [
+    {
+      "url": "https://api.3dbag.nl/collections/pand/items?bbox=84200,446900,84290,446990&limit=8",
+      "sha256": "130619d9cd023e22122b91342960001f334d37d5773cbe2a54f39706175b5b88",
+      "bytes": 65508,
+      "fetched": "2026-12-17T11:09:07+00:00",
+      "license": "CC BY 4.0",
+      "licenseURL": "https://docs.3dbag.nl/en/copyright/",
+      "features": 2,
+      "transform": {
+        "scale": [
+          0.001,
+          0.001,
+          0.001
+        ],
+        "translate": [
+          84202.1515,
+          446865.571,
+          0.0005009765624990337
+        ]
+      },
+      "cityjson": "2.0"
+    },
+    {
+      "url": "https://api.3dbag.nl/collections/pand/items?bbox=84460,447080,84530,447150&limit=6",
+      "sha256": "2217664b9409c9138f08d42e4149ac226cbcac6f3fb64658654a9eb2380b089d",
+      "bytes": 20471,
+      "fetched": "2026-12-17T11:09:07+00:00",
+      "license": "CC BY 4.0",
+      "licenseURL": "https://docs.3dbag.nl/en/copyright/",
+      "features": 3,
+      "transform": {
+        "scale": [
+          0.001,
+          0.001,
+          0.001
+        ],
+        "translate": [
+          84444.8935,
+          447109.383,
+          0.0005009765624990337
+        ]
+      },
+      "cityjson": "2.0"
+    }
+  ],
+  "slots": [
+    {
+      "id": "NL.IMBAG.Pand.0503100000029905-0",
+      "parent": "NL.IMBAG.Pand.0503100000029905",
+      "constructed": 1885,
+      "pointYear": 2023,
+      "source": "ahn5",
+      "sha256": "130619d9cd023e22122b91342960001f334d37d5773cbe2a54f39706175b5b88",
+      "vertexPool": 601,
+      "lods": {
+        "1.2": {
+          "triangles": 96,
+          "holes": 0,
+          "surfaces": 27,
+          "nonManifold": 0,
+          "dropped": 0,
+          "min": [
+            -134.43249999999534,
+            1.159500976562499,
+            -4.163000000000466
+          ],
+          "max": [
+            -104.9314999999915,
+            14.0885009765625,
+            59.084000000031665
+          ],
+          "area": 3912.887,
+          "volume": 11602.96,
+          "maxPlanarResidualM": 0
+        },
+        "1.3": {
+          "triangles": 316,
+          "holes": 0,
+          "surfaces": 87,
+          "nonManifold": 0,
+          "dropped": 0,
+          "min": [
+            -134.43249999999534,
+            1.159500976562499,
+            -4.163000000000466
+          ],
+          "max": [
+            -104.9314999999915,
+            20.072500976562498,
+            59.084000000031665
+          ],
+          "area": 4201.179,
+          "volume": 10978.873,
+          "maxPlanarResidualM": 0
+        },
+        "2.2": {
+          "triangles": 844,
+          "holes": 0,
+          "surfaces": 252,
+          "nonManifold": 0,
+          "dropped": 0,
+          "min": [
+            -134.43249999999534,
+            1.159500976562499,
+            -4.163000000000466
+          ],
+          "max": [
+            -104.9314999999915,
+            21.0125009765625,
+            59.084000000031665
+          ],
+          "area": 3931.732,
+          "volume": 10057.11,
+          "maxPlanarResidualM": 0.00139
+        }
+      }
+    },
+    {
+      "id": "NL.IMBAG.Pand.0503100000036329-0",
+      "parent": "NL.IMBAG.Pand.0503100000036329",
+      "constructed": 2020,
+      "pointYear": 2023,
+      "source": "ahn5",
+      "sha256": "130619d9cd023e22122b91342960001f334d37d5773cbe2a54f39706175b5b88",
+      "vertexPool": 552,
+      "lods": {
+        "1.2": {
+          "triangles": 28,
+          "holes": 0,
+          "surfaces": 10,
+          "nonManifold": 0,
+          "dropped": 0,
+          "min": [
+            -147.84849999999278,
+            0.13450097656249904,
+            71.90700000000652
+          ],
+          "max": [
+            -91.63149999998859,
+            28.5815009765625,
+            134.42900000000373
+          ],
+          "area": 9556.489,
+          "volume": 59632.099,
+          "maxPlanarResidualM": 0
+        },
+        "1.3": {
+          "triangles": 528,
+          "holes": 0,
+          "surfaces": 153,
+          "nonManifold": 0,
+          "dropped": 0,
+          "min": [
+            -147.84849999999278,
+            0.13450097656249904,
+            71.90700000000652
+          ],
+          "max": [
+            -91.63149999998859,
+            32.0935009765625,
+            134.42900000000373
+          ],
+          "area": 10275.019,
+          "volume": 44909.924,
+          "maxPlanarResidualM": 0
+        },
+        "2.2": {
+          "triangles": 568,
+          "holes": 1,
+          "surfaces": 167,
+          "nonManifold": 0,
+          "dropped": 0,
+          "min": [
+            -147.84849999999278,
+            0.13450097656249904,
+            71.90700000000652
+          ],
+          "max": [
+            -91.63149999998859,
+            32.5905009765625,
+            134.42900000000373
+          ],
+          "area": 10261.611,
+          "volume": 44616.248,
+          "maxPlanarResidualM": 0.00279
+        }
+      }
+    },
+    {
+      "id": "NL.IMBAG.Pand.0503100000000199-0",
+      "parent": "NL.IMBAG.Pand.0503100000000199",
+      "constructed": 1800,
+      "pointYear": 2023,
+      "source": "ahn5",
+      "sha256": "2217664b9409c9138f08d42e4149ac226cbcac6f3fb64658654a9eb2380b089d",
+      "vertexPool": 63,
+      "lods": {
+        "1.2": {
+          "triangles": 12,
+          "holes": 0,
+          "surfaces": 6,
+          "nonManifold": 0,
+          "dropped": 0,
+          "min": [
+            136.6435000000056,
+            0.49550097656249903,
+            -154.27599999995437
+          ],
+          "max": [
+            153.02350000001024,
+            10.5885009765625,
+            -141.32699999999022
+          ],
+          "area": 653.563,
+          "volume": 1052.254,
+          "maxPlanarResidualM": 0
+        },
+        "1.3": {
+          "triangles": 28,
+          "holes": 0,
+          "surfaces": 11,
+          "nonManifold": 0,
+          "dropped": 0,
+          "min": [
+            136.6435000000056,
+            0.49550097656249903,
+            -154.27599999995437
+          ],
+          "max": [
+            153.02350000001024,
+            11.116500976562499,
+            -141.32699999999022
+          ],
+          "area": 606.564,
+          "volume": 856.458,
+          "maxPlanarResidualM": 0
+        },
+        "2.2": {
+          "triangles": 86,
+          "holes": 0,
+          "surfaces": 29,
+          "nonManifold": 0,
+          "dropped": 0,
+          "min": [
+            136.6435000000056,
+            0.49550097656249903,
+            -154.27599999995437
+          ],
+          "max": [
+            153.02350000001024,
+            12.1155009765625,
+            -141.32699999999022
+          ],
+          "area": 584.37,
+          "volume": 814.55,
+          "maxPlanarResidualM": 0.00068
+        }
+      }
+    },
+    {
+      "id": "NL.IMBAG.Pand.0503100000002046-0",
+      "parent": "NL.IMBAG.Pand.0503100000002046",
+      "constructed": 1850,
+      "pointYear": 2023,
+      "source": "ahn5",
+      "sha256": "2217664b9409c9138f08d42e4149ac226cbcac6f3fb64658654a9eb2380b089d",
+      "vertexPool": 52,
+      "lods": {
+        "1.2": {
+          "triangles": 20,
+          "holes": 0,
+          "surfaces": 8,
+          "nonManifold": 0,
+          "dropped": 0,
+          "min": [
+            94.89350000000559,
+            0.7875009765624991,
+            -132.12099999998463
+          ],
+          "max": [
+            115.9895000000106,
+            12.068500976562499,
+            -113.65199999994365
+          ],
+          "area": 1023.547,
+          "volume": 2072.471,
+          "maxPlanarResidualM": 0
+        },
+        "1.3": {
+          "triangles": 20,
+          "holes": 0,
+          "surfaces": 8,
+          "nonManifold": 0,
+          "dropped": 0,
+          "min": [
+            94.89350000000559,
+            0.7875009765624991,
+            -132.12099999998463
+          ],
+          "max": [
+            115.9895000000106,
+            12.068500976562499,
+            -113.65199999994365
+          ],
+          "area": 1023.547,
+          "volume": 2072.471,
+          "maxPlanarResidualM": 0
+        },
+        "2.2": {
+          "triangles": 76,
+          "holes": 0,
+          "surfaces": 28,
+          "nonManifold": 0,
+          "dropped": 0,
+          "min": [
+            94.89350000000559,
+            0.7875009765624991,
+            -132.12099999998463
+          ],
+          "max": [
+            115.9895000000106,
+            13.9315009765625,
+            -113.65199999994365
+          ],
+          "area": 1055.827,
+          "volume": 1975.068,
+          "maxPlanarResidualM": 0.00147
+        }
+      }
+    },
+    {
+      "id": "NL.IMBAG.Pand.0503100000002051-0",
+      "parent": "NL.IMBAG.Pand.0503100000002051",
+      "constructed": 1649,
+      "pointYear": 2023,
+      "source": "ahn5",
+      "sha256": "2217664b9409c9138f08d42e4149ac226cbcac6f3fb64658654a9eb2380b089d",
+      "vertexPool": 71,
+      "lods": {
+        "1.2": {
+          "triangles": 40,
+          "holes": 0,
+          "surfaces": 13,
+          "nonManifold": 0,
+          "dropped": 0,
+          "min": [
+            98.37450000000536,
+            1.039500976562499,
+            -123.44599999999627
+          ],
+          "max": [
+            119.0795000000071,
+            13.635500976562499,
+            -109.38299999997253
+          ],
+          "area": 987.535,
+          "volume": 1550.057,
+          "maxPlanarResidualM": 0
+        },
+        "1.3": {
+          "triangles": 48,
+          "holes": 0,
+          "surfaces": 16,
+          "nonManifold": 0,
+          "dropped": 0,
+          "min": [
+            98.37450000000536,
+            1.039500976562499,
+            -123.44599999999627
+          ],
+          "max": [
+            119.0795000000071,
+            13.6655009765625,
+            -109.38299999997253
+          ],
+          "area": 964.298,
+          "volume": 1530.964,
+          "maxPlanarResidualM": 0
+        },
+        "2.2": {
+          "triangles": 66,
+          "holes": 0,
+          "surfaces": 22,
+          "nonManifold": 0,
+          "dropped": 0,
+          "min": [
+            98.37450000000536,
+            1.039500976562499,
+            -123.44599999999627
+          ],
+          "max": [
+            119.0795000000071,
+            15.818500976562499,
+            -109.38299999997253
+          ],
+          "area": 921.507,
+          "volume": 1414.726,
+          "maxPlanarResidualM": 0.00059
+        }
+      }
+    }
+  ],
+  "models": {
+    "1.2": {
+      "filename": "Delft-LOD1.2.glb",
+      "triangles": 196,
+      "positionBytes": 7056,
+      "bytes": 9940,
+      "sha256": "e912d5a3ecdc71aa347ce7ff9b60ef32d86e8340afeba083b44bc410f0215e31",
+      "readTris": 196,
+      "meshes": 5
+    },
+    "1.3": {
+      "filename": "Delft-LOD1.3.glb",
+      "triangles": 940,
+      "positionBytes": 33840,
+      "bytes": 36740,
+      "sha256": "2ce8baad08787e82537afd5b0e0c38d5ceebf241f5e2175ec13d53255f366fa5",
+      "readTris": 940,
+      "meshes": 5
+    },
+    "2.2": {
+      "filename": "Delft-LOD2.2.glb",
+      "triangles": 1640,
+      "positionBytes": 59040,
+      "bytes": 61944,
+      "sha256": "ac38d0bf1443faba72a44f5b2327bcb90bc7c9e3b59a7f6a762635fc2b1f91e4",
+      "readTris": 1640,
+      "meshes": 5
+    }
+  },
+  "float32RoundtripM": 0.0000075683637987822294,
+  "swap": {
+    "id": "NL.IMBAG.Pand.0503100000029905-0",
+    "before": {
+      "count": 196,
+      "hash": "51e754e7da04aa034644f42083adb2407beffaba06a5a48392d084262af35dfb",
+      "parts": {
+        "NL.IMBAG.Pand.0503100000029905-0": "46b53ffe1222d2ae9e9c764a9c4c4aa925dd3be6dac27b982bf262b9c3dfb3c1",
+        "NL.IMBAG.Pand.0503100000036329-0": "ce4d3013c6fdabf6705919b9eb3ac9f69e99fb1776a20989b7ba6dbfea9ed54f",
+        "NL.IMBAG.Pand.0503100000000199-0": "97576feb24852c4e7d818103cd7933077af880f14e94e683790e4336eb0d241e",
+        "NL.IMBAG.Pand.0503100000002046-0": "e75e484e08bdc902e2822478aa4e5107c15cbf6e13c3d746ed5bc4f8dd6055bc",
+        "NL.IMBAG.Pand.0503100000002051-0": "edddace79452106e51357daf8ea2c048a47e146f6b1f9b1541bab6c8fe51ed94"
+      }
+    },
+    "after": {
+      "count": 944,
+      "hash": "912834292ca04a1a40de76ac989ab6ad1d6ab49ba203507254715bbe2481c434",
+      "parts": {
+        "NL.IMBAG.Pand.0503100000029905-0": "660ef1c3a61305952d4852a5c6fe86c4917c52625a9520bd4dbb664fe95ca600",
+        "NL.IMBAG.Pand.0503100000036329-0": "ce4d3013c6fdabf6705919b9eb3ac9f69e99fb1776a20989b7ba6dbfea9ed54f",
+        "NL.IMBAG.Pand.0503100000000199-0": "97576feb24852c4e7d818103cd7933077af880f14e94e683790e4336eb0d241e",
+        "NL.IMBAG.Pand.0503100000002046-0": "e75e484e08bdc902e2822478aa4e5107c15cbf6e13c3d746ed5bc4f8dd6055bc",
+        "NL.IMBAG.Pand.0503100000002051-0": "edddace79452106e51357daf8ea2c048a47e146f6b1f9b1541bab6c8fe51ed94"
+      }
+    },
+    "undo": {
+      "count": 196,
+      "hash": "51e754e7da04aa034644f42083adb2407beffaba06a5a48392d084262af35dfb",
+      "parts": {
+        "NL.IMBAG.Pand.0503100000029905-0": "46b53ffe1222d2ae9e9c764a9c4c4aa925dd3be6dac27b982bf262b9c3dfb3c1",
+        "NL.IMBAG.Pand.0503100000036329-0": "ce4d3013c6fdabf6705919b9eb3ac9f69e99fb1776a20989b7ba6dbfea9ed54f",
+        "NL.IMBAG.Pand.0503100000000199-0": "97576feb24852c4e7d818103cd7933077af880f14e94e683790e4336eb0d241e",
+        "NL.IMBAG.Pand.0503100000002046-0": "e75e484e08bdc902e2822478aa4e5107c15cbf6e13c3d746ed5bc4f8dd6055bc",
+        "NL.IMBAG.Pand.0503100000002051-0": "edddace79452106e51357daf8ea2c048a47e146f6b1f9b1541bab6c8fe51ed94"
+      }
+    },
+    "changed": [
+      "NL.IMBAG.Pand.0503100000029905-0"
+    ],
+    "unchangedNeighbors": 4
+  }
+}

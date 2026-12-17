@@ -1169,3 +1169,11 @@ html[lang='en'] #body .take-route h3 {
 html[lang='en'] .earth-text {
   text-wrap: balance;
 }
+
+.discovery-nav { display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin:13px 0 0;font-size:14px;line-height:1.65 }
+.discovery-nav a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+.discovery-nav a:first-child,.discovery-label,.discover-tag{color:#a0442b}
+.discovery-nav a:hover{opacity:.72}
+.primary-launch{background:#234b43;color:#fff!important;text-decoration:none;border-radius:4px;padding:.65rem 1.15rem;display:inline-block;font-size:16px}
+.primary-launch:hover{background:#153832}
+@media(max-width:760px){.discovery-nav{margin-top:8px;gap:5px 14px;justify-content:center}}

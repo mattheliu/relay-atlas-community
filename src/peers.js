@@ -1,5 +1,5 @@
 import { extraBallot, connectBallot, remember } from './desk.js'
-import { tr, searchable } from './locale.js'
+import { tr, searchable, english } from './locale.js'
 
 const $ = (id) => document.getElementById(id)
 const storageKey = 'atlas.peer.v1'
@@ -51,9 +51,10 @@ export function reviewRoom({ display, body, title, href, esc, link, baseWorks, t
             link(
               'review/' + w.id,
               '<strong data-verbatim>' +
-                esc(w.name) +
+                esc(english() && w.discovered ? w.en : w.name) +
                 '</strong><span data-verbatim>' +
-                esc(w.place) +
+                (w.discovered ? (english() ? 'Discovered · ' : '系统发现 · ') : '') +
+                esc(english() && w.discovered ? w.placeEn : w.place) +
                 ' · ' +
                 esc(new URL(w.url).hostname) +
                 '</span>',
@@ -86,7 +87,7 @@ export function reviewRoom({ display, body, title, href, esc, link, baseWorks, t
             link(
               'review/' + w.id,
               '<strong>' +
-                esc(w.name) +
+                esc(english() && w.discovered ? w.en : w.name) +
                 '</strong><span>' +
                 esc(w.area) +
                 ' · <span data-verbatim>' +
@@ -142,14 +143,18 @@ export function reviewRoom({ display, body, title, href, esc, link, baseWorks, t
       if (!box.isConnected) return
       const { mine, blocked, card } = data
       const source = w?.url || card.url
-      const meta = w ? '已收录 · 资料校对' : '新投稿 · 独立评审'
+      const meta = card?.discovered
+        ? '系统发现 · 待评'
+        : w
+          ? '已收录 · 资料校对'
+          : '新投稿 · 独立评审'
       box.innerHTML =
         '<div class="overline">' +
         meta +
         '</div><h2 id="dt" ' +
         (w ? '' : 'data-verbatim') +
         '>' +
-        esc(w?.name || card.name) +
+        esc(w?.name || (english() && card.discovered ? card.en : card.name)) +
         '</h2>' +
         (w
           ? '<p class="muted">' +
@@ -157,7 +162,9 @@ export function reviewRoom({ display, body, title, href, esc, link, baseWorks, t
             ' · <span data-verbatim>' +
             esc(w.author) +
             '</span></p>'
-          : '<p data-verbatim>' + esc(card.place) + '</p>') +
+          : '<p data-verbatim>' +
+            esc(english() && card.discovered ? card.placeEn : card.place) +
+            '</p>') +
         '<div class="flow">' +
         href(source, '查看原作') +
         '<span class="peer-domain" data-verbatim>' +
@@ -165,7 +172,11 @@ export function reviewRoom({ display, body, title, href, esc, link, baseWorks, t
         '</span><button class="link" id="copyReview">复制评审链接</button></div>' +
         (w
           ? '<p>' + esc(w.why) + '</p>'
-          : '<p class="muted">该外链来自投稿人，尚未核验。请勿下载或运行不明文件。</p>') +
+          : card.discovered
+            ? '<p class="muted">系统发现的公开外链。请核对地点、作者与授权。</p><div class="flow">' +
+              link('work/' + id, '查看项目详情') +
+              '</div>'
+            : '<p class="muted">该外链来自投稿人，尚未核验。请勿下载或运行不明文件。</p>') +
         '<hr><h3>' +
         (w ? '这条收录准确吗？' : '你建议把它放上地图吗？') +
         '</h3>' +

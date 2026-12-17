@@ -122,3 +122,41 @@ test('signed discovery never bypasses approval, submissions, ballots or hold', a
     close()
   }
 })
+test('Kowloon v9 direct-play upgrade leaves the review record, ballots and assignments intact', async () => {
+  const { db, handle, call, close } = await sampleSite()
+  try {
+    const url = 'https://hkcity3d.itch.io/hk-3d-city'
+    const key = '3'.repeat(64)
+    db.prepare('INSERT INTO volunteers (member,topics,joined) VALUES (?,?,?)')
+      .bind(key, JSON.stringify(['street']), Date.now())
+      .run()
+    const { id } = (await signed(handle, [make(url)])).results[0]
+    const row = () => db.prepare('SELECT * FROM submissions WHERE id=?').bind(id).first()
+    const old = { ...JSON.parse(row().card), live: url, checked: false }
+    delete old.testNote
+    delete old.testNoteEn
+    db.prepare('UPDATE submissions SET card=? WHERE id=?').bind(JSON.stringify(old), id).run()
+    const result = await call('ballot', {
+      action: 'vote', id, key, choice: 'yes', familiar: true, independent: true,
+      reason: 'Local fixture only', cycle: 1,
+    })
+    assert.equal(result.status, 200)
+    const snapshot = () => ({
+      row: row(),
+      ballots: db.prepare('SELECT * FROM ballots WHERE target=?').bind(id).all().results,
+      tasks: db.prepare('SELECT * FROM assignments').all().results,
+    })
+    const before = snapshot()
+    assert.equal(before.ballots.length, 1)
+    assert(before.tasks.length)
+    const [card] = await (await call('discoveries')).json()
+    assert.equal(card.id, id)
+    assert.equal(card.url, url)
+    assert.equal(card.live, 'https://hudli123.github.io/hk-neon-arcade-/hkcity.html')
+    assert(card.checked && card.pending && card.testNote && card.testNoteEn)
+    assert.equal((await (await call('peers')).json()).items[0].url, url)
+    assert.deepEqual(snapshot(), before)
+  } finally {
+    close()
+  }
+})

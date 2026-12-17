@@ -110,13 +110,16 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
             : en
               ? 'Source page'
               : '项目原页'
-      const proof = w.checked
+      const note = en ? w.testNoteEn : w.testNote
+      const proof = w.checked === true
         ? en
           ? 'Opened and tested in a desktop browser.'
           : '已在桌面浏览器实测交互。'
-        : en
-          ? 'The creator links this experience. Full loading was not verified.'
-          : '作者提供的体验入口，尚未确认完整加载。'
+        : note
+          ? ''
+          : en
+            ? 'The creator links this experience. Full loading was not verified.'
+            : '作者提供的体验入口，尚未确认完整加载。'
       body.innerHTML =
         '<div class="overline discovery-label">' +
         (w.pending
@@ -160,7 +163,7 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
             ? 'Local origin and triangulated buildings. CC BY 4.0.'
             : '采用局部原点，建筑已三角化。CC BY 4.0。'
           : w.live
-            ? proof
+            ? proof + (note ? (en && proof ? ' ' : '') + esc(note) : '')
             : en
               ? 'Reference only. No verified interactive link.'
               : '仅供查阅，尚无已核实的在线体验。') +

@@ -90,6 +90,17 @@ try {
     assert((await p.locator('#items a.record').count()) >= 84)
     await p.selectOption('#use', 'tested')
     assert.equal(await p.locator('#items a.record').count(), cards.filter((x) => x.checked).length)
+    const kowloon = cards.find((x) => x.url === 'https://hkcity3d.itch.io/hk-3d-city')
+    assert(kowloon?.checked)
+    await p.locator('#items a.record[href="#work/' + kowloon.id + '"]').click()
+    await p.waitForSelector('#body .primary-launch')
+    assert.equal(
+      await p.locator('#body .primary-launch').getAttribute('href'),
+      'https://hudli123.github.io/hk-neon-arcade-/hkcity.html',
+    )
+    assert.equal(await p.locator('#body a[href="' + kowloon.url + '"]').count(), 1)
+    assert((await p.locator('#body').innerText()).includes(lang === 'en' ? 'flew over Kowloon' : '飞过九龙街区'))
+    await snap('kowloon')
     await goto('earth')
     await p.locator('#worldq').fill('Fudan')
     await p

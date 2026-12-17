@@ -12,7 +12,9 @@
     "author": "bennix",
     "medium": "repository",
     "live": "https://bennix.github.io/FudanCampus/",
-    "checked": true
+    "checked": true,
+    "testNote": "从校门进入步行漫游。",
+    "testNoteEn": "Entered walking mode at the campus gate."
   },
   {
     "url": "https://github.com/FelixJiashengFu/uoft-digital-twin",
@@ -27,7 +29,9 @@
     "author": "FelixJiashengFu",
     "medium": "repository",
     "live": "https://felixjiashengfu.github.io/uoft-digital-twin/",
-    "checked": true
+    "checked": true,
+    "testNote": "拖动和缩放地图，查看不同的校园地标。",
+    "testNoteEn": "Dragged and zoomed the map to see different campus landmarks."
   },
   {
     "url": "https://docs.3dbag.nl/en/delivery/webservices/",
@@ -56,7 +60,9 @@
     "author": "wcqqq1214",
     "medium": "repository",
     "live": "https://wcqqq1214.github.io/gxu-campus-3d/",
-    "checked": false
+    "checked": false,
+    "testNote": "地点列表已打开。校园仍在加载，尚未验证三维操作。",
+    "testNoteEn": "The places list opened. The campus was still loading, so 3D controls remain unverified."
   },
   {
     "url": "https://github.com/zhipengGui/cqu-campus-3d",
@@ -71,7 +77,9 @@
     "author": "zhipengGui",
     "medium": "repository",
     "live": "https://zhipenggui.github.io/cqu-campus-3d/",
-    "checked": false
+    "checked": true,
+    "testNote": "从虎溪全景定位到科学中心，旋转并放大建筑。",
+    "testNoteEn": "Selected Huxi Science Center, rotated the view and zoomed in."
   },
   {
     "url": "https://github.com/wang-jiahao/gulou",
@@ -86,7 +94,9 @@
     "author": "Zackaria / wang-jiahao",
     "medium": "repository",
     "live": "https://wang-jiahao.github.io/gulou/",
-    "checked": false
+    "checked": false,
+    "testNote": "已到达北大楼准备画面。加载停在 50%，尚未进入漫步。",
+    "testNoteEn": "The North Building loading screen stayed at 50%. Walking remains unverified."
   },
   {
     "url": "https://github.com/realhansguo-ai/fudan-world",
@@ -101,7 +111,9 @@
     "author": "realhansguo-ai",
     "medium": "repository",
     "live": "https://realhansguo-ai.github.io/fudan-world/",
-    "checked": false
+    "checked": true,
+    "testNote": "进入正门场景，按 W 向前走。",
+    "testNoteEn": "Entered the main gate scene and moved forward with W."
   },
   {
     "url": "https://github.com/Lyl101010/SCU-Jiangan-3D",
@@ -116,7 +128,9 @@
     "author": "Lyl101010",
     "medium": "repository",
     "live": "https://lyl101010.github.io/SCU-Jiangan-3D/",
-    "checked": true
+    "checked": true,
+    "testNote": "切换到步行视角，沿江安校区桥面看风景。",
+    "testNoteEn": "Switched to walking mode on a bridge at Jiang’an Campus."
   },
   {
     "url": "https://github.com/zghstart/digital-forbidden-city",
@@ -131,7 +145,9 @@
     "author": "zghstart",
     "medium": "repository",
     "live": "https://zghstart.github.io/digital-forbidden-city/",
-    "checked": false
+    "checked": true,
+    "testNote": "选择“开始探索”，在午门前向前走。",
+    "testNoteEn": "Started exploring and walked towards Meridian Gate."
   },
   {
     "url": "https://github.com/xiaoxiaowangqi-blip/-",
@@ -146,7 +162,9 @@
     "author": "xiaoxiaowangqi-blip",
     "medium": "repository",
     "live": "https://qing-tong-jue-xing.vercel.app/",
-    "checked": false
+    "checked": false,
+    "testNote": "能筛选藏品并打开何尊档案。内嵌模型仍在加载，尚未验证旋转。",
+    "testNoteEn": "Filtered exhibits and opened the He Zun record. The embedded model was still loading. Rotation remains unverified."
   },
   {
     "url": "https://github.com/cristianexer/Lloyds-of-London-3D-building",
@@ -161,7 +179,9 @@
     "author": "Cristian Exer",
     "medium": "repository",
     "live": "https://lloyds.cristianexer.dev/",
-    "checked": false
+    "checked": true,
+    "testNote": "从建筑外观切到剖面，再单独查看楼层。",
+    "testNoteEn": "Switched from the exterior to a cutaway and an individual floor."
   },
   {
     "url": "https://hkcity3d.itch.io/hk-3d-city",
@@ -175,8 +195,10 @@
     "cityId": "1819729",
     "author": "hkcity3d",
     "medium": "project",
-    "live": "https://hkcity3d.itch.io/hk-3d-city",
-    "checked": false
+    "live": "https://hudli123.github.io/hk-neon-arcade-/hkcity.html",
+    "checked": true,
+    "testNote": "切换日夜，向前飞过九龙街区。",
+    "testNoteEn": "Switched from night to day and flew over Kowloon."
   },
   {
     "url": "https://github.com/mutianwei521/SJZU-Modeling",
@@ -191,7 +213,9 @@
     "author": "mutianwei521",
     "medium": "repository",
     "live": "https://mutianwei521.github.io/SJZU-Modeling/",
-    "checked": false
+    "checked": true,
+    "testNote": "切换到教学区，在楼前进入步行模式。",
+    "testNoteEn": "Selected the teaching area and entered walking mode."
   },
   {
     "url": "https://github.com/ahnafraismahi/Virtual-Campus-tour",

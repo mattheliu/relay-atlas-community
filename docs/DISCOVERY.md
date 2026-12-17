@@ -13,6 +13,12 @@ Discovery records are public references, not author submissions. A city marker i
 3. 经维护者核对后，可在 data/discovery.json 登记链接、双语标题及城市。城市编号、经纬度必须对应 data/towns.tsv 的 GeoNames 记录。仅确知地点的作品可公开待评。精确原点应提供单独的坐标转换依据。代码仓库、展示页、在线体验和数据服务分开标明，checked 只在实测后置为 true。
 4. 录入清单不直接发布。服务仅允许受信采集端提交来源和指纹。审核过的地点清单决定哪些系统条目可公开征评，其他来源不分配给公开志愿者。系统记录不生成可认领的作者回执。三位独立评审、两位熟悉题材、至少三分之二赞成后，仍要核实来源和授权，由维护者确定版本并提供权利依据。正式发布与私下整理分开处理。
 
+### 复核在线体验
+
+保留原作的 url、署名和位置。若作者另外提供了可公开访问的游戏入口，请在桌面浏览器确认后更新 live。用 testNote 和 testNoteEn 写清实际完成的动作或受阻步骤。只有看到场景随操作变化，才将 checked 设为 true。打开介绍页、点击标签或出现加载画面均不算实测通过。系统从已核对的登记表读取待评卡片的体验信息，评审仍指向原作，既有评审记录保持不变。
+
+Keep the source URL, attribution and location stable. Record a public launch URL separately and describe what changed in the scene in both languages. A loading screen or navigation between pages alone does not qualify as tested. The pending map reads launch metadata from the reviewed registry. Existing review records keep the original attribution, source and votes.
+
 ## 贡献可替换模型
 
 - 先在内部资产核验记录中提供许可、出处、作者、改动、场景年代、控制点、坐标系、单位和轴序。经许可与人工评审后，再提交可公开的衍生文件、证据链接和批准记录。授权材料本身含个人信息时勿公开。

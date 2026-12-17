@@ -69,7 +69,19 @@ export async function discoveryRead(db) {
         ' ORDER BY s.created DESC,s.id',
     )
     .all()
-  return results.map((r) => ({ id: r.id, ...JSON.parse(r.card), pending: true }))
+  return results.map((r) => {
+    const card = JSON.parse(r.card)
+    // Only project launch metadata from the reviewed registry. The immutable
+    // source URL identifies the submission. Do not alter its stored ballot snapshot.
+    const ref = registered.get(card.url)
+    if (ref && card.discovered && ref.author === card.author && ref.cityId === card.cityId) {
+      card.live = ref.live
+      card.checked = ref.checked
+      card.testNote = ref.testNote
+      card.testNoteEn = ref.testNoteEn
+    }
+    return { id: r.id, ...card, pending: true }
+  })
 }
 async function one(db, r, stamp) {
   const pin = registered.get(r.url)

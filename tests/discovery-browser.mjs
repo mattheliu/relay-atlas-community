@@ -86,17 +86,26 @@ try {
     await p.locator('.discovery-nav [href="#discover"]').click()
     await p.waitForSelector('#items a.record')
     assert.equal(await p.locator('#items a.record').count(), cards.length)
-    assert.equal(
-      await p.locator('#items a.record').first().getAttribute('href'),
-      '#work/' + campus.id,
+    const byLink = new Map(cards.map((c) => ['#work/' + c.id, c]))
+    const ordered = (
+      await p.locator('#items a.record').evaluateAll((a) => a.map((x) => x.hash))
+    ).map((href) => byLink.get(href))
+    const astra = cards.filter((c) => c.model === 'GPT-6.3 Astra')
+    assert.deepEqual(
+      ordered
+        .slice(0, astra.length)
+        .map((c) => c.id)
+        .sort(),
+      astra.map((c) => c.id).sort(),
     )
+    assert(ordered[0].checked)
     await snap('list')
     await p.selectOption('#use', 'listed')
     assert((await p.locator('#items a.record').count()) >= 84)
     await p.selectOption('#use', 'tested')
     assert.equal(await p.locator('#items a.record').count(), cards.filter((x) => x.checked).length)
     await p.selectOption('#use', 'astra')
-    assert((await p.locator('#items a.record').count()) >= 86)
+    assert.equal(await p.locator('#items a.record').count(), 84 + astra.length)
     await p.locator('#items a[href="#work/' + xipu.id + '"]').click()
     await p.locator('#body a[href="' + xipu.offline + '"]').waitFor()
     await p.locator('#body a[href="' + xipu.modelSource + '"]').waitFor()

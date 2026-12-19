@@ -23,6 +23,23 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          119.79253,
+          25.51667
+        ]
+      },
+      "properties": {
+        "地点": "福建平潭 · Pingtan County",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#ptown-1798676",
+        "marker-color": "#58646c",
+        "来源": "https://www.bilibili.com/video/BV1FMm9zWEPT/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           123.43278,
           41.79222
         ]
@@ -40,6 +57,74 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          139.69171,
+          35.6895
+        ]
+      },
+      "properties": {
+        "地点": "东京 · Tokyo",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p1850147",
+        "marker-color": "#167366",
+        "实测入口": "https://tokyo-station.world-execute.chatgpt.site/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.26667,
+          30.58333
+        ]
+      },
+      "properties": {
+        "地点": "武汉 · Wuhan",
+        "记录": 2,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p1791247",
+        "marker-color": "#58646c",
+        "来源": "https://github.com/cmol95/WHU-Luojia-Spring"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.75056,
+          35.68449
+        ]
+      },
+      "properties": {
+        "地点": "千代田区 · Chiyoda",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p11749713",
+        "marker-color": "#167366",
+        "实测入口": "https://piro2020.github.io/meiji-campus-3d-opus/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.93692,
+          38.98067
+        ]
+      },
+      "properties": {
+        "地点": "大学公园市 · College Park",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p4351977",
+        "marker-color": "#b45a33",
+        "体验入口": "https://umdsimulator.pages.dev/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           28.94966,
           41.01384
         ]
@@ -50,6 +135,57 @@
         "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p745044",
         "marker-color": "#b45a33",
         "体验入口": "https://sketchfab.com/3d-models/blue-mosque-istanbul-night-lit-8373fe439d1440ebb7a2736b3e12dcf8"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.0683,
+          22.54554
+        ]
+      },
+      "properties": {
+        "地点": "深圳 · Shenzhen",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p1795565",
+        "marker-color": "#167366",
+        "实测入口": "https://kostikoneuro.github.io/kimi-vs-astra/2a-diorama/astra/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.16608,
+          37.42411
+        ]
+      },
+      "properties": {
+        "地点": "斯坦福 · Stanford",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#ptown-5398563",
+        "marker-color": "#58646c",
+        "来源": "https://github.com/minsik-ai/stanford-in-blender"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.89789,
+          40.9304
+        ]
+      },
+      "properties": {
+        "地点": "扬克斯 · Yonkers",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p5145215",
+        "marker-color": "#167366",
+        "实测入口": "https://tools.simonwillison.net/yonkers-rises"
       }
     }
   ]

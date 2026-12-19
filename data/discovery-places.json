@@ -86,5 +86,21 @@
     "lon": 6.32902,
     "source": "https://dbpedia.org/data/Otuoke.json",
     "basis": "town"
+  },
+  "town-1798676": {
+    "place": "福建平潭",
+    "placeEn": "Pingtan County",
+    "lat": 25.51667,
+    "lon": 119.79253,
+    "source": "https://www.geonames.org/1798676/pingtan-xian.html",
+    "basis": "town"
+  },
+  "town-5398563": {
+    "place": "斯坦福",
+    "placeEn": "Stanford",
+    "lat": 37.42411,
+    "lon": -122.16608,
+    "source": "https://www.geonames.org/5398563/stanford.html",
+    "basis": "town"
   }
 }

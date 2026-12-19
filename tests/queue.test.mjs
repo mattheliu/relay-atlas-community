@@ -116,7 +116,17 @@ test('reference URLs are accepted as private tips only', async () => {
   try {
     const v = sample()
     v.entry.source = refs.find((x) => x.assembly).url
-    assert.equal((await call('submit', v)).status, 422)
+    const scan = refs.find((x) => x.metadataURL).metadataURL.split('/').pop()
+    const arc = new URL(refs.find((x) => x.url.includes('arcgis.com')).url)
+    for (const source of [
+      v.entry.source,
+      v.entry.source.replace(/\/$/, '') + '?utm_source=share#view',
+      'https://sketchfab.com/models/' + scan + '/embed',
+      'https://www.arcgis.com/home/webscene/viewer.html?webscene=' + arc.searchParams.get('id'),
+    ]) {
+      const entry = { ...v.entry, source }
+      assert.equal((await call('submit', { ...v, entry, peer: true })).status, 422)
+    }
     assert.equal((await call('submit', { ...v, consent: false, peer: false })).status, 201)
     assert.deepEqual((await (await call('peers')).json()).items, [])
   } finally {

@@ -690,7 +690,7 @@ function proposal(kind, id) {
         : kind === 'start'
           ? '已经做到了哪儿？下一位可以帮什么忙？'
           : kind === 'submit'
-            ? '请写作者名，并注明原帖哪里提到了 6.3 Astra。'
+            ? '请注明作者、所用 AI 模型和创作依据。实拍全景和扫描只作参考。'
             : n?.summary || r?.ask || '你想做什么？'
   display(
     'entry',

@@ -1,9 +1,31 @@
 import catalog from '../data/discovery.json' with { type: 'json' }
 import references from '../data/references.json' with { type: 'json' }
 
-const referenceOnly = new Set(references.flatMap((r) => [r.url, r.metadataURL]).filter(Boolean))
-export const isReference = (url) =>
-  referenceOnly.has(url) || referenceOnly.has(String(url).split('#')[0])
+// Match the underlying item, including links shared with tracking or viewing options.
+function referenceKey(raw) {
+  if (!raw) return null
+  try {
+    const u = new URL(raw)
+    const host = u.hostname.toLowerCase().replace(/^www[.]/, '')
+    const path = u.pathname.replace(/\/+$/, '')
+    if (host === 'arcgis.com') {
+      const id = u.searchParams.get('id') || u.searchParams.get('webscene')
+      if (/^[a-f0-9]{32}$/i.test(id)) return 'arcgis:' + id.toLowerCase()
+    }
+    if (host === 'sketchfab.com' || host === 'api.sketchfab.com') {
+      const uid = path.match(/(?:-|\/)([a-f0-9]{32})(?:\/embed)?$/i)
+      if (uid) return 'sketchfab:' + uid[1].toLowerCase()
+    }
+    if (host === 'github.com') return host + path.toLowerCase().replace(/[.]git$/, '')
+    return host + path
+  } catch {
+    return null
+  }
+}
+const referenceOnly = new Set(
+  references.flatMap((r) => [r.url, r.metadataURL]).map(referenceKey).filter(Boolean),
+)
+export const isReference = (url) => referenceOnly.has(referenceKey(url))
 export function isGenerated(r) {
   return (
     !!r &&
@@ -15,8 +37,8 @@ export function isGenerated(r) {
     /^https:\/\/[^\s@?#]+$/.test(r.modelSource) &&
     /^[0-9a-f]{64}$/.test(r.sourceHash) &&
     !r.assembly &&
-    !referenceOnly.has(r.url) &&
-    !referenceOnly.has(r.live)
+    !isReference(r.url) &&
+    !isReference(r.live)
   )
 }
 export const registered = new Map(catalog.filter(isGenerated).map((r) => [r.url, r]))

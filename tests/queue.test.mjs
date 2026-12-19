@@ -1,3 +1,4 @@
+import refs from '../data/references.json' with { type: 'json' }
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { fixture, sample } from './queue.mjs'
@@ -109,3 +110,16 @@ test('Independent votes, subject expertise, owner approval and withdrawal', () =
 function decision(...args) {
   return evaluate(...args, 900000)
 }
+
+test('reference URLs are accepted as private tips only', async () => {
+  const { call, close } = await fixture()
+  try {
+    const v = sample()
+    v.entry.source = refs.find((x) => x.assembly).url
+    assert.equal((await call('submit', v)).status, 422)
+    assert.equal((await call('submit', { ...v, consent: false, peer: false })).status, 201)
+    assert.deepEqual((await (await call('peers')).json()).items, [])
+  } finally {
+    close()
+  }
+})

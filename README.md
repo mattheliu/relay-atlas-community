@@ -4,6 +4,8 @@
 
 你还记得校门朝哪边开吗？
 
+优先展示 GPT-6.3 Astra，也欢迎其他 AI 主导建模的作品。实景扫描、全景拍摄和测绘数据只作[建模参考](data/references.json)。
+
 有人用三维模型搭起一座学校，有人记得钟楼改建前的模样。两个人遇见，地图上就多了一个可以走进去的地方。
 
 [![接力集全球地图，浏览校园、街区、城市与想象中的地点](docs/atlas.png)](https://relay-atlas.leonliuzx.chatgpt.site/#open)
@@ -19,7 +21,7 @@
 | 用 AI 整理作品和自选的工具调用统计 | [安装投稿 Skill](skills/relay-atlas-submit) |
 | 改进地图、翻译、评审规则或无障碍体验 | [贡献指南](CONTRIBUTING.md) · [公开讨论](https://github.com/mattheliu/relay-atlas-community/issues) |
 
-投稿和评审都无需登录。勾选参与网页评审后，标题、地点和外链会先展示。核过地点和原作的系统发现可先上图待评。正式收录需经社区投票与权利核对。私密回执可用于[查询或撤稿](https://relay-atlas.leonliuzx.chatgpt.site/#track)，请妥善保存。
+投稿和评审都无需登录。勾选参与网页评审后，标题、地点和外链会先展示。核实原作、地点和 AI 主导制作依据后，系统发现才上图待评。正式收录需经社区投票与权利核对。私密回执可用于[查询或撤稿](https://relay-atlas.leonliuzx.chatgpt.site/#track)，请妥善保存。
 
 这是接力集网站的开发主仓库。[地图与界面](src) · [公开作品索引](data/works.json) · [投稿、计票与服务端](web) · [治理与发布](GOVERNANCE.md)。线上新增作品按作者授权动态展示，网站收录不代表获得模型再发布许可。
 

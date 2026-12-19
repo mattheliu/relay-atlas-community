@@ -79,63 +79,47 @@ try {
     await snap('home')
     const cards = await p.evaluate(() => fetch('/api/discoveries').then((r) => r.json()))
     assert.equal(cards.length, catalog.length)
-    const delft = cards.find((x) => x.assembly),
-      fudan = cards.find((x) => x.author === 'bennix')
-    assert(delft && fudan)
+    const campus = cards.find((x) => x.author === 'mutianwei521')
+    const xipu = cards.find((x) => x.author === 'mukiiiina')
+    const viewer = cards.find((x) => x.medium === 'viewer')
+    assert(campus && xipu && viewer && cards.every((c) => c.modelSource))
     await p.locator('.discovery-nav [href="#discover"]').click()
     await p.waitForSelector('#items a.record')
-    await snap('list')
     assert.equal(await p.locator('#items a.record').count(), cards.length)
+    assert.equal(
+      await p.locator('#items a.record').first().getAttribute('href'),
+      '#work/' + campus.id,
+    )
+    await snap('list')
     await p.selectOption('#use', 'listed')
     assert((await p.locator('#items a.record').count()) >= 84)
     await p.selectOption('#use', 'tested')
     assert.equal(await p.locator('#items a.record').count(), cards.filter((x) => x.checked).length)
-    const kowloon = cards.find((x) => x.url === 'https://hkcity3d.itch.io/hk-3d-city')
-    assert(kowloon?.checked)
-    await p.locator('#items a.record[href="#work/' + kowloon.id + '"]').click()
-    await p.waitForSelector('#body .primary-launch')
-    assert.equal(
-      await p.locator('#body .primary-launch').getAttribute('href'),
-      'https://hudli123.github.io/hk-neon-arcade-/hkcity.html',
-    )
-    assert.equal(await p.locator('#body a[href="' + kowloon.url + '"]').count(), 1)
-    assert((await p.locator('#body').innerText()).includes(lang === 'en' ? 'flew over Kowloon' : '飞过九龙街区'))
-    await snap('kowloon')
-    await goto('earth')
-    await p.locator('#worldq').fill('Fudan')
-    await p
-      .locator('#worldmatches a[href="#work/' + fudan.id + '"]')
-      .first()
-      .click()
-    await p.waitForSelector('.primary-launch')
-    assert.equal(
-      await p.locator('.primary-launch').getAttribute('href'),
-      'https://bennix.github.io/FudanCampus/',
-    )
-    await snap('card')
-    if (live && width > 500) {
-      const opened = ctx.waitForEvent('page')
-      await p.locator('.primary-launch').click()
-      const game = await opened
-      await game.waitForURL('https://bennix.github.io/FudanCampus/', { waitUntil: 'commit' })
-      await game.getByText('开始步行漫游', { exact: false }).first().click({ timeout: 20000 })
-      await game.getByText('退出步行', { exact: false }).first().waitFor({ timeout: 35000 })
-      await game.screenshot({ path: tmp + '/external.jpg', timeout: 18000 })
-      await game.close()
-    }
-    await p.locator('#body a[href="#review/' + fudan.id + '"]').click()
-    await p.waitForSelector('#peerState')
-    await p.waitForSelector('#peerDetail a[href="#work/' + fudan.id + '"]')
-    await snap('review')
-    await goto('earth/' + fudan.cityId)
-    await p.waitForSelector('a.earth-work[href="#work/' + fudan.id + '"]')
-    assert((await p.locator('a.earth-work').count()) >= 3)
+    await p.selectOption('#use', 'astra')
+    assert((await p.locator('#items a.record').count()) >= 86)
+    await p.locator('#items a[href="#work/' + xipu.id + '"]').click()
+    await p.locator('#body a[href="' + xipu.offline + '"]').waitFor()
+    await p.locator('#body a[href="' + xipu.modelSource + '"]').waitFor()
+    await snap('offline')
+    await goto('earth/' + viewer.cityId)
+    await p.locator('#planetpanel .earth-launch[href="' + viewer.live + '"]').waitFor()
     await snap('city')
+    await goto('work/' + campus.id)
+    await p.locator('#body a[href="' + campus.modelSource + '"]').waitFor()
+    assert.equal(await p.locator('#body .primary-launch').getAttribute('href'), campus.live)
+    await snap('card')
+    await p.locator('#body a[href="#review/' + campus.id + '"]').click()
+    await p.waitForSelector('#peerState')
+    await p.waitForSelector('#peerDetail a[href="#work/' + campus.id + '"]')
+    await snap('review')
     await goto('models')
-    await p.locator('#items a[href="#work/' + delft.id + '"]').click()
-    await p.waitForSelector('.primary-launch')
-    await snap('asset')
-    await p.locator('.primary-launch').click()
+    assert.equal(await p.locator('#body a[href*="#review/"]').count(), 0)
+    assert.equal(
+      await p.locator('#body details li').count(),
+      (await import('../data/references.json', { with: { type: 'json' } })).default.length,
+    )
+    await snap('references')
+    await p.locator('#body a[href*="/world/delft"]').click()
     await p.waitForSelector('body[data-ready=true]')
     assert.equal(await p.locator('#count').textContent(), '944')
     await snap('building')
@@ -154,8 +138,8 @@ try {
         label,
         width,
         lang,
-        fudan: fudan.id,
-        delft: delft.id,
+        campus: campus.id,
+        xipu: xipu.id,
         verified: cards.length,
         errors,
       }),

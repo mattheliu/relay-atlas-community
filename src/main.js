@@ -12,7 +12,11 @@ import { createStage } from './stage.js'
 import { regions, groupFor } from './regions.js'
 import baseWorks from '../data/works.json'
 import { webDesk, hosted, additions } from './community.js'
-const works = [...additions, ...baseWorks]
+import references from '../data/references.json'
+const astra = (w) =>
+  w.model === 'GPT-6.3 Astra' ||
+  (!w.community && /6[.]3[ -]*astra|astra[ -]*6[.]3/i.test(w.evidence))
+const works = [...additions, ...baseWorks].sort((a, b) => Number(astra(b)) - Number(astra(a)))
 const $ = (id) => document.getElementById(id)
 const narrow = matchMedia('(max-width: 760px), (max-aspect-ratio: 23/25)')
 const esc = (s) =>
@@ -257,6 +261,7 @@ function row(x, i) {
       '</span>' +
       '　·　' +
       esc(x.platform) +
+      (x.model ? ' · ' + esc(x.model) : '') +
       '</span></div><small ' +
       (x.community ? 'data-verbatim' : '') +
       '>' +
@@ -319,6 +324,42 @@ function area(r) {
     }
   }
 }
+function showReferences() {
+  const en = english()
+  display('', en ? 'References' : '建模参考')
+  const lab = references.find((r) => r.assembly === 'delft')
+  body.innerHTML =
+    title(en ? 'Reference library' : '建模参考') +
+    '<p class="muted">' +
+    (en
+      ? 'Surveys, scans and panoramas for comparison only. Excluded from works and voting.'
+      : '实景扫描、全景和测绘数据只供比对，不计入作品，也不参与投票。') +
+    '</p>' +
+    '<div class="flow">' +
+    (lab
+      ? '<a class="small-btn" href="/world/delft?lang=' +
+        (en ? 'en' : 'zh') +
+        '">' +
+        (en ? 'Delft · 3D lab' : '代尔夫特 · 模型试拼') +
+        '</a>'
+      : '') +
+    link('discover', en ? 'AI works in review' : 'AI 作品待评') +
+    '</div>' +
+    [...new Set(references.map((r) => r.kind))]
+      .map((kind) => {
+        const list = references.filter((r) => r.kind === kind)
+        return (
+          '<details><summary>' +
+          esc(tr(kind)) +
+          ' · ' +
+          list.length +
+          '</summary><ul>' +
+          join(list, (r) => '<li data-verbatim>' + href(r.url, en ? r.en : r.name) + '</li>') +
+          '</ul></details>'
+        )
+      })
+      .join('')
+}
 function chapter() {
   display('', hosted ? '作品录' : '第一辑　/　GPT-6.3 Astra')
   body.innerHTML =
@@ -356,7 +397,7 @@ function chapter() {
     choice('pending', '发现 · 待评', filter.use) +
     choice('listed', '已收录', filter.use) +
     choice('tested', '实测体验', filter.use) +
-    choice('models', '模型试拼', filter.use) +
+    choice('astra', 'GPT-6.3 Astra', filter.use) +
     choice('assets', '含开放资产', filter.use) +
     choice('repo', '项目仓库', filter.use) +
     '</select></div>' +
@@ -375,8 +416,8 @@ function chapter() {
               ? !x.pending
               : filter.use === 'tested'
                 ? x.checked === true
-                : filter.use === 'models'
-                  ? x.assembly
+                : filter.use === 'astra'
+                  ? astra(x)
                   : filter.use === 'live'
                     ? x.live
                     : filter.use === 'assets'
@@ -392,6 +433,7 @@ function chapter() {
             x.cat,
             x.platform,
             x.originalName || '',
+            x.model || (astra(x) ? 'GPT-6.3 Astra' : ''),
             x.placeEn || '',
             x.en || '',
             x.place || '',
@@ -609,7 +651,7 @@ function about() {
     '<p class="muted">第一辑收录 ' +
     baseWorks.length +
     (hosted
-      ? ' 组原帖或项目说明提到 6.3 Astra 的作品。在线地图显示地形和地点，不绘制行政界线。参与者可以使用任何工具。'
+      ? ' 组原帖或项目说明提到 6.3 Astra 的作品。在线地图显示地形和地点，不绘制行政界线。优先展示 GPT-6.3 Astra，其他 AI 主导建模的作品也可参加。'
       : ' 组原帖或项目说明提到 6.3 Astra 的作品，整理于 2026 年 12 月 16 日。参与接力可以用任何工具。地球可按城市或经纬度定位，进入街区时会联网。中国地图按地区索引，主题岛是按题材创作的微缩模型，建筑位置没有地理含义，模型也不来自被索引的作者。标题采用马善政毛笔楷书，中国地图使用 SVG，主题岛用 Three.js 绘制。') +
     '</p>'
 }
@@ -890,12 +932,13 @@ function route() {
   else if (name === 'earthinfo') earth.info()
   else if (name === 'locations') atlas.directory()
   else if (name === 'geoinfo') atlas.info()
-  else if (['discover', 'play', 'models'].includes(name)) {
+  else if (name === 'models') showReferences()
+  else if (['discover', 'play'].includes(name)) {
     filter = {
       q: '',
       cat: '',
       city: '',
-      use: { discover: 'pending', play: 'live', models: 'models' }[name],
+      use: { discover: 'pending', play: 'live' }[name],
     }
     chapter()
   } else if (name === 'index') chapter()

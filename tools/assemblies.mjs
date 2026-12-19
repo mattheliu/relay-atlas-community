@@ -2,7 +2,7 @@ import { build } from 'esbuild'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
-import index from '../data/discovery.json' with { type: 'json' }
+import index from '../data/references.json' with { type: 'json' }
 // The v1 renderer accepts only local, self-contained, static position-buffer GLBs.
 const sha = (b) => createHash('sha256').update(b).digest('hex')
 const read = (p) => readFile(p, 'utf8')

@@ -25,9 +25,13 @@ export const additions = community
         : w.medium === 'repository'
           ? '项目仓库'
           : w.medium === 'dataset'
-            ? (english() ? '3D data' : '三维数据')
+            ? english()
+              ? '3D data'
+              : '三维数据'
             : w.medium === 'viewer'
-              ? (english() ? '3D model' : '三维模型')
+              ? english()
+                ? '3D model'
+                : '三维模型'
               : '项目页面'
       : '共建作品',
     platform: w.pending ? '发现 · 待评' : w.discovered ? '已收录' : '共建作品',
@@ -112,20 +116,27 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
               ? 'Scene service'
               : '三维服务'
             : w.medium === 'viewer'
-              ? (en ? 'Model metadata' : '模型资料')
+              ? en
+                ? 'Model metadata'
+                : '模型资料'
               : w.medium === 'dataset'
-                ? (en ? 'Data source' : '数据来源')
-                : (en ? 'Source page' : '项目原页')
+                ? en
+                  ? 'Data source'
+                  : '数据来源'
+                : en
+                  ? 'Source page'
+                  : '项目原页'
       const note = en ? w.testNoteEn : w.testNote
-      const proof = w.checked === true
-        ? en
-          ? 'Opened and tested in a desktop browser.'
-          : '已在桌面浏览器实测交互。'
-        : note
-          ? ''
-          : en
-            ? 'Source-linked experience. Full loading was not verified.'
-            : '来自原站，尚未确认完整加载。'
+      const proof =
+        w.checked === true
+          ? en
+            ? 'Opened and tested in a desktop browser.'
+            : '已在桌面浏览器实测交互。'
+          : note
+            ? ''
+            : en
+              ? 'Source-linked experience. Full loading was not verified.'
+              : '来自原站，尚未确认完整加载。'
       body.innerHTML =
         '<div class="overline discovery-label">' +
         (w.pending
@@ -145,24 +156,49 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
             ? 'Model origin, approximate'
             : '采样原点近似位置'
           : w.locationBasis === 'heritage'
-            ? (en ? 'Heritage site reference point' : '遗址参考点')
-            : (en ? 'City-level location' : '城市级位置')) +
-        (w.locationSource ? '　' + href(w.locationSource, en ? 'Location source' : '位置依据') : '') +
+            ? en
+              ? 'Heritage site reference point'
+              : '遗址参考点'
+            : en
+              ? 'City-level location'
+              : '城市级位置') +
+        (w.locationSource
+          ? '　' + href(w.locationSource, en ? 'Location source' : '位置依据')
+          : '') +
         '</p><p>' +
         (en ? 'Source credit' : '原页署名') +
         '　<span data-verbatim>' +
         esc(w.author) +
         '</span></p>' +
+        (w.model
+          ? '<p data-verbatim>' +
+            esc(w.model) +
+            '　' +
+            href(w.modelSource, en ? 'How it was made' : '制作依据') +
+            '</p>'
+          : '') +
         '<div class="flow">' +
+        (w.offline ? href(w.offline, en ? 'Download offline HTML' : '下载离线漫游网页') : '') +
         (w.assembly
           ? btn(
               '/world/' + w.assembly + '?lang=' + (en ? 'en' : 'zh'),
               en ? 'Explore buildings' : '进入试拼',
             )
           : w.live
-            ? btn(w.live, w.medium === 'viewer' ? (en ? 'View model' : '查看模型')
-              : w.medium === 'service' ? (en ? 'Explore scene' : '打开场景')
-              : (en ? 'Open experience' : '直接体验'))
+            ? btn(
+                w.live,
+                w.medium === 'viewer'
+                  ? en
+                    ? 'View model'
+                    : '查看模型'
+                  : w.medium === 'service'
+                    ? en
+                      ? 'Explore scene'
+                      : '打开场景'
+                    : en
+                      ? 'Open experience'
+                      : '直接体验',
+              )
             : '') +
         (w.live === w.url ? '' : href(w.url, kind)) +
         '</div>' +
@@ -173,9 +209,13 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
             : '采用局部原点，建筑已三角化。CC BY 4.0。'
           : w.live
             ? proof + (note ? (en && proof ? ' ' : '') + esc(note) : '')
-            : en
-              ? 'Reference only. No verified interactive link.'
-              : '仅供查阅，尚无已核实的在线体验。') +
+            : w.offline
+              ? en
+                ? 'Save the HTML file and open it in a WebGL 2 browser.'
+                : '保存作者提供的 HTML，用支持 WebGL 2 的浏览器打开。'
+              : en
+                ? 'No verified online experience.'
+                : '尚无已核实的在线体验。') +
         '</p><hr><p class="muted">' +
         (en
           ? 'Found through public sources. This listing does not imply that the creator submitted or licensed the work.'
@@ -337,12 +377,12 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
       esc(!map && w ? w.url : '') +
       '"></label>' +
       '<div id="creditFields" class="pair"><label>署名方式<select name="credit"><option value="用昵称署名">用昵称署名</option><option value="匿名致谢">匿名致谢</option></select></label><label id="nickBox">公开昵称<input name="nick" autocomplete="off" maxlength="24"></label></div>' +
-      '<label>给评审的说明<textarea name="note" required maxlength="400" placeholder="写下创作经过、年代、依据或需要核对的地方。"></textarea></label>' +
+      '<label>给评审的说明<textarea name="note" required maxlength="400" placeholder="请注明生成模型、制作步骤和出处。实拍全景或扫描请作为资料提交。"></textarea></label>' +
       traceHTML +
       watchOption +
       '<p class="muted">说明与可选摘要仅发给网站及私有仓库评审。只提交有权分享的材料。</p>' +
       '<input name="trap" hidden tabindex="-1" autocomplete="off">' +
-      '<div id="publicPreview"><h3>审核后公开的内容</h3><p id="previewCard" data-verbatim></p><label class="checkline"><input type="checkbox" name="consent"><span>我有权投稿，同意审核后在地图和署名簿公开以上内容。</span></label><label class="checkline"><input type="checkbox" name="peer"><span>允许大家先在网页评审。立即公开作品名、地点和链接，暂不显示署名与坐标。</span></label></div>' +
+      '<div id="publicPreview"><h3>审核后公开的内容</h3><p id="previewCard" data-verbatim></p><label class="checkline"><input type="checkbox" name="consent"><span>我确认作品由 AI 主导建模，有权投稿并同意审核后公开以上内容。</span></label><label class="checkline"><input type="checkbox" name="peer"><span>允许大家先在网页评审。立即公开作品名、地点和链接，暂不显示署名与坐标。</span></label></div>' +
       '<p id="privateText" class="muted">这条线索仅供评审，不在地图上展示。</p><p id="problem" class="error" role="alert"></p><div class="flow"><button type="submit" class="accent">送交评审</button>' +
       link('collect', '投稿方式') +
       '</div></form>'

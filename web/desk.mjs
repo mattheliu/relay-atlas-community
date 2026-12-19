@@ -1,3 +1,4 @@
+import { discoveryScope } from './creation.mjs'
 import { remoteIssue } from '../skills/relay-atlas-submit/scripts/packet.mjs'
 import works from '../data/works.json' with { type: 'json' }
 import { validateMail } from './intake.mjs'
@@ -9,7 +10,9 @@ export const watchKey = (key) => hash('author-v1|' + key)
 export const topics = ['campus', 'street', 'heritage', 'transit', 'fiction']
 export const adviceTypes = ['location', 'date', 'source', 'credit', 'link']
 export const active =
-  "s.peer=1 AND s.card IS NOT NULL AND s.state IN ('queued','review') AND s.request=''"
+  "s.peer=1 AND s.card IS NOT NULL AND s.state IN ('queued','review') AND s.request=''" +
+  ' AND ' +
+  discoveryScope('s')
 const counts = `SELECT s.id,s.created,s.cycle,s.card,s.topic,s.maker,
  count(b.target) AS n,coalesce(sum(b.choice='yes'),0) AS y,coalesce(sum(b.familiar),0) AS fam
  FROM submissions s LEFT JOIN ballots b ON b.target=s.id WHERE ${active}`

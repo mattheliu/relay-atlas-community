@@ -1,9 +1,13 @@
+import { discoveryScope } from './creation.mjs'
 import { memberKey, adviceTypes, clean } from './desk.mjs'
 import works from '../data/works.json' with { type: 'json' }
 import { remoteIssue } from '../skills/relay-atlas-submit/scripts/packet.mjs'
 
 const catalog = new Set(works.map((w) => w.id))
-const invited = "request='' AND peer=1 AND card IS NOT NULL AND state IN ('queued','review')"
+const invited =
+  "request='' AND peer=1 AND card IS NOT NULL AND state IN ('queued','review')" +
+  ' AND ' +
+  discoveryScope()
 const enrolled = 'SELECT id FROM submissions WHERE cycle=? AND ' + invited
 const nonceList =
   'SELECT group_concat(nonce) FROM (SELECT nonce FROM ballots WHERE target=? ORDER BY voter)'

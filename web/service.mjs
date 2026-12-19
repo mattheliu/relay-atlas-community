@@ -1,3 +1,4 @@
+import { discoveryScope } from './creation.mjs'
 import {
   memberKey,
   watchKey,
@@ -104,7 +105,9 @@ export async function serve(req, db, digest, html, discoveryKey = '', models = {
     if (get && ['/', '/index.html', '/api/works'].includes(path)) {
       const { results } = await db
         .prepare(
-          "SELECT id,card FROM submissions WHERE state='published' AND card IS NOT NULL ORDER BY created DESC",
+          "SELECT id,card FROM submissions WHERE state='published' AND card IS NOT NULL AND " +
+            discoveryScope() +
+            ' ORDER BY created DESC',
         )
         .all()
       const cards = results.map(({ id, card }) => ({ id, ...JSON.parse(card) }))
@@ -263,10 +266,15 @@ export async function serve(req, db, digest, html, discoveryKey = '', models = {
         ['review', 'published', 'declined', 'withdrawn'].includes(x.state)
       ) {
         const current = await db
-          .prepare('SELECT peer,request,origin_key FROM submissions WHERE id=?')
+          .prepare(
+            'SELECT peer,request,origin_key,' +
+              discoveryScope() +
+              ' AS in_scope, origin_hash<>observed_hash AS drifted FROM submissions WHERE id=?',
+          )
           .bind(x.id)
           .first()
-        if (x.state === 'published' && current?.request) return error(409)
+        if (x.state === 'published' && (current?.request || !current?.in_scope || current.drifted))
+          return error(409)
         if (x.state === 'published' && current?.peer) {
           if (
             current.origin_key &&

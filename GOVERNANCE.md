@@ -23,3 +23,7 @@ Propose rule changes through public issues. The public project tests synthetic s
 
 
 [评审分配、补证、通知与自愿署名 / Assignments, revisions, reminders and opt-in credit](docs/review.md)
+
+## 作品与参考资料
+
+主地图收录 AI 主导创作的模型和场景，优先展示 GPT-6.3 Astra。评审先核对创作方法、作者依据、地点和原始作品。实景扫描、实拍全景、摄影测量或测绘数据只供参考。仅用 AI 做问答、配音、游戏逻辑或修饰实采成果不满足入选条件。使用实拍资料对照、重新用 AI 建模的作品可以评审。网页投稿、维护者和系统发现均适用同一标准。制作依据不清时暂停公开评审并保留历史，不代投、不抹去原决定。

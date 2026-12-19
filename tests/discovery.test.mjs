@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { sampleSite, make, signed, catalog } from './discovery.mjs'
 import { readFileSync } from 'node:fs'
+import { isGenerated } from '../web/creation.mjs'
+import refs from '../data/references.json' with { type: 'json' }
 import points from '../data/discovery-places.json' with { type: 'json' }
 import { reviewBody } from '../web/review.mjs'
 test('registry has verified city matches, secure source links and unique records', () => {
@@ -14,7 +16,19 @@ test('registry has verified city matches, secure source links and unique records
         return [k, [+a, +b]]
       }),
   )
+  assert(refs.length > 0)
+  assert(refs.every((r) => !isGenerated(r)))
   for (const card of catalog) {
+    assert(isGenerated(card))
+    for (const bad of [
+      { creation: 'scan' },
+      { medium: 'dataset' },
+      { modelSource: '' },
+      { model: '' },
+      { url: refs[0].url },
+      { creation: 'panorama' },
+    ])
+      assert(!isGenerated({ ...card, ...bad }))
     for (const href of [card.url, card.live].filter(Boolean)) {
       const u = new URL(href)
       assert.equal(u.protocol, 'https:')
@@ -23,8 +37,10 @@ test('registry has verified city matches, secure source links and unique records
     }
     if (card.locationBasis) {
       const point = points[card.cityId]
-      assert.deepEqual([card.lat, card.lon, card.place, card.placeEn, card.locationBasis, card.locationSource],
-        [point.lat, point.lon, point.place, point.placeEn, point.basis, point.source])
+      assert.deepEqual(
+        [card.lat, card.lon, card.place, card.placeEn, card.locationBasis, card.locationSource],
+        [point.lat, point.lon, point.place, point.placeEn, point.basis, point.source],
+      )
       assert(!towns.has(card.cityId) && /^https:\/\//.test(point.source))
     } else if (!card.assembly) assert.deepEqual([card.lat, card.lon], towns.get(card.cityId))
     if (card.sourceHash) assert.match(card.sourceHash, /^[a-f0-9]{64}$/)
@@ -120,6 +136,8 @@ test('signed discovery never bypasses approval, submissions, ballots or hold', a
       state: 'published',
     }
     assert.equal((await sync(release)).status, 409)
+    assert.equal((await sync({ ...release, rights: 'https://example.org/confirmed' })).status, 409)
+    await push([row], Date.now() + 150)
     assert.equal((await sync({ ...release, rights: 'https://example.org/confirmed' })).status, 200)
     assert.equal((await (await call('works')).json()).length, 1)
     assert.equal((await (await call('discoveries')).json()).length, catalog.length - 1)
@@ -142,65 +160,132 @@ test('signed discovery never bypasses approval, submissions, ballots or hold', a
     close()
   }
 })
-test('Kowloon v9 direct-play upgrade leaves the review record, ballots and assignments intact', async () => {
-  const { db, handle, call, close } = await sampleSite()
+test('legacy field captures stay available as references with the previous ballot history untouched', async () => {
+  const { db, handle, call, close, sync } = await sampleSite()
   try {
-    const url = 'https://hkcity3d.itch.io/hk-3d-city'
-    const key = '3'.repeat(64)
-    db.prepare('INSERT INTO volunteers (member,topics,joined) VALUES (?,?,?)')
-      .bind(key, JSON.stringify(['street']), Date.now())
+    const ref = refs.find((x) => x.assembly === 'delft')
+    const url = ref.url
+    const item = make(url)
+    const { id } = (await signed(handle, [item])).results[0]
+    const old = JSON.stringify({ ...ref, discovered: true })
+    db.prepare(
+      "UPDATE submissions SET card=?,state='review',peer=1,issue=19,topic='street' WHERE id=?",
+    )
+      .bind(old, id)
       .run()
-    const { id } = (await signed(handle, [make(url)])).results[0]
-    const row = () => db.prepare('SELECT * FROM submissions WHERE id=?').bind(id).first()
-    const old = { ...JSON.parse(row().card), live: url, checked: false }
-    delete old.testNote
-    delete old.testNoteEn
-    db.prepare('UPDATE submissions SET card=? WHERE id=?').bind(JSON.stringify(old), id).run()
-    const result = await call('ballot', {
-      action: 'vote', id, key, choice: 'yes', familiar: true, independent: true,
-      reason: 'Local fixture only', cycle: 1,
-    })
-    assert.equal(result.status, 200)
+    db.prepare(
+      "INSERT INTO ballots (target,voter,choice,familiar,reason,changed,nonce) VALUES (?,'v','no',1,'audit',1,'n')",
+    )
+      .bind(id)
+      .run()
+    const key = '3'.repeat(64)
     const snapshot = () => ({
-      row: row(),
+      row: db
+        .prepare('SELECT card,issue,revision,cycle,peer FROM submissions WHERE id=?')
+        .bind(id)
+        .first(),
       ballots: db.prepare('SELECT * FROM ballots WHERE target=?').bind(id).all().results,
-      tasks: db.prepare('SELECT * FROM assignments').all().results,
     })
     const before = snapshot()
-    assert.equal(before.ballots.length, 1)
-    assert(before.tasks.length)
-    const [card] = await (await call('discoveries')).json()
-    assert.equal(card.id, id)
-    assert.equal(card.url, url)
-    assert.equal(card.live, 'https://hudli123.github.io/hk-neon-arcade-/hkcity.html')
-    assert(card.checked && card.pending && card.testNote && card.testNoteEn)
-    assert.equal((await (await call('peers')).json()).items[0].url, url)
+    assert.equal((await signed(handle, [item], Date.now() + 10)).results[0].publicReview, false)
+    assert.deepEqual(await (await call('discoveries')).json(), [])
+    assert.deepEqual((await (await call('peers')).json()).items, [])
+    assert.equal((await call('ballot', { action: 'read', id, key })).status, 404)
+    assert.equal(
+      (
+        await call('ballot', {
+          action: 'vote',
+          id,
+          key,
+          cycle: 1,
+          choice: 'yes',
+          reason: 'test fixture',
+          independent: true,
+          familiar: true,
+        })
+      ).status,
+      404,
+    )
+    assert.deepEqual(
+      (await (await call('desk', { action: 'join', key, topics: ['街区'] })).json()).jobs,
+      [],
+    )
+    assert.equal(
+      (
+        await sync({
+          action: 'decision',
+          id,
+          issue: 19,
+          revision: 0,
+          state: 'published',
+          rights: 'https://example.org/proof',
+        })
+      ).status,
+      409,
+    )
     assert.deepEqual(snapshot(), before)
   } finally {
     close()
   }
 })
+test('enrich pre-existing AI works without rewriting their review history', async () => {
+  const { db, call, handle, close } = await sampleSite()
+  try {
+    const r = catalog.find((x) => x.model === 'GPT-6.3 Astra' && x.checked)
+    const item = make(r.url)
+    const { id } = (await signed(handle, [item])).results[0]
+    const { sourceHash, creation, modelSource, model, ...old } = r
+    const stored = JSON.stringify({ ...old, discovered: true })
+    db.prepare('UPDATE submissions SET card=? WHERE id=?').bind(stored, id).run()
+    const [current] = await (await call('discoveries')).json()
+    assert.equal(current.model, model)
+    assert.equal(current.modelSource, modelSource)
+    assert.equal(current.id, id)
+    assert.equal(
+      db.prepare('SELECT card FROM submissions WHERE id=?').bind(id).first().card,
+      stored,
+    )
+  } finally {
+    close()
+  }
+})
+
 test('verified revisions promote in place and preserve holds, votes and owner decisions', async () => {
   const { db, handle, call, close } = await sampleSite()
   try {
-    const batch = catalog.filter((x) => x.sourceHash).slice(0, 6).map((x) => make(x.url))
-    assert.equal(batch.length, 6)
+    const batch = catalog
+      .filter((x) => x.sourceHash)
+      .slice(0, 5)
+      .map((x) => make(x.url))
+    assert.equal(batch.length, 5)
     const t = Date.now() - 2000
     const privateBatch = batch.map((x) => ({ ...x, fingerprint: '0'.repeat(64) }))
     const delivered = await signed(handle, privateBatch, t)
     const ids = delivered.results.map((v) => v.id)
     assert(delivered.results.every((r) => !r.publicReview))
     for (let i = 0; i < ids.length; i++)
-      db.prepare("UPDATE submissions SET state='review',issue=? WHERE id=?").bind(i + 31, ids[i]).run()
+      db.prepare("UPDATE submissions SET state='review',issue=? WHERE id=?")
+        .bind(i + 31, ids[i])
+        .run()
     db.prepare("UPDATE submissions SET request='withdraw' WHERE id=?").bind(ids[1]).run()
-    db.prepare("UPDATE submissions SET command_id=7 WHERE id=?").bind(ids[2]).run()
+    db.prepare('UPDATE submissions SET command_id=7 WHERE id=?').bind(ids[2]).run()
     db.prepare("UPDATE submissions SET state='withdrawn' WHERE id=?").bind(ids[3]).run()
-    db.prepare("UPDATE submissions SET state='declined' WHERE id=?").bind(ids[4]).run()
-    db.prepare("INSERT INTO ballots (target,voter,choice,familiar,reason,changed,nonce) VALUES (?,'v','no',1,'audit',1,'n')").bind(ids[5]).run()
+    db.prepare(
+      "INSERT INTO ballots (target,voter,choice,familiar,reason,changed,nonce) VALUES (?,'v','no',1,'audit',1,'n')",
+    )
+      .bind(ids[4])
+      .run()
     const result = await signed(handle, batch, t + 100)
-    assert.deepEqual(result.results.map((r) => r.id), ids)
-    assert.deepEqual(result.results.map((r) => r.publicReview), [true, false, false, false, false, false])
-    const snapshot = () => db.prepare('SELECT card,issue,cycle,state FROM submissions WHERE id=?').bind(ids[0]).first()
+    assert.deepEqual(
+      result.results.map((r) => r.id),
+      ids,
+    )
+    assert.deepEqual(
+      result.results.map((r) => r.publicReview),
+      [true, false, false, false, false],
+    )
+    const snapshot = () =>
+      db.prepare('SELECT card,issue,cycle,state FROM submissions WHERE id=?').bind(ids[0]).first()
     const s = snapshot()
     assert.equal(s.issue, 31)
     assert.equal(s.state, 'review')
@@ -211,7 +296,9 @@ test('verified revisions promote in place and preserve holds, votes and owner de
     await signed(handle, batch, t + 200)
     assert.deepEqual(snapshot(), s)
     assert.equal(db.prepare('SELECT count(*) n FROM ballots').first().n, 1)
-  } finally { close() }
+  } finally {
+    close()
+  }
 })
 
 test('a late author submission blocks promotion of the same source', async () => {
@@ -220,10 +307,16 @@ test('a late author submission blocks promotion of the same source', async () =>
     const item = make(catalog.find((x) => x.sourceHash).url)
     const t = Date.now() - 500
     await signed(handle, [{ ...item, fingerprint: '0'.repeat(64) }], t)
-    const author = JSON.stringify({url:item.url, name:'My project'})
-    db.prepare("INSERT INTO submissions(id,receipt,created,payload,card) VALUES ('author','author',1,'{}',?)").bind(author).run()
-    const {results} = await signed(handle,[item],t+50)
-    assert.equal(results[0].publicReview,false)
-    assert.equal(db.prepare("SELECT card FROM submissions WHERE id='author'").first().card,author)
-  } finally { close() }
+    const author = JSON.stringify({ url: item.url, name: 'My project' })
+    db.prepare(
+      "INSERT INTO submissions(id,receipt,created,payload,card) VALUES ('author','author',1,'{}',?)",
+    )
+      .bind(author)
+      .run()
+    const { results } = await signed(handle, [item], t + 50)
+    assert.equal(results[0].publicReview, false)
+    assert.equal(db.prepare("SELECT card FROM submissions WHERE id='author'").first().card, author)
+  } finally {
+    close()
+  }
 })

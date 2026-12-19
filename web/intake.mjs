@@ -1,3 +1,4 @@
+import { isReference } from './creation.mjs'
 import { packet, remoteIssue } from '../skills/relay-atlas-submit/scripts/packet.mjs'
 const trimmed = (v, max) => {
   if (
@@ -20,6 +21,7 @@ export function validateMail(value) {
       : null
   let card = null
   if (value.consent === true) {
+    if (isReference(entry.source)) throw Error('Reference only')
     if (!point || entry.credit === '先不公开') throw Error()
     const name = trimmed(entry.subject, 52),
       place = trimmed(value.place, 42)

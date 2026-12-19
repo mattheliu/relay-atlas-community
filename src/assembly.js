@@ -11,7 +11,7 @@ async function open() {
     document.documentElement.lang = 'en'
     document.title = 'Delft · Building layers'
     const phrases = {
-      '接力集　/　模型试拼': 'RELAY ATLAS / 3D LAB',
+      '接力集　/　测绘参考': 'RELAY ATLAS / SURVEY REFERENCE',
       '代尔夫特 · 五栋建筑': 'Five buildings',
       赤陶色为替换对象: 'Selected in orange',
       建成年: 'Built',
@@ -42,13 +42,7 @@ async function open() {
   const info = m.registration
   document.querySelector('h1').textContent = info.heading
   document.title = english ? info.en : info.name
-  $('back').href =
-    '/?lang=' +
-    (english ? 'en' : 'zh') +
-    '#earth/pin-' +
-    info.lat.toFixed(4) +
-    ',' +
-    info.lon.toFixed(4)
+  $('back').href = '/?lang=' + (english ? 'en' : 'zh') + '#models'
   const footer = document.querySelectorAll('footer a')
   footer[1].href = m.rights
   footer[1].textContent = m.by

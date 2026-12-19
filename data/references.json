@@ -1,0 +1,620 @@
+[
+  {
+    "name": "代尔夫特 · 五栋建筑试拼",
+    "place": "代尔夫特",
+    "url": "https://docs.3dbag.nl/en/delivery/webservices/",
+    "kind": "测绘与地理资料",
+    "assembly": "delft",
+    "lat": 52.00687,
+    "lon": 4.35822,
+    "author": "© 3DBAG by tudelft3d and 3DGI",
+    "en": "Delft · Five buildings, three levels"
+  },
+  {
+    "name": "西北工业大学 · 长安校区 3DGS",
+    "place": "西安",
+    "url": "https://github.com/kaoukaoua/3DGS-Campus-Reconstruction",
+    "kind": "扫描与实景重建",
+    "en": "Northwestern Polytechnical University · Chang’an 3DGS"
+  },
+  {
+    "name": "博伊西州立大学 · 工程创新工作室",
+    "place": "博伊西",
+    "url": "https://www.boisestate.edu/coen-eis/explore/",
+    "kind": "全景与实景资料",
+    "en": "Boise State · Engineering Innovation Studio"
+  },
+  {
+    "name": "Edificios Madrid 2013 LOD1",
+    "place": "马德里",
+    "url": "https://www.arcgis.com/home/item.html?id=3b4f5921e1b44054ae2937a4696c182c",
+    "kind": "测绘与地理资料",
+    "en": "Edificios Madrid 2013 LOD1"
+  },
+  {
+    "name": "MADRID_LiDAR",
+    "place": "马德里",
+    "url": "https://www.arcgis.com/home/item.html?id=cd08a2d75bcf428ba93a9cf19daf0f52",
+    "kind": "测绘与地理资料",
+    "en": "MADRID_LiDAR"
+  },
+  {
+    "name": "Madrid Central 3D_WSL1",
+    "place": "马德里",
+    "url": "https://www.arcgis.com/home/item.html?id=27792aade7a84a2ba23e60937674c095",
+    "kind": "测绘与地理资料",
+    "en": "Madrid Central 3D_WSL1"
+  },
+  {
+    "name": "Mesh_Madrid_Azca",
+    "place": "马德里",
+    "url": "https://www.arcgis.com/home/item.html?id=e6ca35c22b4240d28996758f082fa291",
+    "kind": "测绘与地理资料",
+    "en": "Mesh_Madrid_Azca"
+  },
+  {
+    "name": "札幌 · 2020 CityGML",
+    "place": "札幌",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-01100-sapporo-shi-2020",
+    "kind": "测绘与地理资料",
+    "en": "Sapporo · 2020 CityGML"
+  },
+  {
+    "name": "佩特拉 · 代尔修道院",
+    "place": "佩特拉",
+    "url": "https://www.cyark.org/projects/petra-ad-deir",
+    "kind": "扫描与实景重建",
+    "en": "Petra · Ad-Deir Monastery"
+  },
+  {
+    "name": "东京 · 中野区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13114-nakano-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Nakano Ward 2025 CityGML"
+  },
+  {
+    "name": "维尔茨堡 · Röntgenring 校区围墙",
+    "place": "维尔茨堡",
+    "url": "https://www.arcgis.com/home/item.html?id=49634d611b6b415797b6964eb1bdc6f1",
+    "kind": "测绘与地理资料",
+    "en": "THWS Röntgenring campus · Walls"
+  },
+  {
+    "name": "雷德兰兹园区 · 纹理建筑",
+    "place": "雷德兰兹",
+    "url": "https://www.arcgis.com/home/item.html?id=528c54a6fb12448ab647b211adb626aa",
+    "kind": "测绘与地理资料",
+    "en": "Redlands campus · Textured buildings"
+  },
+  {
+    "name": "庞贝广场 · Project Eternal",
+    "place": "庞贝",
+    "url": "https://www.cyark.org/projects/pompeii-antigravity",
+    "kind": "扫描与实景重建",
+    "en": "Forum of Pompeii · Project Eternal"
+  },
+  {
+    "name": "奥兰多 · 西湖社区健康中心",
+    "place": "奥兰多",
+    "url": "https://www.arcgis.com/home/item.html?id=5fbde65b2dda4513b2b79525f375ab08",
+    "kind": "测绘与地理资料",
+    "en": "Heart of West Lakes Wellness Center · 2024"
+  },
+  {
+    "name": "东京 · 台东区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13106-taito-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Taito Ward 2025 CityGML"
+  },
+  {
+    "name": "横滨 · 2024 CityGML",
+    "place": "横滨",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-14100-yokohama-shi-2024",
+    "kind": "测绘与地理资料",
+    "en": "Yokohama · 2024 CityGML"
+  },
+  {
+    "name": "木更津 · 2024 CityGML",
+    "place": "木更津",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-12206-kisarazu-shi-2024",
+    "kind": "测绘与地理资料",
+    "en": "Kisarazu · 2024 CityGML"
+  },
+  {
+    "name": "柏市 · 2020 CityGML",
+    "place": "柏市",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-12217-kashiwa-shi-2020",
+    "kind": "测绘与地理资料",
+    "en": "Kashiwa · 2020 CityGML"
+  },
+  {
+    "name": "海岸角城堡 · 2015",
+    "place": "海岸角",
+    "url": "https://www.zamaniproject.org/site-ghana-cape-coast-cape-coast-castle.html",
+    "kind": "全景与实景资料",
+    "en": "Cape Coast Castle · 2015"
+  },
+  {
+    "name": "伊泽尔省多市镇建筑 · 2025",
+    "place": "维埃纳",
+    "url": "https://www.data.gouv.fr/datasets/maquette-3d-batiments-isere-2025",
+    "kind": "测绘与地理资料",
+    "en": "Isère · Multi-municipality buildings 2025"
+  },
+  {
+    "name": "山顶建筑群与大围场",
+    "place": "大津巴布韦",
+    "url": "https://www.zamaniproject.org/site-zimbabwe-Great-Zimbabwe.html",
+    "kind": "全景与实景资料",
+    "en": "Hill Complex and Great Enclosure"
+  },
+  {
+    "name": "千叶 · 2024 CityGML",
+    "place": "千叶",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-12100-chiba-shi-2024",
+    "kind": "测绘与地理资料",
+    "en": "Chiba · 2024 CityGML"
+  },
+  {
+    "name": "波士顿 · 规划建设项目",
+    "place": "波士顿",
+    "url": "https://www.arcgis.com/home/item.html?id=c0c27d0907b94fc29fe86b61cd72c62f",
+    "kind": "测绘与地理资料",
+    "en": "Boston · Major development projects"
+  },
+  {
+    "name": "东京 · 品川区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13109-shinagawa-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Shinagawa Ward 2025 CityGML"
+  },
+  {
+    "name": "北海道大学 · 古河讲堂",
+    "place": "札幌",
+    "url": "https://150th-vrc.general.hokudai.ac.jp/hurukawa/index.html",
+    "kind": "全景与实景资料",
+    "en": "Hokkaido University · Furukawa Hall"
+  },
+  {
+    "name": "奥兰多 · Pendana 长者公寓",
+    "place": "奥兰多",
+    "url": "https://www.arcgis.com/home/item.html?id=350bfd2c87bb4db8a1f0d10d04b4831c",
+    "kind": "测绘与地理资料",
+    "en": "West Lakes · Pendana Senior Residences"
+  },
+  {
+    "name": "美国东北大学 · 波士顿校区 2024",
+    "place": "波士顿",
+    "url": "https://www.arcgis.com/home/item.html?id=36483bd872954d6ab9d37205c97a9d38",
+    "kind": "测绘与地理资料",
+    "en": "Northeastern University · Boston campus 2024"
+  },
+  {
+    "name": "东京 · 大田区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13111-ota-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Ota Ward 2025 CityGML"
+  },
+  {
+    "name": "奇琴伊察 · 天文台",
+    "place": "奇琴伊察",
+    "url": "https://www.cyark.org/projects/chichen-itza",
+    "kind": "扫描与实景重建",
+    "en": "Chichén Itzá · El Caracol"
+  },
+  {
+    "name": "东京 · 丰岛区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13116-toshima-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Toshima Ward 2025 CityGML"
+  },
+  {
+    "name": "东京 · 目黑区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13110-meguro-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Meguro Ward 2025 CityGML"
+  },
+  {
+    "name": "马德里 · 利马广场树木",
+    "place": "马德里",
+    "url": "https://www.arcgis.com/home/item.html?id=dd7b7da9e30f406e9f84f35f9bbff70f",
+    "kind": "测绘与地理资料",
+    "en": "Madrid · Plaza de Lima trees"
+  },
+  {
+    "name": "东京 · 中央区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13102-chuo-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Chuo Ward 2025 CityGML"
+  },
+  {
+    "name": "波士顿 · Bluesky 与 Esri 实景网格",
+    "place": "波士顿",
+    "url": "https://www.arcgis.com/home/item.html?id=ba73788a14f146ae8d40cbf8a6bc9270",
+    "kind": "测绘与地理资料",
+    "en": "Boston · Integrated Mesh I3S"
+  },
+  {
+    "name": "八千代 · 2022 CityGML",
+    "place": "八千代",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-12221-yachiyo-shi-2022",
+    "kind": "测绘与地理资料",
+    "en": "Yachiyo · 2022 CityGML"
+  },
+  {
+    "name": "松伏 · 2023 CityGML",
+    "place": "松伏",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-11465-matsubushi-machi-2023",
+    "kind": "测绘与地理资料",
+    "en": "Matsubushi · 2023 CityGML"
+  },
+  {
+    "name": "大阪 · 2025 CityGML",
+    "place": "大阪",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-27100-osaka-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Osaka · 2025 CityGML"
+  },
+  {
+    "name": "波士顿 · 既有建筑",
+    "place": "波士顿",
+    "url": "https://www.arcgis.com/home/item.html?id=2d913b3b8caf4f3d87be84ff19d77ac7",
+    "kind": "测绘与地理资料",
+    "en": "Boston · Current buildings"
+  },
+  {
+    "name": "雷德兰兹园区 · 平面墙体",
+    "place": "雷德兰兹",
+    "url": "https://www.arcgis.com/home/item.html?id=d0a1962feb9a4d319d0d4162788626c6",
+    "kind": "测绘与地理资料",
+    "en": "Redlands campus · Floor plan walls"
+  },
+  {
+    "name": "东京 · 涩谷区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13113-shibuya-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Shibuya Ward 2025 CityGML"
+  },
+  {
+    "name": "伊泽尔省多市镇建筑 · 2024",
+    "place": "瓦龙",
+    "url": "https://www.data.gouv.fr/datasets/maquette-3d-batiments-isere-2024",
+    "kind": "测绘与地理资料",
+    "en": "Isère · Multi-municipality buildings 2024"
+  },
+  {
+    "name": "埃努古 · 三维建筑 LOD1",
+    "place": "埃努古",
+    "url": "https://doi.org/10.5281/zenodo.19401437",
+    "kind": "测绘与地理资料",
+    "en": "Enugu · LOD1 buildings"
+  },
+  {
+    "name": "诺伍德 · 大波士顿地区 2020 年实景网格",
+    "place": "诺伍德",
+    "url": "https://www.arcgis.com/home/item.html?id=9d36c8c13572492e8ebafd3378120beb",
+    "kind": "测绘与地理资料",
+    "en": "Norwood · Greater Boston 2020 mesh"
+  },
+  {
+    "name": "东京 · 千代田区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13101-chiyoda-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Chiyoda Ward 2025 CityGML"
+  },
+  {
+    "name": "汉堡 · 街道网络与设施",
+    "place": "汉堡",
+    "url": "https://doi.org/10.5281/zenodo.24947799",
+    "kind": "测绘与地理资料",
+    "en": "Hamburg · Streets and street furniture"
+  },
+  {
+    "name": "波士顿 · CityMapper 影像网格",
+    "place": "波士顿",
+    "url": "https://www.arcgis.com/home/item.html?id=17993132efba476eb878df4cb5a56f42",
+    "kind": "测绘与地理资料",
+    "en": "Boston · CityMapper 3D mesh"
+  },
+  {
+    "name": "昌德宫 · 宫门扫描",
+    "place": "首尔",
+    "url": "https://sketchfab.com/3d-models/korean-palace-doorway-mun-31b13eda1b224ed8bb4de57baef31a23",
+    "kind": "扫描与实景重建",
+    "en": "Changdeokgung · Doorway scan",
+    "metadataURL": "https://api.sketchfab.com/v3/models/31b13eda1b224ed8bb4de57baef31a23"
+  },
+  {
+    "name": "波士顿规划部门 · 现状建筑模型",
+    "place": "波士顿",
+    "url": "https://www.arcgis.com/home/item.html?id=d01bebadca584c249960f1eb6080f88c",
+    "kind": "测绘与地理资料",
+    "en": "Boston Planning Department · Existing 3D buildings"
+  },
+  {
+    "name": "上里町 · 2024 CityGML",
+    "place": "上里町",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-11385-kamisato-machi-2024",
+    "kind": "测绘与地理资料",
+    "en": "Kamisato · 2024 CityGML"
+  },
+  {
+    "name": "京都 · 2025 CityGML",
+    "place": "京都",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-26100-kyoto-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Kyoto · 2025 CityGML"
+  },
+  {
+    "name": "多古町 · 2025 CityGML（测试数据）",
+    "place": "多古町",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-12347-tako-machi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tako · 2025 CityGML (test data)"
+  },
+  {
+    "name": "东京 · 文京区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13105-bunkyo-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Bunkyo Ward 2025 CityGML"
+  },
+  {
+    "name": "清真寺 · 手机摄影测量",
+    "place": "伊斯坦布尔",
+    "url": "https://sketchfab.com/3d-models/istanbul-mosque-57bd21bbdf9849b9b679db4c408f9c73",
+    "kind": "扫描与实景重建",
+    "en": "Mosque · Smartphone photogrammetry",
+    "metadataURL": "https://api.sketchfab.com/v3/models/57bd21bbdf9849b9b679db4c408f9c73"
+  },
+  {
+    "name": "墨尔本 · 2020 纹理网格",
+    "place": "墨尔本",
+    "url": "https://data.melbourne.vic.gov.au/explore/assets/city-of-melbourne-3d-textured-mesh-photomesh-2020/",
+    "kind": "测绘与地理资料",
+    "en": "Melbourne · Textured mesh 2020"
+  },
+  {
+    "name": "马德里 · 利马广场建筑",
+    "place": "马德里",
+    "url": "https://www.arcgis.com/home/item.html?id=81055a8a65db4a71acadfb6ba617ca2e",
+    "kind": "测绘与地理资料",
+    "en": "Madrid · Plaza de Lima buildings"
+  },
+  {
+    "name": "孟买 · 印度门",
+    "place": "孟买",
+    "url": "https://www.cyark.org/projects/gateway-of-india",
+    "kind": "扫描与实景重建",
+    "en": "Gateway of India"
+  },
+  {
+    "name": "墨尔本 · 2018 城市点云",
+    "place": "墨尔本",
+    "url": "https://data.melbourne.vic.gov.au/explore/assets/city-of-melbourne-3d-point-cloud-2018/",
+    "kind": "测绘与地理资料",
+    "en": "Melbourne · Point cloud 2018"
+  },
+  {
+    "name": "常青州立学院 · 中央校区航测 2023",
+    "place": "奥林匹亚",
+    "url": "https://www.arcgis.com/home/item.html?id=d0f3a774035f4732b67cffacefb5c5bc",
+    "kind": "测绘与地理资料",
+    "en": "The Evergreen State College · Central campus mesh 2023"
+  },
+  {
+    "name": "宝鸡 · 青铜铸文明",
+    "place": "宝鸡",
+    "url": "https://www.720yun.com/vr/91fj5zynka1",
+    "kind": "全景与实景资料",
+    "en": "Baoji Bronze Ware Museum · Bronze Civilization"
+  },
+  {
+    "name": "贝塞斯达 · 校园模型 2022",
+    "place": "贝塞斯达",
+    "url": "https://www.arcgis.com/home/item.html?id=c5ee5d6866ae4e179dc878c18e7e7c1a",
+    "kind": "测绘与地理资料",
+    "en": "Bethesda campus · 2022"
+  },
+  {
+    "name": "白露里治奥山城 · Project Eternal",
+    "place": "白露里治奥",
+    "url": "https://www.cyark.org/projects/civita-antigravity",
+    "kind": "扫描与实景重建",
+    "en": "Civita di Bagnoregio · Project Eternal"
+  },
+  {
+    "name": "东京 · 杉并区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13115-suginami-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Suginami Ward 2025 CityGML"
+  },
+  {
+    "name": "赫尔辛基 · 卡拉萨塔马 CityJSON",
+    "place": "赫尔辛基",
+    "url": "https://doi.org/10.5281/zenodo.4576626",
+    "kind": "测绘与地理资料",
+    "en": "Helsinki · Kalasatama CityJSON"
+  },
+  {
+    "name": "清真寺 · 螺钿讲坛",
+    "place": "伊斯坦布尔",
+    "url": "https://sketchfab.com/3d-models/mosque-pulpit-f45fc01214c54413b6df453685327dce",
+    "kind": "扫描与实景重建",
+    "en": "Mosque · Mother-of-pearl pulpit",
+    "metadataURL": "https://api.sketchfab.com/v3/models/f45fc01214c54413b6df453685327dce"
+  },
+  {
+    "name": "寄居 · 2025 CityGML",
+    "place": "寄居",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-11408-yorii-machi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Yorii · 2025 CityGML"
+  },
+  {
+    "name": "香港科技大学（广州）· 倾斜摄影",
+    "place": "广州",
+    "url": "https://github.com/LITIANSHUN/HKUST_GZ_3Dcampus",
+    "kind": "扫描与实景重建",
+    "en": "HKUST Guangzhou · Photogrammetry"
+  },
+  {
+    "name": "马丘比丘 · 石块扫描",
+    "place": "马丘比丘",
+    "url": "https://sketchfab.com/3d-models/piedra--machu-picchu-dab431eaf5014ce4beae6f019afba6ea",
+    "kind": "扫描与实景重建",
+    "en": "Machu Picchu · Scanned stone",
+    "metadataURL": "https://api.sketchfab.com/v3/models/dab431eaf5014ce4beae6f019afba6ea"
+  },
+  {
+    "name": "荷兰 3DBAG · 单栋分级样本",
+    "place": "哈尔德贝赫",
+    "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.1655100000500568",
+    "kind": "测绘与地理资料",
+    "en": "3DBAG · Building detail levels"
+  },
+  {
+    "name": "东京 · 江东区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13108-koto-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Koto Ward 2025 CityGML"
+  },
+  {
+    "name": "杉户 · 2023 CityGML",
+    "place": "杉户",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-11464-sugito-machi-2023",
+    "kind": "测绘与地理资料",
+    "en": "Sugito · 2023 CityGML"
+  },
+  {
+    "name": "东京 · 世田谷区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13112-setagaya-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Setagaya Ward 2025 CityGML"
+  },
+  {
+    "name": "东京 · 新宿区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13104-shinjuku-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Shinjuku Ward 2025 CityGML"
+  },
+  {
+    "name": "开普敦市政厅",
+    "place": "开普敦",
+    "url": "https://www.zamaniproject.org/site-south-africa-cape-town-city-hall.html",
+    "kind": "全景与实景资料",
+    "en": "Cape Town City Hall"
+  },
+  {
+    "name": "景福宫 · 思政殿御座",
+    "place": "首尔",
+    "url": "https://sketchfab.com/3d-models/gyeongbokgung-sajeongjeon-throne-3db9e2490ad5454f939ec4cb79c544b2",
+    "kind": "扫描与实景重建",
+    "en": "Gyeongbokgung · Sajeongjeon throne",
+    "metadataURL": "https://api.sketchfab.com/v3/models/3db9e2490ad5454f939ec4cb79c544b2"
+  },
+  {
+    "name": "宫代 · 2023 CityGML",
+    "place": "宫代",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-11442-miyashiro-machi-2023",
+    "kind": "测绘与地理资料",
+    "en": "Miyashiro · 2023 CityGML"
+  },
+  {
+    "name": "波士顿 · Esri 城市建筑",
+    "place": "波士顿",
+    "url": "https://www.arcgis.com/home/item.html?id=d5b48a5664fd4703a5e9ed09a5e22b1f",
+    "kind": "测绘与地理资料",
+    "en": "Boston, Massachusetts · Esri 3D buildings"
+  },
+  {
+    "name": "蒲甘 · 154 号寺院全景",
+    "place": "蒲甘",
+    "url": "https://www.zamaniproject.org/site-myanmar-bagan-temples-pagodas.html",
+    "kind": "全景与实景资料",
+    "en": "Bagan · Temple 154 panorama"
+  },
+  {
+    "name": "福冈 · 2024 CityGML",
+    "place": "福冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-40130-fukuoka-shi-2024",
+    "kind": "测绘与地理资料",
+    "en": "Fukuoka · 2024 CityGML"
+  },
+  {
+    "name": "茂原 · 2022 CityGML",
+    "place": "茂原",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-12210-mobara-shi-2022",
+    "kind": "测绘与地理资料",
+    "en": "Mobara · 2022 CityGML"
+  },
+  {
+    "name": "东京 · 港区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13103-minato-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Minato Ward 2025 CityGML"
+  },
+  {
+    "name": "维尔茨堡 · Röntgenring 校区建筑",
+    "place": "维尔茨堡",
+    "url": "https://www.arcgis.com/home/item.html?id=d9a151be06cb42079f0a97081516cd50",
+    "kind": "测绘与地理资料",
+    "en": "THWS Röntgenring campus · Buildings"
+  },
+  {
+    "name": "波士顿市中心 · 激光雷达点云",
+    "place": "波士顿",
+    "url": "https://www.arcgis.com/home/item.html?id=8f452b02af9f4c929a5ade638bdb77e7",
+    "kind": "测绘与地理资料",
+    "en": "Downtown Boston · LiDAR point cloud"
+  },
+  {
+    "name": "维尔茨堡 · SHL 校区围墙",
+    "place": "维尔茨堡",
+    "url": "https://www.arcgis.com/home/item.html?id=2d8f97217bbd426d9900f87c4f9c39fe",
+    "kind": "测绘与地理资料",
+    "en": "THWS Sanderheinrichsleitenweg campus · Walls"
+  },
+  {
+    "name": "东京 · 墨田区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13107-sumida-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Sumida Ward 2025 CityGML"
+  },
+  {
+    "name": "拉利贝拉 · 岩石教堂群",
+    "place": "拉利贝拉",
+    "url": "https://www.zamaniproject.org/site-ethiopia-lalibela-rock-hewn-churches.html",
+    "kind": "全景与实景资料",
+    "en": "Lalibela · Rock-hewn churches"
+  },
+  {
+    "name": "维希 · 世界遗产区 2024",
+    "place": "维希",
+    "url": "https://www.data.gouv.fr/datasets/maquette-3d-perimetre-unesco-vichy-2024",
+    "kind": "测绘与地理资料",
+    "en": "Vichy · UNESCO site buildings 2024"
+  },
+  {
+    "name": "维尔茨堡 · Röntgenring 校区地下室外墙",
+    "place": "维尔茨堡",
+    "url": "https://www.arcgis.com/home/item.html?id=cff0ce8a3b254254af59bdb2b284e0c9",
+    "kind": "测绘与地理资料",
+    "en": "THWS Röntgenring campus · Basement exterior walls"
+  }
+]

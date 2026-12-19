@@ -1,11 +1,10 @@
 import { hash } from './ballots.mjs'
 import { assign, active } from './desk.mjs'
-import showcase from '../data/discovery.json' with { type: 'json' }
+import { registered } from './creation.mjs'
 import works from '../data/works.json' with { type: 'json' }
 
 // The producer can propose private source records only. It cannot supply public fields,
 // asset paths, consent, review IDs, votes, states, timestamps or owner decisions.
-const registered = new Map(showcase.map((entry) => [entry.url, entry]))
 const legacy = new Set(
   works
     .flatMap((w) => [w.url, w.live, ...(w.links || []).map((k) => k[1])])
@@ -71,14 +70,20 @@ export async function discoveryRead(db) {
     .all()
   return results.map((r) => {
     const card = JSON.parse(r.card)
-    // Only project launch metadata from the reviewed registry. The immutable
-    // source URL identifies the submission. Do not alter its stored ballot snapshot.
+    // Enrich an existing pending card without mutating its stored ballot snapshot.
     const ref = registered.get(card.url)
-    if (ref && !ref.sourceHash && card.discovered && ref.author === card.author && ref.cityId === card.cityId) {
-      card.live = ref.live
-      card.checked = ref.checked
-      card.testNote = ref.testNote
-      card.testNoteEn = ref.testNoteEn
+    if (ref && card.discovered && ref.author === card.author && ref.cityId === card.cityId) {
+      for (const key of [
+        'live',
+        'checked',
+        'testNote',
+        'testNoteEn',
+        'model',
+        'modelSource',
+        'creation',
+        'offline',
+      ])
+        if (ref[key] !== undefined) card[key] = ref[key]
     }
     return { id: r.id, ...card, pending: true }
   })
@@ -88,7 +93,7 @@ async function one(db, r, stamp) {
   // Only a reviewed revision may acquire its first public card. The hash is
   // registration metadata, never part of the card, ballot or assignment.
   const { sourceHash, ...fields } = record || {}
-  const pin = record && (!sourceHash || sourceHash === r.fingerprint) ? fields : null
+  const pin = record && sourceHash === r.fingerprint ? fields : null
   const name = pin?.name || r.title
   const source = r.url.toLowerCase().replace(/\/$/, '')
   const ref = r.key.slice(0, 12)
@@ -192,7 +197,7 @@ async function one(db, r, stamp) {
     id: row.id,
     state: row.state,
     paused: !!row.request,
-    publicReview: !!row.peer,
+    publicReview: !!row.peer && !!record && row.origin_hash === record.sourceHash,
     linked: !!row.issue,
     changed: row.observed_hash !== row.origin_hash,
     action,

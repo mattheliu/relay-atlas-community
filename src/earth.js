@@ -42,18 +42,20 @@ const intl = new Intl.DisplayNames(['zh-Hans'], { type: 'region' })
 const country = (c) => c.area || (c.code ? intl.of(c.code) + ' · ' + c.name : '地图选点')
 const prefix = (c) =>
   c.reference
-    ? (english() ? 'Reference point' : '地理参考点')
+    ? english()
+      ? 'Reference point'
+      : '地理参考点'
     : c.community
-    ? '共建作品'
-    : c.regional
-      ? '跨市作品'
-      : c.free
-        ? '经纬度'
-        : c.area?.includes(' · ')
-          ? c.area.split(' · ')[0]
-          : c.area
-            ? '中国'
-            : intl.of(c.code)
+      ? '共建作品'
+      : c.regional
+        ? '跨市作品'
+        : c.free
+          ? '经纬度'
+          : c.area?.includes(' · ')
+            ? c.area.split(' · ')[0]
+            : c.area
+              ? '中国'
+              : intl.of(c.code)
 export function earthMap({ works, link, esc, icon, display, body, join, href }) {
   const index = worldIndex($('towns').textContent, works)
   const streets = streetLayer({ link, icon })
@@ -327,43 +329,64 @@ export function earthMap({ works, link, esc, icon, display, body, join, href }) 
   )
   function list(items) {
     return join(items, (w) => {
-      const label = w.medium === 'viewer' ? (english() ? 'View model' : '看模型')
-        : w.medium === 'service' ? (english() ? 'Explore' : '看场景')
-        : (english() ? 'Open' : '体验')
-      const direct = w.live && /^https:\/\//.test(w.live)
-        ? '<a class="earth-launch" target="_blank" rel="noopener noreferrer" href="' +
-          esc(w.live) + '" aria-label="' + esc(label + ' · ' + w.name) + '">' + label + '</a>'
-        : ''
-      return '<div class="earth-entry">' + link(
-        'work/' + w.id,
-        '<strong ' +
-          (w.community ? 'data-verbatim' : '') +
-          '>' +
-          esc(w.name) +
-          '</strong><small><span ' +
-          (w.community && w.author !== '匿名致谢' ? 'data-verbatim' : '') +
-          '>' +
-          esc(w.author) +
-          '</span>' +
-          '　·　' +
-          (w.pending ? '<span class="discover-tag">发现 · 待评</span>　' : '') +
-          (w.assembly
-            ? '模型试拼'
-            : w.checked === true
-              ? '实测体验'
-              : w.discovered
-                ? w.live
-                  ? '体验入口'
-                  : w.kind
-                : w.live
-                  ? '在线体验'
-                  : w.platform === 'GitHub'
-                    ? '查看仓库'
-                    : '看原帖') +
-          '</small>' +
-          icon('up'),
-        'earth-work',
-      ) + direct + '</div>'
+      const label =
+        w.medium === 'viewer'
+          ? english()
+            ? 'View model'
+            : '看模型'
+          : w.medium === 'service'
+            ? english()
+              ? 'Explore'
+              : '看场景'
+            : english()
+              ? 'Open'
+              : '体验'
+      const direct =
+        w.live && /^https:\/\//.test(w.live)
+          ? '<a class="earth-launch" target="_blank" rel="noopener noreferrer" href="' +
+            esc(w.live) +
+            '" aria-label="' +
+            esc(label + ' · ' + w.name) +
+            '">' +
+            label +
+            '</a>'
+          : ''
+      return (
+        '<div class="earth-entry">' +
+        link(
+          'work/' + w.id,
+          '<strong ' +
+            (w.community ? 'data-verbatim' : '') +
+            '>' +
+            esc(w.name) +
+            '</strong><small><span ' +
+            (w.community && w.author !== '匿名致谢' ? 'data-verbatim' : '') +
+            '>' +
+            esc(w.author) +
+            '</span>' +
+            '　·　' +
+            (w.pending ? '<span class="discover-tag">发现 · 待评</span>　' : '') +
+            (w.model ? esc(w.model) + ' · ' : '') +
+            (w.assembly
+              ? '模型试拼'
+              : w.checked === true
+                ? '实测体验'
+                : w.discovered
+                  ? w.live
+                    ? '体验入口'
+                    : w.kind
+                  : w.live
+                    ? '在线体验'
+                    : w.platform === 'GitHub'
+                      ? '查看仓库'
+                      : '看原帖') +
+            '</small>' +
+            icon('up'),
+          'earth-work',
+        ) +
+        direct +
+        '</div>'
+      )
     })
   }
   function finder() {
@@ -463,7 +486,7 @@ export function earthMap({ works, link, esc, icon, display, body, join, href }) 
         '<div class="discovery-nav">' +
           link('discover', '发现 · 待评 <b>' + works.filter((w) => w.pending).length + '</b>', '') +
           link('play', '体验入口', '') +
-          link('models', '模型试拼', '') +
+          link('models', '建模参考', '') +
           '</div>',
       )
     }
@@ -514,16 +537,18 @@ export function earthMap({ works, link, esc, icon, display, body, join, href }) 
       (inStreet
         ? '移动地图，把十字对准你想共建的位置。建筑高度可能为估算。'
         : c.reference
-          ? (english() ? 'Reference point only. See each record for its source.' : '参考点仅用于定位，依据见作品详情。')
+          ? english()
+            ? 'Reference point only. See each record for its source.'
+            : '参考点仅用于定位，依据见作品详情。'
           : c.community
-          ? '地点由投稿人选择，坐标可能为区域示意。'
-          : c.anchor
-            ? '位置取自作者公开的模型原点，街道底图独立加载。'
-            : c.regional
-              ? '跨市作品仅归到省。图钉为区域示意点。'
-              : c.free
-                ? '自由选点。进入街区需联网，可查看道路和建筑。'
-                : '城市参考点。进入街区需联网，可查看道路和建筑。') +
+            ? '地点由投稿人选择，坐标可能为区域示意。'
+            : c.anchor
+              ? '位置取自作者公开的模型原点，街道底图独立加载。'
+              : c.regional
+                ? '跨市作品仅归到省。图钉为区域示意点。'
+                : c.free
+                  ? '自由选点。进入街区需联网，可查看道路和建筑。'
+                  : '城市参考点。进入街区需联网，可查看道路和建筑。') +
       '</p>' +
       (c.items.length
         ? '<div class="earth-list">' + list(c.items) + '</div>'

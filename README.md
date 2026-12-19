@@ -8,7 +8,7 @@
 
 [![接力集全球地图，浏览校园、街区、城市与想象中的地点](docs/atlas.png)](https://relay-atlas.leonliuzx.chatgpt.site/#open)
 
-[我的评审 · My reviews](https://relay-atlas.leonliuzx.chatgpt.site/#desk) · [分配、反馈与署名指南 / Review guide](docs/review.md)
+[发现地图](data/discoveries.geojson) · [原作直达与实测体验](docs/explore.md) · [我的评审 · My reviews](https://relay-atlas.leonliuzx.chatgpt.site/#desk) · [分配、反馈与署名指南 / Review guide](docs/review.md)
 
 ## 怎么接一棒
 
@@ -19,7 +19,7 @@
 | 用 AI 整理作品和自选的工具调用统计 | [安装投稿 Skill](skills/relay-atlas-submit) |
 | 改进地图、翻译、评审规则或无障碍体验 | [贡献指南](CONTRIBUTING.md) · [公开讨论](https://github.com/mattheliu/relay-atlas-community/issues) |
 
-投稿和评审都无需登录。勾选参与网页评审后，标题、地点和外链会先展示。只有通过审核的作品才在地图上展示获准公开的字段。私密回执可用于[查询或撤稿](https://relay-atlas.leonliuzx.chatgpt.site/#track)，请妥善保存。
+投稿和评审都无需登录。勾选参与网页评审后，标题、地点和外链会先展示。核过地点和原作的系统发现可先上图待评。正式收录需经社区投票与权利核对。私密回执可用于[查询或撤稿](https://relay-atlas.leonliuzx.chatgpt.site/#track)，请妥善保存。
 
 这是接力集网站的开发主仓库。[地图与界面](src) · [公开作品索引](data/works.json) · [投稿、计票与服务端](web) · [治理与发布](GOVERNANCE.md)。线上新增作品按作者授权动态展示，网站收录不代表获得模型再发布许可。
 

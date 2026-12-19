@@ -6,7 +6,7 @@ const sha = (s) => createHash('sha256').update(s).digest('hex')
 const { privateKey, publicKey } = generateKeyPairSync('ed25519')
 export const make = (url, title = 'Unpinned work') => ({
   key: sha('local/' + url),
-  fingerprint: sha('snapshot/' + url),
+  fingerprint: catalog.find((c) => c.url === url)?.sourceHash || sha('snapshot/' + url),
   title,
   url,
   category: 'work',

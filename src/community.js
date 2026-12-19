@@ -24,7 +24,11 @@ export const additions = community
         ? '模型试拼'
         : w.medium === 'repository'
           ? '项目仓库'
-          : '项目页面'
+          : w.medium === 'dataset'
+            ? (english() ? '3D data' : '三维数据')
+            : w.medium === 'viewer'
+              ? (english() ? '3D model' : '三维模型')
+              : '项目页面'
       : '共建作品',
     platform: w.pending ? '发现 · 待评' : w.discovered ? '已收录' : '共建作品',
     cat: w.topic === 'campus' ? '高校' : w.topic === 'heritage' ? '古建与历史' : '城市与街区',
@@ -107,9 +111,11 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
             ? en
               ? 'Scene service'
               : '三维服务'
-            : en
-              ? 'Source page'
-              : '项目原页'
+            : w.medium === 'viewer'
+              ? (en ? 'Model metadata' : '模型资料')
+              : w.medium === 'dataset'
+                ? (en ? 'Data source' : '数据来源')
+                : (en ? 'Source page' : '项目原页')
       const note = en ? w.testNoteEn : w.testNote
       const proof = w.checked === true
         ? en
@@ -118,8 +124,8 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
         : note
           ? ''
           : en
-            ? 'The creator links this experience. Full loading was not verified.'
-            : '作者提供的体验入口，尚未确认完整加载。'
+            ? 'Source-linked experience. Full loading was not verified.'
+            : '来自原站，尚未确认完整加载。'
       body.innerHTML =
         '<div class="overline discovery-label">' +
         (w.pending
@@ -138,9 +144,10 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
           ? en
             ? 'Model origin, approximate'
             : '采样原点近似位置'
-          : en
-            ? 'City-level location'
-            : '城市级位置') +
+          : w.locationBasis === 'heritage'
+            ? (en ? 'Heritage site reference point' : '遗址参考点')
+            : (en ? 'City-level location' : '城市级位置')) +
+        (w.locationSource ? '　' + href(w.locationSource, en ? 'Location source' : '位置依据') : '') +
         '</p><p>' +
         (en ? 'Source credit' : '原页署名') +
         '　<span data-verbatim>' +
@@ -153,7 +160,9 @@ export function webDesk({ body, display, link, title, esc, href, earth, root, by
               en ? 'Explore buildings' : '进入试拼',
             )
           : w.live
-            ? btn(w.live, en ? 'Open experience' : '直接体验')
+            ? btn(w.live, w.medium === 'viewer' ? (en ? 'View model' : '查看模型')
+              : w.medium === 'service' ? (en ? 'Explore scene' : '打开场景')
+              : (en ? 'Open experience' : '直接体验'))
             : '') +
         (w.live === w.url ? '' : href(w.url, kind)) +
         '</div>' +

@@ -10,8 +10,8 @@ Discovery records are public references, not author submissions. A city marker i
 
 1. 从原站找公开 HTTPS 地址，记录项目名称、公开署名、地点依据、场景时代及权利说明。不要提交私密预览、访问参数、账户资料、整包代码或未授权文件。
 2. 通过[网页线索入口](https://relay-atlas.leonliuzx.chatgpt.site/#write)或 PR 提供出处。网页投稿和系统发现有各自独立的来源标记。未经核验的来源仅进内部预审。
-3. 经维护者核对后，可在 data/discovery.json 登记链接、双语标题及城市。城市编号、经纬度必须对应 data/towns.tsv 的 GeoNames 记录。仅确知地点的作品可公开待评。精确原点应提供单独的坐标转换依据。代码仓库、展示页、在线体验和数据服务分开标明，checked 只在实测后置为 true。
-4. 录入清单不直接发布。服务仅允许受信采集端提交来源和指纹。审核过的地点清单决定哪些系统条目可公开征评，其他来源不分配给公开志愿者。系统记录不生成可认领的作者回执。三位独立评审、两位熟悉题材、至少三分之二赞成后，仍要核实来源和授权，由维护者确定版本并提供权利依据。正式发布与私下整理分开处理。
+3. 每日核验原作者页面或官方条目，并核对地点证据。符合条件的作品自动登记到 data/discovery.json，保留原作、署名、双语标题及来源版本。城市中心使用 data/towns.tsv 的 GeoNames 记录。表外市镇和世界遗产须在 data/discovery-places.json 登记来源与参考点。地点不明确的继续内部核验。精确原点应提供单独的坐标转换依据。代码仓库、展示页、在线体验和数据服务分开标明，checked 只在实测后置为 true。
+4. 站点采用新清单并完成同步后，符合条件的作品才出现在待评地图。服务仅允许受信采集端提交来源和指纹。新条目必须同时匹配清单的来源网址和核验版本才能公开征评，其他来源不分配给公开志愿者。系统记录不生成可认领的作者回执。三位独立评审、两位熟悉题材、至少三分之二赞成后，仍要核实来源和授权，由维护者确定版本并提供权利依据。正式发布与私下整理分开处理。
 
 ### 复核在线体验
 
@@ -29,3 +29,11 @@ Keep the source URL, attribution and location stable. Record a public launch URL
 ## Developer notes
 
 A signed source record can enter the internal queue without an existing map pin. Only the reviewed registry controls displayed fields. Existing votes and decisions survive retries. Anonymous browser voting is unchanged. New assemblies require documented rights evidence, review approval, stable part identities and local GLB hashes. Build and test commands are listed above. Use local fixtures for integration tests. Never post test records to production.
+
+### 地图上的参考点
+
+同城多件作品会聚合显示，可从地图直接进入场景，也可先看原作。模型查看器、全景、游戏和数据来源分开标注。出土地、馆藏地、模型原点分别核对。缺少直接证据时不猜测坐标。
+
+地点依据包括 [UNESCO 世界遗产名录](https://whc.unesco.org/en/list/xml/) 的遗产参考点、[日本国土地理院](https://maps.gsi.go.jp/)的市町地名、[荷兰 PDOK](https://api.pdok.nl/kadaster/bestuurlijkegebieden/ogc/v1/collections) 的行政区和 [DBpedia](https://www.dbpedia.org/) 的城镇坐标。表外地名逐条保留来源链接。多点遗产只取名录中的一个参考点表示整个项目，不能据此定位遗产中的单个构件。
+
+Daily verification matches public originals with sourced locations. New records require both a registered URL and its verified revision. Only the pending index is automated. Formal listing still requires the community vote, a rights check and publication approval. Regional points identify the place, never a surveyed model origin.

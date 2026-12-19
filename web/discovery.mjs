@@ -74,7 +74,7 @@ export async function discoveryRead(db) {
     // Only project launch metadata from the reviewed registry. The immutable
     // source URL identifies the submission. Do not alter its stored ballot snapshot.
     const ref = registered.get(card.url)
-    if (ref && card.discovered && ref.author === card.author && ref.cityId === card.cityId) {
+    if (ref && !ref.sourceHash && card.discovered && ref.author === card.author && ref.cityId === card.cityId) {
       card.live = ref.live
       card.checked = ref.checked
       card.testNote = ref.testNote
@@ -84,7 +84,11 @@ export async function discoveryRead(db) {
   })
 }
 async function one(db, r, stamp) {
-  const pin = registered.get(r.url)
+  const record = registered.get(r.url)
+  // Only a reviewed revision may acquire its first public card. The hash is
+  // registration metadata, never part of the card, ballot or assignment.
+  const { sourceHash, ...fields } = record || {}
+  const pin = record && (!sourceHash || sourceHash === r.fingerprint) ? fields : null
   const name = pin?.name || r.title
   const source = r.url.toLowerCase().replace(/\/$/, '')
   const ref = r.key.slice(0, 12)
@@ -151,12 +155,12 @@ async function one(db, r, stamp) {
         .run()
       action = 'changed'
     }
-    // A maintainer can pin a previously private source. Preserve the private issue ID.
+    // A registry entry can promote a private record in place. Preserve its issue ID.
     // A paused, voted, rejected, resolved, withdrawn or published item cannot be promoted here.
     if (pin && !row.peer) {
       const updated = await db
         .prepare(
-          "UPDATE submissions SET card=?,topic=?,peer=1,origin_hash=?,observed_hash=?,origin_stamp=?,cycle=cycle+1,created=?,revision=revision+1 WHERE id=? AND origin_url=? AND peer=0 AND card IS NULL AND state IN ('queued','review') AND request='' AND command_id=0 AND origin_stamp<=? AND NOT EXISTS (SELECT 1 FROM ballots WHERE target=?)",
+          "UPDATE submissions SET card=?,topic=?,peer=1,origin_hash=?,observed_hash=?,origin_stamp=?,cycle=cycle+1,created=?,revision=revision+1 WHERE id=? AND origin_url=? AND peer=0 AND card IS NULL AND state IN ('queued','review') AND request='' AND command_id=0 AND origin_stamp<=? AND NOT EXISTS (SELECT 1 FROM ballots WHERE target=?) AND NOT EXISTS (SELECT 1 FROM submissions AS author WHERE author.origin_key IS NULL AND author.card IS NOT NULL AND lower(rtrim(json_extract(author.card,'$.url'),'/'))=?)",
         )
         .bind(
           card,
@@ -169,6 +173,7 @@ async function one(db, r, stamp) {
           source,
           stamp,
           row.id,
+          source,
         )
         .run()
       if (updated.meta.changes) action = 'promoted'

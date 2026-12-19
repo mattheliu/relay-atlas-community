@@ -94,6 +94,7 @@ export function worldIndex(data, works) {
         lat: w.lat,
         lon: w.lon,
         community: true,
+        reference: !!w.locationBasis,
         keys: [norm(w.place), norm(w.placeEn || w.place)],
         items: [],
       })

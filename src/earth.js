@@ -41,7 +41,9 @@ const position = (c) =>
 const intl = new Intl.DisplayNames(['zh-Hans'], { type: 'region' })
 const country = (c) => c.area || (c.code ? intl.of(c.code) + ' · ' + c.name : '地图选点')
 const prefix = (c) =>
-  c.community
+  c.reference
+    ? (english() ? 'Reference point' : '地理参考点')
+    : c.community
     ? '共建作品'
     : c.regional
       ? '跨市作品'
@@ -324,8 +326,15 @@ export function earthMap({ works, link, esc, icon, display, body, join, href }) 
     { passive: false },
   )
   function list(items) {
-    return join(items, (w) =>
-      link(
+    return join(items, (w) => {
+      const label = w.medium === 'viewer' ? (english() ? 'View model' : '看模型')
+        : w.medium === 'service' ? (english() ? 'Explore' : '看场景')
+        : (english() ? 'Open' : '体验')
+      const direct = w.live && /^https:\/\//.test(w.live)
+        ? '<a class="earth-launch" target="_blank" rel="noopener noreferrer" href="' +
+          esc(w.live) + '" aria-label="' + esc(label + ' · ' + w.name) + '">' + label + '</a>'
+        : ''
+      return '<div class="earth-entry">' + link(
         'work/' + w.id,
         '<strong ' +
           (w.community ? 'data-verbatim' : '') +
@@ -354,8 +363,8 @@ export function earthMap({ works, link, esc, icon, display, body, join, href }) 
           '</small>' +
           icon('up'),
         'earth-work',
-      ),
-    )
+      ) + direct + '</div>'
+    })
   }
   function finder() {
     return (
@@ -504,7 +513,9 @@ export function earthMap({ works, link, esc, icon, display, body, join, href }) 
       '<p class="worldnote">' +
       (inStreet
         ? '移动地图，把十字对准你想共建的位置。建筑高度可能为估算。'
-        : c.community
+        : c.reference
+          ? (english() ? 'Reference point only. See each record for its source.' : '参考点仅用于定位，依据见作品详情。')
+          : c.community
           ? '地点由投稿人选择，坐标可能为区域示意。'
           : c.anchor
             ? '位置取自作者公开的模型原点，街道底图独立加载。'

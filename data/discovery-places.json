@@ -1,0 +1,90 @@
+{
+  "whc-326": {
+    "place": "佩特拉",
+    "placeEn": "Petra",
+    "lat": 30.33056,
+    "lon": 35.44333,
+    "source": "https://whc.unesco.org/en/list/326/",
+    "basis": "heritage"
+  },
+  "whc-364": {
+    "place": "大津巴布韦",
+    "placeEn": "Great Zimbabwe",
+    "lat": -20.271169952,
+    "lon": 30.9332689726,
+    "source": "https://whc.unesco.org/en/list/364/",
+    "basis": "heritage"
+  },
+  "whc-668": {
+    "place": "吴哥",
+    "placeEn": "Angkor",
+    "lat": 13.335717,
+    "lon": 103.974007,
+    "source": "https://whc.unesco.org/en/list/668/",
+    "basis": "heritage"
+  },
+  "whc-483": {
+    "place": "奇琴伊察",
+    "placeEn": "Chichén Itzá",
+    "lat": 20.682739,
+    "lon": -88.568654,
+    "source": "https://whc.unesco.org/en/list/483/",
+    "basis": "heritage"
+  },
+  "gsi-11385": {
+    "place": "上里町",
+    "placeEn": "Kamisato",
+    "lat": 36.251698,
+    "lon": 139.144852,
+    "source": "https://maps.gsi.go.jp/",
+    "basis": "town"
+  },
+  "gsi-12347": {
+    "place": "多古町",
+    "placeEn": "Tako",
+    "lat": 35.735554,
+    "lon": 140.467789,
+    "source": "https://maps.gsi.go.jp/",
+    "basis": "town"
+  },
+  "town-civita": {
+    "place": "白露里治奥",
+    "placeEn": "Civita di Bagnoregio",
+    "lat": 42.627777,
+    "lon": 12.113889,
+    "source": "https://dbpedia.org/data/Civita_di_Bagnoregio.json",
+    "basis": "town"
+  },
+  "whc-274": {
+    "place": "马丘比丘",
+    "placeEn": "Machu Picchu",
+    "lat": -13.184934,
+    "lon": -72.533443,
+    "source": "https://whc.unesco.org/en/list/274/",
+    "basis": "heritage"
+  },
+  "town-halderberge": {
+    "place": "哈尔德贝赫",
+    "placeEn": "Halderberge",
+    "lat": 51.583332,
+    "lon": 4.533333,
+    "source": "https://dbpedia.org/data/Halderberge.json",
+    "basis": "town"
+  },
+  "whc-1588": {
+    "place": "蒲甘",
+    "placeEn": "Bagan",
+    "lat": 21.1125,
+    "lon": 94.9641666667,
+    "source": "https://whc.unesco.org/en/list/1588/",
+    "basis": "heritage"
+  },
+  "town-otuoke": {
+    "place": "奥图奥克",
+    "placeEn": "Otuoke",
+    "lat": 4.706505,
+    "lon": 6.32902,
+    "source": "https://dbpedia.org/data/Otuoke.json",
+    "basis": "town"
+  }
+}

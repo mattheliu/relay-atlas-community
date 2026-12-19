@@ -389,10 +389,33 @@
 .nearest i {
   font-size: 13px;
 }
+.earth-entry {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.earth-launch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 10px;
+  color: var(--rust);
+  font-size: 14px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+.earth-launch:hover, .earth-launch:focus-visible {
+  background: var(--rust);
+  color: white;
+}
 .earth-work {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: block;
   position: relative;
-  border-top: 1px solid var(--line);
   padding: 12px 24px 11px 1px;
 }
 .earth-work strong {

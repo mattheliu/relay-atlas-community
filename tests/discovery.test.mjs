@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { sampleSite, make, signed, catalog } from './discovery.mjs'
 import { readFileSync } from 'node:fs'
+import points from '../data/discovery-places.json' with { type: 'json' }
 import { reviewBody } from '../web/review.mjs'
 test('registry has verified city matches, secure source links and unique records', () => {
   const towns = new Map(
@@ -20,7 +21,18 @@ test('registry has verified city matches, secure source links and unique records
       assert(!u.username && !u.password && !u.hash)
       assert(!u.search || u.hostname === 'www.arcgis.com')
     }
-    if (!card.assembly) assert.deepEqual([card.lat, card.lon], towns.get(card.cityId))
+    if (card.locationBasis) {
+      const point = points[card.cityId]
+      assert.deepEqual([card.lat, card.lon, card.place, card.placeEn, card.locationBasis, card.locationSource],
+        [point.lat, point.lon, point.place, point.placeEn, point.basis, point.source])
+      assert(!towns.has(card.cityId) && /^https:\/\//.test(point.source))
+    } else if (!card.assembly) assert.deepEqual([card.lat, card.lon], towns.get(card.cityId))
+    if (card.sourceHash) assert.match(card.sourceHash, /^[a-f0-9]{64}$/)
+    if (card.checked) assert(card.testNote && card.testNoteEn && card.live)
+    if (card.medium === 'viewer') {
+      assert(card.live.startsWith('https://sketchfab.com/3d-models/'))
+      assert(card.live.endsWith(card.url.split('/').at(-1)))
+    }
     assert(card.name && card.author && card.en && card.place && card.placeEn)
     if (card.url.includes('UWindsor')) assert(!card.live)
   }
@@ -61,7 +73,15 @@ test('signed discovery never bypasses approval, submissions, ballots or hold', a
     assert.equal(count(), n)
     assert.equal((await (await call('works')).json()).length, 0)
     assert.equal((await (await call('discoveries')).json()).length, catalog.length)
-    assert.equal((await (await call('peers')).json()).items.length, catalog.length)
+    const peers = []
+    for (;;) {
+      const page = await (await call('peers?after=' + peers.length)).json()
+      assert(page.items.length <= 30)
+      peers.push(...page.items.map((i) => i.id))
+      if (!page.more) break
+      assert(page.items.length > 0 && peers.length < catalog.length)
+    }
+    assert.deepEqual(peers.sort(), a.map((r) => r.id).sort())
     const first = db.prepare('SELECT * FROM submissions WHERE id=?').bind(id).first()
     const body = reviewBody({
       ...first,
@@ -159,4 +179,51 @@ test('Kowloon v9 direct-play upgrade leaves the review record, ballots and assig
   } finally {
     close()
   }
+})
+test('verified revisions promote in place and preserve holds, votes and owner decisions', async () => {
+  const { db, handle, call, close } = await sampleSite()
+  try {
+    const batch = catalog.filter((x) => x.sourceHash).slice(0, 6).map((x) => make(x.url))
+    assert.equal(batch.length, 6)
+    const t = Date.now() - 2000
+    const privateBatch = batch.map((x) => ({ ...x, fingerprint: '0'.repeat(64) }))
+    const delivered = await signed(handle, privateBatch, t)
+    const ids = delivered.results.map((v) => v.id)
+    assert(delivered.results.every((r) => !r.publicReview))
+    for (let i = 0; i < ids.length; i++)
+      db.prepare("UPDATE submissions SET state='review',issue=? WHERE id=?").bind(i + 31, ids[i]).run()
+    db.prepare("UPDATE submissions SET request='withdraw' WHERE id=?").bind(ids[1]).run()
+    db.prepare("UPDATE submissions SET command_id=7 WHERE id=?").bind(ids[2]).run()
+    db.prepare("UPDATE submissions SET state='withdrawn' WHERE id=?").bind(ids[3]).run()
+    db.prepare("UPDATE submissions SET state='declined' WHERE id=?").bind(ids[4]).run()
+    db.prepare("INSERT INTO ballots (target,voter,choice,familiar,reason,changed,nonce) VALUES (?,'v','no',1,'audit',1,'n')").bind(ids[5]).run()
+    const result = await signed(handle, batch, t + 100)
+    assert.deepEqual(result.results.map((r) => r.id), ids)
+    assert.deepEqual(result.results.map((r) => r.publicReview), [true, false, false, false, false, false])
+    const snapshot = () => db.prepare('SELECT card,issue,cycle,state FROM submissions WHERE id=?').bind(ids[0]).first()
+    const s = snapshot()
+    assert.equal(s.issue, 31)
+    assert.equal(s.state, 'review')
+    assert.equal(s.cycle, 2)
+    assert(!('sourceHash' in JSON.parse(s.card)))
+    assert.equal((await (await call('works')).json()).length, 0)
+    assert.equal((await (await call('discoveries')).json()).length, 1)
+    await signed(handle, batch, t + 200)
+    assert.deepEqual(snapshot(), s)
+    assert.equal(db.prepare('SELECT count(*) n FROM ballots').first().n, 1)
+  } finally { close() }
+})
+
+test('a late author submission blocks promotion of the same source', async () => {
+  const { db, handle, close } = await sampleSite()
+  try {
+    const item = make(catalog.find((x) => x.sourceHash).url)
+    const t = Date.now() - 500
+    await signed(handle, [{ ...item, fingerprint: '0'.repeat(64) }], t)
+    const author = JSON.stringify({url:item.url, name:'My project'})
+    db.prepare("INSERT INTO submissions(id,receipt,created,payload,card) VALUES ('author','author',1,'{}',?)").bind(author).run()
+    const {results} = await signed(handle,[item],t+50)
+    assert.equal(results[0].publicReview,false)
+    assert.equal(db.prepare("SELECT card FROM submissions WHERE id='author'").first().card,author)
+  } finally { close() }
 })

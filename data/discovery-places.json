@@ -102,5 +102,13 @@
     "lon": -122.16608,
     "source": "https://www.geonames.org/5398563/stanford.html",
     "basis": "town"
+  },
+  "town-1793543": {
+    "place": "泰顺县",
+    "placeEn": "Taishun County",
+    "lat": 27.51992,
+    "lon": 119.86109,
+    "source": "https://www.geonames.org/1793543/taishun-xian.html",
+    "basis": "town"
   }
 }

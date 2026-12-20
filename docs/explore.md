@@ -2,7 +2,7 @@
 
 [看发现地图](../data/discoveries.geojson)　·　[全球地图](https://relay-atlas.leonliuzx.chatgpt.site/)　·　[参加同行评审](https://relay-atlas.leonliuzx.chatgpt.site/#review)
 
-11 个地点，14 件 AI 建模作品。共 9 个在线入口，5 个已实测。
+13 个地点，17 件 AI 建模作品。共 11 个在线入口，7 个已实测。
 
 优先展示 GPT-6.3 Astra。点击模型名查看制作依据。实景扫描和测绘仅供[建模参考](../data/references.json)。投票以主站为准。
 
@@ -10,6 +10,8 @@
 
 | 直接进入 | 可以怎么逛 |
 | --- | --- |
+| [绵阳中学 · 从正大门出发](https://whereissilksong.github.io/mianyang-campus/) | 拖动俯视图，绕到第一运动场一侧看校园。 |
+| [东南大学 · 梧桐之下](https://seu-spl.xnzheng.cv/explore/) | 在四牌楼南门拖动画面，视线从大礼堂转向金陵院。 |
 | [沈阳建筑大学 · 四季](https://mutianwei521.github.io/SJZU-Modeling/) | 切换到教学区，在楼前进入步行模式。 |
 | [东京站 · 丸之内秋日](https://tokyo-station.world-execute.chatgpt.site/) | 载入后按 5 进入八角穹顶，按 6 看车站全景。 |
 | [明治大学 · 骏河台与四校区](https://piro2020.github.io/meiji-campus-3d-opus/) | 选择「真上」，从斜视切到骏河台校区正上方。 |
@@ -18,13 +20,29 @@
 
 ## 按地点找
 
-<a name="p1815286"></a>
+<a name="p1806299"></a>
 
-### 成都 · Chengdu
+### 江门 · Jiangmen
 
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
-| [漫游犀浦 · 西南交通大学](https://github.com/mukiiiina/swjtu-3d) | mukiiiina | [GPT-6.3 Astra](https://github.com/mukiiiina/swjtu-3d/blob/6422fbf1202427b02d9edef9e24b7e2bbd4cdd8e/README.md) | [下载离线 HTML](https://github.com/mukiiiina/swjtu-3d/releases/download/v4.1.0/Xipu-Campus.html) |
+| [江门 · 五邑大学夜路](https://www.bilibili.com/video/BV1sRUVzXEt3/) | 凌素 | [GPT-6.3 Astra](https://www.bilibili.com/video/BV1sRUVzXEt3/) | 项目来源 |
+
+<a name="p1800627"></a>
+
+### 绵阳 · Mianyang
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [绵阳中学 · 从正大门出发](https://github.com/whereissilksong/mianyang-campus) | whereissilksong | [GPT-6.3 Astra](https://github.com/whereissilksong/mianyang-campus/blob/978cfcf94a9ce5fb373f81205f0907b41bbff124/README.md) | [进入 · 已实测](https://whereissilksong.github.io/mianyang-campus/) |
+
+<a name="p1799962"></a>
+
+### 南京 · Nanjing
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [东南大学 · 梧桐之下](https://github.com/zxn091651/seu-spl) | zxn091651 | [GPT-6.3 Astra](https://github.com/zxn091651/seu-spl/blob/abaa1c381f1b19c85a93e7833b6336536490d134/README.md) | [进入 · 已实测](https://seu-spl.xnzheng.cv/explore/) |
 
 <a name="ptown-1798676"></a>
 
@@ -41,6 +59,14 @@
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
 | [沈阳建筑大学 · 四季](https://github.com/mutianwei521/SJZU-Modeling) | mutianwei521 | [GPT-6.3 Astra](https://www.bilibili.com/video/BV1gUmXzTE5y/) | [进入 · 已实测](https://mutianwei521.github.io/SJZU-Modeling/) |
+
+<a name="ptown-1793543"></a>
+
+### 泰顺县 · Taishun County
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [泰顺北涧桥 · Astra 版](https://github.com/Charlotteyi5/taishun-bridge-ai-blender-mcp) | Charlotteyi5 | [GPT-6.3 Astra](https://github.com/Charlotteyi5/taishun-bridge-ai-blender-mcp/blob/c3be9e4fbbafa1be18724376abb455f98db0d8f5/README.md) | 源码来源 |
 
 <a name="p1850147"></a>
 
@@ -67,14 +93,6 @@
 | --- | --- | --- | --- |
 | [明治大学 · 骏河台与四校区](https://github.com/Piro2020/meiji-campus-3d-opus) | Piro2020 | [Claude Opus 5.5](https://github.com/Piro2020/meiji-campus-3d-opus/blob/4c59877c035645c5501e9bc1f999b32605fdcd65/README.md) | [进入 · 已实测](https://piro2020.github.io/meiji-campus-3d-opus/) |
 
-<a name="p4351977"></a>
-
-### 大学公园市 · College Park
-
-| 原作 | 署名 | 制作模型 | 入口 |
-| --- | --- | --- | --- |
-| [马里兰大学 · 校园模拟器](https://github.com/Inika-T/UMDSimulator) | Inika-T | [Claude Sonnet / Codex](https://github.com/Inika-T/UMDSimulator/blob/afd142e6bd4bf3d9847410c56193e54ce5510b67/docs/buildings/ROUND3.md) | [打开](https://umdsimulator.pages.dev/) · 未实测 |
-
 <a name="p745044"></a>
 
 ### 伊斯坦布尔 · Istanbul
@@ -91,6 +109,7 @@
 
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
+| [南方科技大学 · 校园飞行](https://github.com/sustech-campus/sustech-campus-walk) | sustech-campus | [GPT-6.3 Astra](https://github.com/sustech-campus/sustech-campus-walk/blob/fd8c1c5880212619030f69db5dd1ad97562075f8/README.md) | [打开](https://sustech-campus.online/) · 未实测 |
 | [深圳 · 雨后夜市（想象）](https://github.com/KostiKoNeuro/kimi-vs-astra) | KostiKoNeuro / Skyline | [GPT-6 Astra](https://github.com/KostiKoNeuro/kimi-vs-astra/blob/1586c79a02eb5443927086551cdec983a8ea1766/README.md) | [进入 · 已实测](https://kostikoneuro.github.io/kimi-vs-astra/2a-diorama/astra/) |
 
 <a name="ptown-5398563"></a>

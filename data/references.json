@@ -616,5 +616,84 @@
     "url": "https://www.arcgis.com/home/item.html?id=cff0ce8a3b254254af59bdb2b284e0c9",
     "kind": "测绘与地理资料",
     "en": "THWS Röntgenring campus · Basement exterior walls"
+  },
+  {
+    "name": "东京 · 练马区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13120-nerima-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Nerima Ward 2025 CityGML"
+  },
+  {
+    "name": "东京 · 北区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13117-kita-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Kita Ward 2025 CityGML"
+  },
+  {
+    "name": "东京 · 立川市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13202-tachikawa-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Tachikawa 2025 CityGML"
+  },
+  {
+    "name": "东京 · 八王子市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13201-hachioji-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Hachioji 2025 CityGML"
+  },
+  {
+    "name": "东京 · 足立区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13121-adachi-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Adachi Ward 2025 CityGML"
+  },
+  {
+    "name": "东京 · 江户川区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13123-edogawa-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Edogawa Ward 2025 CityGML"
+  },
+  {
+    "name": "东京 · 荒川区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13118-arakawa-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Arakawa Ward 2025 CityGML"
+  },
+  {
+    "name": "东京 · 板桥区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13119-itabashi-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Itabashi Ward 2025 CityGML"
+  },
+  {
+    "name": "东京 · 葛饰区 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13122-katsushika-ku-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Katsushika Ward 2025 CityGML"
+  },
+  {
+    "name": "无锡 · 园林石灯扫描",
+    "place": "无锡",
+    "url": "https://sketchfab.com/3d-models/stone-garden-lantern-36a79cfffc2943f1872a6b1d4d90dba7",
+    "kind": "扫描与实景重建",
+    "en": "Wuxi · Stone garden lantern scan",
+    "metadataURL": "https://api.sketchfab.com/v3/models/36a79cfffc2943f1872a6b1d4d90dba7"
+  },
+  {
+    "name": "无锡 · 圆形石桌扫描",
+    "place": "无锡",
+    "url": "https://sketchfab.com/3d-models/round-stone-table-d9d9123e902641f4bb1d2aa7467686f5",
+    "kind": "扫描与实景重建",
+    "en": "Wuxi · Round stone table scan",
+    "metadataURL": "https://api.sketchfab.com/v3/models/d9d9123e902641f4bb1d2aa7467686f5"
   }
 ]

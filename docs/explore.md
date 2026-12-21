@@ -2,7 +2,7 @@
 
 [看发现地图](../data/discoveries.geojson)　·　[全球地图](https://relay-atlas.leonliuzx.chatgpt.site/)　·　[参加同行评审](https://relay-atlas.leonliuzx.chatgpt.site/#review)
 
-13 个地点，17 件 AI 建模作品。共 11 个在线入口，7 个已实测。
+16 个地点，20 件 AI 建模作品。共 12 个在线入口，8 个已实测。
 
 优先展示 GPT-6.3 Astra。点击模型名查看制作依据。实景扫描和测绘仅供[建模参考](../data/references.json)。投票以主站为准。
 
@@ -10,11 +10,12 @@
 
 | 直接进入 | 可以怎么逛 |
 | --- | --- |
-| [绵阳中学 · 从正大门出发](https://whereissilksong.github.io/mianyang-campus/) | 拖动俯视图，绕到第一运动场一侧看校园。 |
+| [开封 · 清明上河图动态长卷](https://gangtao.github.io/qingming-3d/gpt-6-3-astra-ultra-motion/index.html) | 拖动画卷，从虹桥移到汴河船队，滚轮放大看漕船。 |
 | [东南大学 · 梧桐之下](https://seu-spl.xnzheng.cv/explore/) | 在四牌楼南门拖动画面，视线从大礼堂转向金陵院。 |
-| [沈阳建筑大学 · 四季](https://mutianwei521.github.io/SJZU-Modeling/) | 切换到教学区，在楼前进入步行模式。 |
+| [上海中学 · 从南门到中兴湖](https://virtual-shs.github.io/) | 在鸟瞰模式拖动画面，从龙门楼转向甄陶楼。 |
 | [东京站 · 丸之内秋日](https://tokyo-station.world-execute.chatgpt.site/) | 载入后按 5 进入八角穹顶，按 6 看车站全景。 |
 | [明治大学 · 骏河台与四校区](https://piro2020.github.io/meiji-campus-3d-opus/) | 选择「真上」，从斜视切到骏河台校区正上方。 |
+| [广东东软学院 · 逛校园](https://chenqiyue.kdns.fr/) | 在左侧选「图书馆」，镜头从操场上空移到图书馆正门。 |
 | [深圳 · 雨后夜市（想象）](https://kostikoneuro.github.io/kimi-vs-astra/2a-diorama/astra/) | 按 C 切换镜头，拖动画面绕到夜市街口。 |
 | [扬克斯 · 站起来的城市（想象）](https://tools.simonwillison.net/yonkers-rises) | 拖动视角，从侧面观看扬克斯变成机甲。 |
 
@@ -28,13 +29,13 @@
 | --- | --- | --- | --- |
 | [江门 · 五邑大学夜路](https://www.bilibili.com/video/BV1sRUVzXEt3/) | 凌素 | [GPT-6.3 Astra](https://www.bilibili.com/video/BV1sRUVzXEt3/) | 项目来源 |
 
-<a name="p1800627"></a>
+<a name="p1804879"></a>
 
-### 绵阳 · Mianyang
+### 开封 · Kaifeng
 
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
-| [绵阳中学 · 从正大门出发](https://github.com/whereissilksong/mianyang-campus) | whereissilksong | [GPT-6.3 Astra](https://github.com/whereissilksong/mianyang-campus/blob/978cfcf94a9ce5fb373f81205f0907b41bbff124/README.md) | [进入 · 已实测](https://whereissilksong.github.io/mianyang-campus/) |
+| [开封 · 清明上河图动态长卷](https://github.com/gangtao/qingming-3d) | gangtao | [GPT-6.3 Astra](https://github.com/gangtao/qingming-3d/blob/26b5ea67c480d542bcca870f6b73b3d5ae6ba317/README.md) | [进入 · 已实测](https://gangtao.github.io/qingming-3d/gpt-6-3-astra-ultra-motion/index.html) |
 
 <a name="p1799962"></a>
 
@@ -52,13 +53,13 @@
 | --- | --- | --- | --- |
 | [平潭长江澳 · 蓝眼泪](https://www.bilibili.com/video/BV1FMm9zWEPT/) | 牛魔程序员 | [GPT-6.3 Astra](https://www.bilibili.com/video/BV1FMm9zWEPT/) | 项目来源 |
 
-<a name="p2034937"></a>
+<a name="p1796236"></a>
 
-### 沈阳 · Shenyang
+### 上海 · Shanghai
 
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
-| [沈阳建筑大学 · 四季](https://github.com/mutianwei521/SJZU-Modeling) | mutianwei521 | [GPT-6.3 Astra](https://www.bilibili.com/video/BV1gUmXzTE5y/) | [进入 · 已实测](https://mutianwei521.github.io/SJZU-Modeling/) |
+| [上海中学 · 从南门到中兴湖](https://www.bilibili.com/video/BV1ViUpzoEt7/) | TankerTech | [GPT-6.3 Astra](https://www.bilibili.com/video/BV1ViUpzoEt7/) | [进入 · 已实测](https://virtual-shs.github.io/) |
 
 <a name="ptown-1793543"></a>
 
@@ -75,6 +76,7 @@
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
 | [东京站 · 丸之内秋日](https://www.bilibili.com/video/BV1CaUMzPEw4/) | 君莫厌\_ | [GPT-6.3 Astra](https://www.bilibili.com/video/BV1CaUMzPEw4/) | [进入 · 已实测](https://tokyo-station.world-execute.chatgpt.site/) |
+| [东京站 · 会车与穹顶](https://note.com/fuji_ai_life/n/n36e65802fb3e) | ふじ | [Claude](https://note.com/fuji_ai_life/n/n36e65802fb3e) | 项目来源 |
 
 <a name="p1791247"></a>
 
@@ -82,7 +84,6 @@
 
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
-| [武汉大学 · 又到珞珈春](https://github.com/cmol95/WHU-Luojia-Spring) | cmol95 | [GPT-6.3 Astra](https://github.com/cmol95/WHU-Luojia-Spring/blob/d02570ffef8149e07490d10f5b88433da64b1e02/README.md) | 源码来源 |
 | [武汉 · 杨泗港长江大桥](https://www.bilibili.com/video/BV1yGU3zCEKc/) | 伽利就省略 | [GPT-6.3 Astra](https://www.bilibili.com/video/BV1yGU3zCEKc/) | 项目来源 |
 
 <a name="p11749713"></a>
@@ -92,6 +93,14 @@
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
 | [明治大学 · 骏河台与四校区](https://github.com/Piro2020/meiji-campus-3d-opus) | Piro2020 | [Claude Opus 5.5](https://github.com/Piro2020/meiji-campus-3d-opus/blob/4c59877c035645c5501e9bc1f999b32605fdcd65/README.md) | [进入 · 已实测](https://piro2020.github.io/meiji-campus-3d-opus/) |
+
+<a name="p1811103"></a>
+
+### 佛山 · Foshan
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [广东东软学院 · 逛校园](https://github.com/qiyuechen0929/nuit-3d-campus-sandbox) | qiyuechen0929 | [Gemini 4 Neno](https://github.com/qiyuechen0929/nuit-3d-campus-sandbox/blob/510d15f4a3d17d8472e910d1e92026199b759467/README.md) | [进入 · 已实测](https://chenqiyue.kdns.fr/) |
 
 <a name="p745044"></a>
 
@@ -103,6 +112,14 @@
 | [圣索菲亚 · AI 模型](https://api.sketchfab.com/v3/models/22d9dd2cc43a42578adc993165adb86d) | bororhan | [Meshy](https://sketchfab.com/3d-models/hagia-sophia-church-cathedral-mosque-22d9dd2cc43a42578adc993165adb86d) | [模型查看器](https://sketchfab.com/3d-models/hagia-sophia-church-cathedral-mosque-22d9dd2cc43a42578adc993165adb86d) · 未实测 |
 | [圣索菲亚 · 单图生成](https://api.sketchfab.com/v3/models/9bf12254f0a1442498da855f71731f81) | supavoxel | [Supavoxel](https://sketchfab.com/3d-models/hagia-sophia-istanbul-turkey-9bf12254f0a1442498da855f71731f81) | [模型查看器](https://sketchfab.com/3d-models/hagia-sophia-istanbul-turkey-9bf12254f0a1442498da855f71731f81) · 未实测 |
 
+<a name="p1857910"></a>
+
+### 京都 · Kyoto
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [京都 · 町家坡道与五重塔](https://note.com/kouki3377/n/nf540637700e2) | 桑田航希 | [Claude Code](https://note.com/kouki3377/n/nf540637700e2) | 项目来源 |
+
 <a name="p1795565"></a>
 
 ### 深圳 · Shenzhen
@@ -111,6 +128,14 @@
 | --- | --- | --- | --- |
 | [南方科技大学 · 校园飞行](https://github.com/sustech-campus/sustech-campus-walk) | sustech-campus | [GPT-6.3 Astra](https://github.com/sustech-campus/sustech-campus-walk/blob/fd8c1c5880212619030f69db5dd1ad97562075f8/README.md) | [打开](https://sustech-campus.online/) · 未实测 |
 | [深圳 · 雨后夜市（想象）](https://github.com/KostiKoNeuro/kimi-vs-astra) | KostiKoNeuro / Skyline | [GPT-6 Astra](https://github.com/KostiKoNeuro/kimi-vs-astra/blob/1586c79a02eb5443927086551cdec983a8ea1766/README.md) | [进入 · 已实测](https://kostikoneuro.github.io/kimi-vs-astra/2a-diorama/astra/) |
+
+<a name="p11808021"></a>
+
+### 涩谷区 · Shibuya
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [涩谷 · 雨夜十字路口](https://github.com/Zenojz/shibuya-rain-walk) | Zenojz | [Claude Opus 5.5](https://github.com/Zenojz/shibuya-rain-walk/blob/1330e2acd2bcae1ac09a442aff68ba214777d89a/README.md) | 源码来源 |
 
 <a name="ptown-5398563"></a>
 

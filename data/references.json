@@ -695,5 +695,75 @@
     "kind": "扫描与实景重建",
     "en": "Wuxi · Round stone table scan",
     "metadataURL": "https://api.sketchfab.com/v3/models/d9d9123e902641f4bb1d2aa7467686f5"
+  },
+  {
+    "name": "东京 · 町田市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13209-machida-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Machida 2025 CityGML"
+  },
+  {
+    "name": "东京 · 调布市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13208-chofu-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Chofu 2025 CityGML"
+  },
+  {
+    "name": "东京 · 昭岛市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13207-akishima-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Akishima 2025 CityGML"
+  },
+  {
+    "name": "东京 · 小金井市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13210-koganei-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Koganei 2025 CityGML"
+  },
+  {
+    "name": "东京 · 小平市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13211-kodaira-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Kodaira 2025 CityGML"
+  },
+  {
+    "name": "东京 · 青梅市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13205-ome-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Ome 2025 CityGML"
+  },
+  {
+    "name": "东京 · 武藏野市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13203-musashino-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Musashino 2025 CityGML"
+  },
+  {
+    "name": "东京 · 府中市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13206-fuchu-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Fuchu 2025 CityGML"
+  },
+  {
+    "name": "东京 · 三鹰市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13204-mitaka-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Mitaka 2025 CityGML"
+  },
+  {
+    "name": "墨尔本 · 2018 年城市纹理网格",
+    "place": "墨尔本",
+    "url": "https://www.arcgis.com/home/item.html?id=2fc7fe6907b24adba875bca29a9182a6",
+    "kind": "测绘与地理资料",
+    "en": "Melbourne · 2018 textured city mesh"
   }
 ]

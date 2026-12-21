@@ -6,6 +6,23 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          104.06667,
+          30.66667
+        ]
+      },
+      "properties": {
+        "地点": "成都 · Chengdu",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p1815286",
+        "marker-color": "#58646c",
+        "来源": "https://github.com/mukiiiina/swjtu-3d"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           113.08333,
           22.58333
         ]
@@ -33,6 +50,23 @@
         "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p1804879",
         "marker-color": "#167366",
         "实测入口": "https://gangtao.github.io/qingming-3d/gpt-6-3-astra-ultra-motion/index.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.68168,
+          31.46784
+        ]
+      },
+      "properties": {
+        "地点": "绵阳 · Mianyang",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p1800627",
+        "marker-color": "#167366",
+        "实测入口": "https://whereissilksong.github.io/mianyang-campus/"
       }
     },
     {
@@ -131,10 +165,10 @@
       },
       "properties": {
         "地点": "武汉 · Wuhan",
-        "记录": 1,
+        "记录": 2,
         "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p1791247",
         "marker-color": "#58646c",
-        "来源": "https://www.bilibili.com/video/BV1yGU3zCEKc/"
+        "来源": "https://github.com/cmol95/WHU-Luojia-Spring"
       }
     },
     {
@@ -152,6 +186,23 @@
         "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p11749713",
         "marker-color": "#167366",
         "实测入口": "https://piro2020.github.io/meiji-campus-3d-opus/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.93692,
+          38.98067
+        ]
+      },
+      "properties": {
+        "地点": "大学公园市 · College Park",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p4351977",
+        "marker-color": "#b45a33",
+        "体验入口": "https://umdsimulator.pages.dev/"
       }
     },
     {

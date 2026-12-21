@@ -2,7 +2,7 @@
 
 [看发现地图](../data/discoveries.geojson)　·　[全球地图](https://relay-atlas.leonliuzx.chatgpt.site/)　·　[参加同行评审](https://relay-atlas.leonliuzx.chatgpt.site/#review)
 
-16 个地点，20 件 AI 建模作品。共 12 个在线入口，8 个已实测。
+19 个地点，24 件 AI 建模作品。共 14 个在线入口，9 个已实测。
 
 优先展示 GPT-6.3 Astra。点击模型名查看制作依据。实景扫描和测绘仅供[建模参考](../data/references.json)。投票以主站为准。
 
@@ -11,6 +11,7 @@
 | 直接进入 | 可以怎么逛 |
 | --- | --- |
 | [开封 · 清明上河图动态长卷](https://gangtao.github.io/qingming-3d/gpt-6-3-astra-ultra-motion/index.html) | 拖动画卷，从虹桥移到汴河船队，滚轮放大看漕船。 |
+| [绵阳中学 · 从正大门出发](https://whereissilksong.github.io/mianyang-campus/) | 拖动俯视图，绕到第一运动场一侧看校园。 |
 | [东南大学 · 梧桐之下](https://seu-spl.xnzheng.cv/explore/) | 在四牌楼南门拖动画面，视线从大礼堂转向金陵院。 |
 | [上海中学 · 从南门到中兴湖](https://virtual-shs.github.io/) | 在鸟瞰模式拖动画面，从龙门楼转向甄陶楼。 |
 | [东京站 · 丸之内秋日](https://tokyo-station.world-execute.chatgpt.site/) | 载入后按 5 进入八角穹顶，按 6 看车站全景。 |
@@ -20,6 +21,14 @@
 | [扬克斯 · 站起来的城市（想象）](https://tools.simonwillison.net/yonkers-rises) | 拖动视角，从侧面观看扬克斯变成机甲。 |
 
 ## 按地点找
+
+<a name="p1815286"></a>
+
+### 成都 · Chengdu
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [漫游犀浦 · 西南交通大学](https://github.com/mukiiiina/swjtu-3d) | mukiiiina | [GPT-6.3 Astra](https://github.com/mukiiiina/swjtu-3d/blob/2f120453e31629142fc56ad3340e86a1ee21356d/README.md) | [下载离线 HTML](https://github.com/mukiiiina/swjtu-3d/releases/download/v4.1.0/Xipu-Campus.html) |
 
 <a name="p1806299"></a>
 
@@ -36,6 +45,14 @@
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
 | [开封 · 清明上河图动态长卷](https://github.com/gangtao/qingming-3d) | gangtao | [GPT-6.3 Astra](https://github.com/gangtao/qingming-3d/blob/26b5ea67c480d542bcca870f6b73b3d5ae6ba317/README.md) | [进入 · 已实测](https://gangtao.github.io/qingming-3d/gpt-6-3-astra-ultra-motion/index.html) |
+
+<a name="p1800627"></a>
+
+### 绵阳 · Mianyang
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [绵阳中学 · 从正大门出发](https://github.com/whereissilksong/mianyang-campus) | whereissilksong | [GPT-6.3 Astra](https://github.com/whereissilksong/mianyang-campus/blob/86e6b5f6c1e49488d6852d837a53d560c4441bbc/README.md) | [进入 · 已实测](https://whereissilksong.github.io/mianyang-campus/) |
 
 <a name="p1799962"></a>
 
@@ -84,6 +101,7 @@
 
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
+| [武汉大学 · 又到珞珈春](https://github.com/cmol95/WHU-Luojia-Spring) | cmol95 | [GPT-6.3 Astra](https://github.com/cmol95/WHU-Luojia-Spring/blob/9998a126727afb8eb97ba43eb759aa375b9d8775/README.md) | 源码来源 |
 | [武汉 · 杨泗港长江大桥](https://www.bilibili.com/video/BV1yGU3zCEKc/) | 伽利就省略 | [GPT-6.3 Astra](https://www.bilibili.com/video/BV1yGU3zCEKc/) | 项目来源 |
 
 <a name="p11749713"></a>
@@ -93,6 +111,14 @@
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
 | [明治大学 · 骏河台与四校区](https://github.com/Piro2020/meiji-campus-3d-opus) | Piro2020 | [Claude Opus 5.5](https://github.com/Piro2020/meiji-campus-3d-opus/blob/4c59877c035645c5501e9bc1f999b32605fdcd65/README.md) | [进入 · 已实测](https://piro2020.github.io/meiji-campus-3d-opus/) |
+
+<a name="p4351977"></a>
+
+### 大学公园市 · College Park
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [马里兰大学 · 校园模拟器](https://github.com/Inika-T/UMDSimulator) | Inika-T | [Claude Sonnet / Codex](https://github.com/Inika-T/UMDSimulator/blob/9b4b65286916196bc92a7ac589268d99692f9997/docs/buildings/ROUND3.md) | [打开](https://umdsimulator.pages.dev/) · 未实测 |
 
 <a name="p1811103"></a>
 

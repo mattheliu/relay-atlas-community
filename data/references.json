@@ -765,5 +765,75 @@
     "url": "https://www.arcgis.com/home/item.html?id=2fc7fe6907b24adba875bca29a9182a6",
     "kind": "测绘与地理资料",
     "en": "Melbourne · 2018 textured city mesh"
+  },
+  {
+    "name": "东京 · 东久留米市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13222-higashikurume-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Higashikurume 2025 CityGML"
+  },
+  {
+    "name": "东京 · 国分寺市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13214-kokubunji-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Kokubunji 2025 CityGML"
+  },
+  {
+    "name": "东京 · 东村山市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13213-higashimurayama-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Higashimurayama 2025 CityGML"
+  },
+  {
+    "name": "东京 · 狛江市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13219-komae-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Komae 2025 CityGML"
+  },
+  {
+    "name": "东京 · 清濑市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13221-kiyose-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Kiyose 2025 CityGML"
+  },
+  {
+    "name": "布雷斯特都市区 · 三维建筑占地轮廓",
+    "place": "布雷斯特",
+    "url": "https://www.data.gouv.fr/datasets/batiments-3d-emprise-au-sol",
+    "kind": "测绘与地理资料",
+    "en": "Brest Métropole · 3D building footprints"
+  },
+  {
+    "name": "东京 · 东大和市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13220-higashiyamato-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Higashiyamato 2025 CityGML"
+  },
+  {
+    "name": "东京 · 福生市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13218-fussa-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Fussa 2025 CityGML"
+  },
+  {
+    "name": "东京 · 日野市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13212-hino-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Hino 2025 CityGML"
+  },
+  {
+    "name": "东京 · 国立市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13215-kunitachi-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Kunitachi 2025 CityGML"
   }
 ]

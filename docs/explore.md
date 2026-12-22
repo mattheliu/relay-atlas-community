@@ -2,7 +2,7 @@
 
 [看发现地图](../data/discoveries.geojson)　·　[全球地图](https://relay-atlas.leonliuzx.chatgpt.site/)　·　[参加同行评审](https://relay-atlas.leonliuzx.chatgpt.site/#review)
 
-19 个地点，24 件 AI 建模作品。共 14 个在线入口，9 个已实测。
+19 个地点，24 件 AI 建模作品。共 13 个在线入口，9 个已实测。
 
 优先展示 GPT-6.3 Astra。点击模型名查看制作依据。实景扫描和测绘仅供[建模参考](../data/references.json)。投票以主站为准。
 
@@ -112,14 +112,6 @@
 | --- | --- | --- | --- |
 | [明治大学 · 骏河台与四校区](https://github.com/Piro2020/meiji-campus-3d-opus) | Piro2020 | [Claude Opus 5.5](https://github.com/Piro2020/meiji-campus-3d-opus/blob/4c59877c035645c5501e9bc1f999b32605fdcd65/README.md) | [进入 · 已实测](https://piro2020.github.io/meiji-campus-3d-opus/) |
 
-<a name="p4351977"></a>
-
-### 大学公园市 · College Park
-
-| 原作 | 署名 | 制作模型 | 入口 |
-| --- | --- | --- | --- |
-| [马里兰大学 · 校园模拟器](https://github.com/Inika-T/UMDSimulator) | Inika-T | [Claude Sonnet / Codex](https://github.com/Inika-T/UMDSimulator/blob/9b4b65286916196bc92a7ac589268d99692f9997/docs/buildings/ROUND3.md) | [打开](https://umdsimulator.pages.dev/) · 未实测 |
-
 <a name="p1811103"></a>
 
 ### 佛山 · Foshan
@@ -145,6 +137,14 @@
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
 | [京都 · 町家坡道与五重塔](https://note.com/kouki3377/n/nf540637700e2) | 桑田航希 | [Claude Code](https://note.com/kouki3377/n/nf540637700e2) | 项目来源 |
+
+<a name="p5125771"></a>
+
+### 曼哈顿 · Manhattan
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [曼哈顿 · Cinematic City](https://github.com/Prithvi-Web/cinematic-city-blender) | Prithvi-Web | [Claude Opus 5.5](https://github.com/Prithvi-Web/cinematic-city-blender/blob/e507bb439a4e7f8b549265dad5738ed6b8b5b3d0/README.md) | 源码来源 |
 
 <a name="p1795565"></a>
 

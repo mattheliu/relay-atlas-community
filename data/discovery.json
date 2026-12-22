@@ -479,5 +479,22 @@
     "testNoteEn": "Select Library in the left menu to fly from the athletics field to the library entrance.",
     "checked": true,
     "sourceHash": "fb5109b6a20281b041629a39f544594d28a3013467b5107031c8b8c61fb6ddf1"
+  },
+  {
+    "url": "https://github.com/Prithvi-Web/cinematic-city-blender",
+    "name": "曼哈顿 · Cinematic City",
+    "en": "Manhattan · Cinematic City",
+    "place": "曼哈顿",
+    "placeEn": "Manhattan",
+    "cityId": "5125771",
+    "lat": 40.78343,
+    "lon": -73.96625,
+    "author": "Prithvi-Web",
+    "topic": "street",
+    "medium": "repository",
+    "creation": "generated-scene",
+    "model": "Claude Opus 5.5",
+    "modelSource": "https://github.com/Prithvi-Web/cinematic-city-blender/blob/e507bb439a4e7f8b549265dad5738ed6b8b5b3d0/README.md",
+    "sourceHash": "2bbc6963db034b5edca8a6953e9f2d96f58cf21d0ba93ec98de14dd25198d652"
   }
 ]

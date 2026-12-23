@@ -74,6 +74,23 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          104.22057,
+          31.33786
+        ]
+      },
+      "properties": {
+        "地点": "绵竹 · Mianzhu, Deyang, Sichuan",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p12492662",
+        "marker-color": "#167366",
+        "实测入口": "https://whereissilksong.github.io/mianzhu-campus-3d/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           118.77778,
           32.06167
         ]
@@ -101,6 +118,23 @@
         "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#ptown-1798676",
         "marker-color": "#58646c",
         "来源": "https://www.bilibili.com/video/BV1FMm9zWEPT/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.54569,
+          42.88052
+        ]
+      },
+      "properties": {
+        "地点": "圣地亚哥-德孔波斯特拉 · Santiago de Compostela",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p3109642",
+        "marker-color": "#58646c",
+        "来源": "https://www.malagalogo.com/en/blog/gpt-6-3-astra-persistent-mode-santiago-cathedral/"
       }
     },
     {
@@ -250,10 +284,27 @@
       },
       "properties": {
         "地点": "曼哈顿 · Manhattan",
-        "记录": 1,
+        "记录": 2,
         "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p5125771",
         "marker-color": "#58646c",
-        "来源": "https://github.com/Prithvi-Web/cinematic-city-blender"
+        "来源": "https://gavinpurcell.com/blog/i-asked-an-gpt-6-3-astra-to-build-an-entire-nyc-block-it-did"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3488,
+          48.85341
+        ]
+      },
+      "properties": {
+        "地点": "巴黎 · Paris",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p2988507",
+        "marker-color": "#58646c",
+        "来源": "https://www.sensetime.com/cn/news/sensenova-6-9-flash-launch-20261214-1902"
       }
     },
     {

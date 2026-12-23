@@ -2,7 +2,7 @@
 
 [看发现地图](../data/discoveries.geojson)　·　[全球地图](https://relay-atlas.leonliuzx.chatgpt.site/)　·　[参加同行评审](https://relay-atlas.leonliuzx.chatgpt.site/#review)
 
-19 个地点，24 件 AI 建模作品。共 13 个在线入口，9 个已实测。
+22 个地点，28 件 AI 建模作品。共 14 个在线入口，10 个已实测。
 
 优先展示 GPT-6.3 Astra。点击模型名查看制作依据。实景扫描和测绘仅供[建模参考](../data/references.json)。投票以主站为准。
 
@@ -12,6 +12,7 @@
 | --- | --- |
 | [开封 · 清明上河图动态长卷](https://gangtao.github.io/qingming-3d/gpt-6-3-astra-ultra-motion/index.html) | 拖动画卷，从虹桥移到汴河船队，滚轮放大看漕船。 |
 | [绵阳中学 · 从正大门出发](https://whereissilksong.github.io/mianyang-campus/) | 拖动俯视图，绕到第一运动场一侧看校园。 |
+| [绵竹实验学校 · 月亮岛校园](https://whereissilksong.github.io/mianzhu-campus-3d/) | 在「校园全景」俯看校园，点「自由漫游」切到地面视角。 |
 | [东南大学 · 梧桐之下](https://seu-spl.xnzheng.cv/explore/) | 在四牌楼南门拖动画面，视线从大礼堂转向金陵院。 |
 | [上海中学 · 从南门到中兴湖](https://virtual-shs.github.io/) | 在鸟瞰模式拖动画面，从龙门楼转向甄陶楼。 |
 | [东京站 · 丸之内秋日](https://tokyo-station.world-execute.chatgpt.site/) | 载入后按 5 进入八角穹顶，按 6 看车站全景。 |
@@ -54,6 +55,14 @@
 | --- | --- | --- | --- |
 | [绵阳中学 · 从正大门出发](https://github.com/whereissilksong/mianyang-campus) | whereissilksong | [GPT-6.3 Astra](https://github.com/whereissilksong/mianyang-campus/blob/86e6b5f6c1e49488d6852d837a53d560c4441bbc/README.md) | [进入 · 已实测](https://whereissilksong.github.io/mianyang-campus/) |
 
+<a name="p12492662"></a>
+
+### 绵竹 · Mianzhu, Deyang, Sichuan
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [绵竹实验学校 · 月亮岛校园](https://github.com/whereissilksong/mianzhu-campus-3d) | whereissilksong | [GPT-6.3 Astra](https://github.com/whereissilksong/mianzhu-campus-3d/blob/9fdc8494869b4c610e9ce3af9c6cbda3993e517f/README.md) | [进入 · 已实测](https://whereissilksong.github.io/mianzhu-campus-3d/) |
+
 <a name="p1799962"></a>
 
 ### 南京 · Nanjing
@@ -69,6 +78,14 @@
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
 | [平潭长江澳 · 蓝眼泪](https://www.bilibili.com/video/BV1FMm9zWEPT/) | 牛魔程序员 | [GPT-6.3 Astra](https://www.bilibili.com/video/BV1FMm9zWEPT/) | 项目来源 |
+
+<a name="p3109642"></a>
+
+### 圣地亚哥-德孔波斯特拉 · Santiago de Compostela
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [圣地亚哥-德孔波斯特拉 · 主教座堂复原](https://www.malagalogo.com/en/blog/gpt-6-3-astra-persistent-mode-santiago-cathedral/) | malagalogo | [GPT-6.3 Astra](https://www.malagalogo.com/en/blog/gpt-6-3-astra-persistent-mode-santiago-cathedral/) | 项目来源 |
 
 <a name="p1796236"></a>
 
@@ -144,7 +161,16 @@
 
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
+| [曼哈顿 · 第 14 街](https://gavinpurcell.com/blog/i-asked-an-gpt-6-3-astra-to-build-an-entire-nyc-block-it-did) | Gavin Purcell | [GPT-6.3 Astra](https://gavinpurcell.com/blog/i-asked-an-gpt-6-3-astra-to-build-an-entire-nyc-block-it-did) | 项目来源 |
 | [曼哈顿 · Cinematic City](https://github.com/Prithvi-Web/cinematic-city-blender) | Prithvi-Web | [Claude Opus 5.5](https://github.com/Prithvi-Web/cinematic-city-blender/blob/e507bb439a4e7f8b549265dad5738ed6b8b5b3d0/README.md) | 源码来源 |
+
+<a name="p2988507"></a>
+
+### 巴黎 · Paris
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [巴黎 · 卢浮宫的建筑生长史](https://www.sensetime.com/cn/news/sensenova-6-9-flash-launch-20261214-1902) | 商汤科技 | [SenseNova 6.9 Flash](https://www.sensetime.com/cn/news/sensenova-6-9-flash-launch-20261214-1902) | 项目来源 |
 
 <a name="p1795565"></a>
 

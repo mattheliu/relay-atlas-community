@@ -835,5 +835,68 @@
     "url": "https://www.geospatial.jp/ckan/dataset/plateau-13215-kunitachi-shi-2025",
     "kind": "测绘与地理资料",
     "en": "Tokyo · Kunitachi 2025 CityGML"
+  },
+  {
+    "name": "东京 · 多摩市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13224-tama-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Tama 2025 CityGML"
+  },
+  {
+    "name": "东京 · 瑞穗町 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13303-mizuho-machi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Mizuho 2025 CityGML"
+  },
+  {
+    "name": "东京 · 桧原村 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13307-hinohara-mura-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Hinohara 2025 CityGML"
+  },
+  {
+    "name": "东京 · 稻城市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13225-inagi-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Inagi 2025 CityGML"
+  },
+  {
+    "name": "东京 · 羽村市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13227-hamura-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Hamura 2025 CityGML"
+  },
+  {
+    "name": "东京 · 秋留野市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13228-akiruno-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Akiruno 2025 CityGML"
+  },
+  {
+    "name": "东京 · 武藏村山市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13223-musashimurayama-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Musashimurayama 2025 CityGML"
+  },
+  {
+    "name": "东京 · 西东京市 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13229-nishitokyo-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Nishitokyo 2025 CityGML"
+  },
+  {
+    "name": "东京 · 日之出町 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13305-hinode-machi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Hinode 2025 CityGML"
   }
 ]

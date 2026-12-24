@@ -898,5 +898,68 @@
     "url": "https://www.geospatial.jp/ckan/dataset/plateau-13305-hinode-machi-2025",
     "kind": "测绘与地理资料",
     "en": "Tokyo · Hinode 2025 CityGML"
+  },
+  {
+    "name": "东京 · 八丈町 2024 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13401-hachijo-machi-2024",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Hachijo 2024 CityGML"
+  },
+  {
+    "name": "东京 · 御藏岛村 2024 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13382-mikurajima-mura-2024",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Mikurajima 2024 CityGML"
+  },
+  {
+    "name": "东京 · 青岛村 2024 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13402-aogashima-mura-2024",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Aogashima 2024 CityGML"
+  },
+  {
+    "name": "东京 · 奥多摩町 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13308-okutama-machi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Okutama 2025 CityGML"
+  },
+  {
+    "name": "东京 · 大岛町 2024 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13361-oshima-machi-2024",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Oshima 2024 CityGML"
+  },
+  {
+    "name": "东京 · 新岛村 2024 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13363-niijima-mura-2024",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Niijima 2024 CityGML"
+  },
+  {
+    "name": "东京 · 三宅村 2024 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13381-miyake-mura-2024",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Miyake 2024 CityGML"
+  },
+  {
+    "name": "东京 · 神津岛村 2024 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13364-kozushima-mura-2024",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Kozushima 2024 CityGML"
+  },
+  {
+    "name": "东京 · 利岛村 2024 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13362-toshima-mura-2024",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Toshima 2024 CityGML"
   }
 ]

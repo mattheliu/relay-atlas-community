@@ -2,7 +2,7 @@
 
 [看发现地图](../data/discoveries.geojson)　·　[全球地图](https://relay-atlas.leonliuzx.chatgpt.site/)　·　[参加同行评审](https://relay-atlas.leonliuzx.chatgpt.site/#review)
 
-22 个地点，28 件 AI 建模作品。共 14 个在线入口，10 个已实测。
+22 个地点，28 件 AI 建模作品。共 15 个在线入口，11 个已实测。
 
 优先展示 GPT-6.3 Astra。点击模型名查看制作依据。实景扫描和测绘仅供[建模参考](../data/references.json)。投票以主站为准。
 
@@ -15,6 +15,7 @@
 | [绵竹实验学校 · 月亮岛校园](https://whereissilksong.github.io/mianzhu-campus-3d/) | 在「校园全景」俯看校园，点「自由漫游」切到地面视角。 |
 | [东南大学 · 梧桐之下](https://seu-spl.xnzheng.cv/explore/) | 在四牌楼南门拖动画面，视线从大礼堂转向金陵院。 |
 | [上海中学 · 从南门到中兴湖](https://virtual-shs.github.io/) | 在鸟瞰模式拖动画面，从龙门楼转向甄陶楼。 |
+| [南洋理工大学 · 南洋迷途](https://lost-on-campus.pages.dev/) | 从首页点「坐校巴」，画面切入行驶中的校巴车窗视角。 |
 | [东京站 · 丸之内秋日](https://tokyo-station.world-execute.chatgpt.site/) | 载入后按 5 进入八角穹顶，按 6 看车站全景。 |
 | [明治大学 · 骏河台与四校区](https://piro2020.github.io/meiji-campus-3d-opus/) | 选择「真上」，从斜视切到骏河台校区正上方。 |
 | [广东东软学院 · 逛校园](https://chenqiyue.kdns.fr/) | 在左侧选「图书馆」，镜头从操场上空移到图书馆正门。 |
@@ -22,14 +23,6 @@
 | [扬克斯 · 站起来的城市（想象）](https://tools.simonwillison.net/yonkers-rises) | 拖动视角，从侧面观看扬克斯变成机甲。 |
 
 ## 按地点找
-
-<a name="p1815286"></a>
-
-### 成都 · Chengdu
-
-| 原作 | 署名 | 制作模型 | 入口 |
-| --- | --- | --- | --- |
-| [漫游犀浦 · 西南交通大学](https://github.com/mukiiiina/swjtu-3d) | mukiiiina | [GPT-6.3 Astra](https://github.com/mukiiiina/swjtu-3d/blob/2f120453e31629142fc56ad3340e86a1ee21356d/README.md) | [下载离线 HTML](https://github.com/mukiiiina/swjtu-3d/releases/download/v4.1.0/Xipu-Campus.html) |
 
 <a name="p1806299"></a>
 
@@ -94,6 +87,14 @@
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
 | [上海中学 · 从南门到中兴湖](https://www.bilibili.com/video/BV1ViUpzoEt7/) | TankerTech | [GPT-6.3 Astra](https://www.bilibili.com/video/BV1ViUpzoEt7/) | [进入 · 已实测](https://virtual-shs.github.io/) |
+
+<a name="p1880252"></a>
+
+### 新加坡 · Singapore
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [南洋理工大学 · 南洋迷途](https://lost-on-campus.pages.dev/) | hhjia23 | [GPT-6.3 Astra](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/issues/1) | [进入 · 已实测](https://lost-on-campus.pages.dev/) |
 
 <a name="ptown-1793543"></a>
 

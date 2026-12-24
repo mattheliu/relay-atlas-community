@@ -6,23 +6,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          104.06667,
-          30.66667
-        ]
-      },
-      "properties": {
-        "地点": "成都 · Chengdu",
-        "记录": 1,
-        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p1815286",
-        "marker-color": "#58646c",
-        "来源": "https://github.com/mukiiiina/swjtu-3d"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           113.08333,
           22.58333
         ]
@@ -152,6 +135,23 @@
         "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p1796236",
         "marker-color": "#167366",
         "实测入口": "https://virtual-shs.github.io/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.85007,
+          1.28967
+        ]
+      },
+      "properties": {
+        "地点": "新加坡 · Singapore",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p1880252",
+        "marker-color": "#167366",
+        "实测入口": "https://lost-on-campus.pages.dev/"
       }
     },
     {

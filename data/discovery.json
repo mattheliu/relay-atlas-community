@@ -568,5 +568,26 @@
     "testNote": "在「校园全景」俯看校园，点「自由漫游」切到地面视角。",
     "testNoteEn": "View the campus from above with Campus Overview, then select Free Roam to switch to the ground-level view.",
     "sourceHash": "342510d778ea4c805d4fe8b1f3d8a3e8865adb16e149f05d4271a5b0290e8db0"
+  },
+  {
+    "url": "https://lost-on-campus.pages.dev/",
+    "name": "南洋理工大学 · 南洋迷途",
+    "en": "NTU Singapore · Lost on Campus",
+    "place": "新加坡",
+    "placeEn": "Singapore",
+    "cityId": "1880252",
+    "lat": 1.28967,
+    "lon": 103.85007,
+    "author": "hhjia23",
+    "topic": "campus",
+    "medium": "project",
+    "creation": "generated-scene",
+    "model": "GPT-6.3 Astra",
+    "modelSource": "https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/issues/1",
+    "live": "https://lost-on-campus.pages.dev/",
+    "checked": true,
+    "testNote": "从首页点「坐校巴」，画面切入行驶中的校巴车窗视角。",
+    "testNoteEn": "Select Ride the Campus Shuttle on the home screen to switch to the moving bus-window view.",
+    "sourceHash": "ddfcb8cb56222187acf58e7682f4c2e330c36972d678a4c3e4d9463b18f5365f"
   }
 ]

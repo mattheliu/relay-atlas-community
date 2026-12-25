@@ -108,6 +108,23 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -122.41942,
+          37.77493
+        ]
+      },
+      "properties": {
+        "地点": "旧金山 · San Francisco",
+        "记录": 2,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p5391959",
+        "marker-color": "#167366",
+        "实测入口": "https://sfroadzipper.com/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -8.54569,
           42.88052
         ]
@@ -284,7 +301,7 @@
       },
       "properties": {
         "地点": "曼哈顿 · Manhattan",
-        "记录": 2,
+        "记录": 3,
         "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p5125771",
         "marker-color": "#58646c",
         "来源": "https://gavinpurcell.com/blog/i-asked-an-gpt-6-3-astra-to-build-an-entire-nyc-block-it-did"

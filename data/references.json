@@ -961,5 +961,61 @@
     "url": "https://www.geospatial.jp/ckan/dataset/plateau-13362-toshima-mura-2024",
     "kind": "测绘与地理资料",
     "en": "Tokyo · Toshima 2024 CityGML"
+  },
+  {
+    "name": "神奈川 · 横须贺市 2020 CityGML",
+    "place": "神奈川",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-14201-yokosuka-shi-2020",
+    "kind": "测绘与地理资料",
+    "en": "Kanagawa · Yokosuka 2020 CityGML"
+  },
+  {
+    "name": "神奈川 · 厚木市 2023 CityGML",
+    "place": "神奈川",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-14212-atsugi-shi-2023",
+    "kind": "测绘与地理资料",
+    "en": "Kanagawa · Atsugi 2023 CityGML"
+  },
+  {
+    "name": "神奈川 · 藤泽市 2025 CityGML",
+    "place": "神奈川",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-14205-fujisawa-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Kanagawa · Fujisawa 2025 CityGML"
+  },
+  {
+    "name": "神奈川 · 镰仓市 2024 CityGML",
+    "place": "神奈川",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-14204-kamakura-shi-2024",
+    "kind": "测绘与地理资料",
+    "en": "Kanagawa · Kamakura 2024 CityGML"
+  },
+  {
+    "name": "神奈川 · 川崎市 2022 CityGML",
+    "place": "神奈川",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-14130-kawasaki-shi-2022",
+    "kind": "测绘与地理资料",
+    "en": "Kanagawa · Kawasaki 2022 CityGML"
+  },
+  {
+    "name": "东京 · 小笠原村 2025 CityGML",
+    "place": "东京",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-13421-ogasawara-mura-2025",
+    "kind": "测绘与地理资料",
+    "en": "Tokyo · Ogasawara 2025 CityGML"
+  },
+  {
+    "name": "神奈川 · 相模原市 2024 CityGML",
+    "place": "神奈川",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-14150-sagamihara-shi-2024",
+    "kind": "测绘与地理资料",
+    "en": "Kanagawa · Sagamihara 2024 CityGML"
+  },
+  {
+    "name": "神奈川 · 箱根町 2020 CityGML",
+    "place": "神奈川",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-14382-hakone-machi-2020",
+    "kind": "测绘与地理资料",
+    "en": "Kanagawa · Hakone 2020 CityGML"
   }
 ]

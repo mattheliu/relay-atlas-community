@@ -2,7 +2,7 @@
 
 [看发现地图](../data/discoveries.geojson)　·　[全球地图](https://relay-atlas.leonliuzx.chatgpt.site/)　·　[参加同行评审](https://relay-atlas.leonliuzx.chatgpt.site/#review)
 
-23 个地点，31 件 AI 建模作品。共 17 个在线入口，12 个已实测。
+24 个地点，32 件 AI 建模作品。共 17 个在线入口，13 个已实测。
 
 优先展示 GPT-6.3 Astra。点击模型名查看制作依据。实景扫描和测绘仅供[建模参考](../data/references.json)。投票以主站为准。
 
@@ -14,6 +14,7 @@
 | [绵阳中学 · 从正大门出发](https://whereissilksong.github.io/mianyang-campus/) | 拖动俯视图，绕到第一运动场一侧看校园。 |
 | [绵竹实验学校 · 月亮岛校园](https://whereissilksong.github.io/mianzhu-campus-3d/) | 在「校园全景」俯看校园，点「自由漫游」切到地面视角。 |
 | [东南大学 · 梧桐之下](https://seu-spl.xnzheng.cv/explore/) | 在四牌楼南门拖动画面，视线从大礼堂转向金陵院。 |
+| [旧金山湾 · 1970 年引航](https://cargoshipcaptain.com/) | 进入引航场景后按 C，在驾驶台与船尾视角之间切换。 |
 | [旧金山 · 金门大桥护栏车](https://sfroadzipper.com/) | 进入 Zen drive 后按 C，可在桥面行驶场景切换视角。 |
 | [上海中学 · 从南门到中兴湖](https://virtual-shs.github.io/) | 在鸟瞰模式拖动画面，从龙门楼转向甄陶楼。 |
 | [南洋理工大学 · 南洋迷途](https://lost-on-campus.pages.dev/) | 从首页点「坐校巴」，画面切入行驶中的校巴车窗视角。 |
@@ -79,8 +80,8 @@
 
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
+| [旧金山湾 · 1970 年引航](https://github.com/snowmaker/bay-pilot/blob/a963fc57c41d5c1d07d0e5964e92f53553031fe1/README.md) | snowmaker | [GPT-6.3 Astra](https://github.com/snowmaker/bay-pilot/blob/a963fc57c41d5c1d07d0e5964e92f53553031fe1/README.md) | [进入 · 已实测](https://cargoshipcaptain.com/) |
 | [旧金山 · 金门大桥护栏车](https://github.com/snowmaker/road-zipper/blob/939afb99ad40b621e6339bdba4e8a67ffbaa0ea0/README.md) | snowmaker | [GPT-6.3 Astra](https://github.com/snowmaker/road-zipper/blob/939afb99ad40b621e6339bdba4e8a67ffbaa0ea0/README.md) | [进入 · 已实测](https://sfroadzipper.com/) |
-| [旧金山湾 · 1970 年引航](https://github.com/snowmaker/bay-pilot/blob/a963fc57c41d5c1d07d0e5964e92f53553031fe1/README.md) | snowmaker | [GPT-6.3 Astra](https://github.com/snowmaker/bay-pilot/blob/a963fc57c41d5c1d07d0e5964e92f53553031fe1/README.md) | [打开](https://cargoshipcaptain.com/) · 未实测 |
 
 <a name="p3109642"></a>
 
@@ -165,6 +166,14 @@
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
 | [京都 · 町家坡道与五重塔](https://note.com/kouki3377/n/nf540637700e2) | 桑田航希 | [Claude Code](https://note.com/kouki3377/n/nf540637700e2) | 项目来源 |
+
+<a name="p2643743"></a>
+
+### 伦敦 · London
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [伦敦 · 赛德纳姆水晶宫](https://www.reddit.com/r/ClaudeAI/comments/1ys0vj0/the_crystal_palace_burned_down_in_1936_opus_56/) | Vitro2131 | [Claude Opus 5.6](https://www.reddit.com/r/ClaudeAI/comments/1ys0vj0/the_crystal_palace_burned_down_in_1936_opus_56/) | 项目来源 |
 
 <a name="p5125771"></a>
 

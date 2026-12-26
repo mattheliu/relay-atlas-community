@@ -117,7 +117,7 @@
         "记录": 2,
         "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p5391959",
         "marker-color": "#167366",
-        "实测入口": "https://sfroadzipper.com/"
+        "实测入口": "https://cargoshipcaptain.com/"
       }
     },
     {
@@ -288,6 +288,23 @@
         "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p1857910",
         "marker-color": "#58646c",
         "来源": "https://note.com/kouki3377/n/nf540637700e2"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.12574,
+          51.50853
+        ]
+      },
+      "properties": {
+        "地点": "伦敦 · London",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p2643743",
+        "marker-color": "#58646c",
+        "来源": "https://www.reddit.com/r/ClaudeAI/comments/1ys0vj0/the_crystal_palace_burned_down_in_1936_opus_56/"
       }
     },
     {

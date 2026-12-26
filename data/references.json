@@ -1017,5 +1017,68 @@
     "url": "https://www.geospatial.jp/ckan/dataset/plateau-14382-hakone-machi-2020",
     "kind": "测绘与地理资料",
     "en": "Kanagawa · Hakone 2020 CityGML"
+  },
+  {
+    "name": "新潟 · 三条市 2025 CityGML",
+    "place": "新潟",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-15204-sanjo-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Niigata · Sanjo 2025 CityGML"
+  },
+  {
+    "name": "新潟 · 新发田市 2025 CityGML",
+    "place": "新潟",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-15206-shibata-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Niigata · Shibata 2025 CityGML"
+  },
+  {
+    "name": "新潟 · 上越市 2023 CityGML",
+    "place": "新潟",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-15222-joetsu-shi-2023",
+    "kind": "测绘与地理资料",
+    "en": "Niigata · Joetsu 2023 CityGML"
+  },
+  {
+    "name": "富山 · 舟桥村 2025 CityGML",
+    "place": "富山",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-16321-funahashi-mura-2025",
+    "kind": "测绘与地理资料",
+    "en": "Toyama · Funahashi 2025 CityGML"
+  },
+  {
+    "name": "新潟 · 新潟市 2023 CityGML",
+    "place": "新潟",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-15100-niigata-shi-2023",
+    "kind": "测绘与地理资料",
+    "en": "Niigata · Niigata 2023 CityGML"
+  },
+  {
+    "name": "富山 · 高冈市 2024 CityGML",
+    "place": "富山",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-16202-takaoka-shi-2024",
+    "kind": "测绘与地理资料",
+    "en": "Toyama · Takaoka 2024 CityGML"
+  },
+  {
+    "name": "新潟 · 加茂市 2023 CityGML",
+    "place": "新潟",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-15209-kamo-shi-2023",
+    "kind": "测绘与地理资料",
+    "en": "Niigata · Kamo 2023 CityGML"
+  },
+  {
+    "name": "石川 · 金泽市 2024 CityGML",
+    "place": "石川",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-17201-kanazawa-shi-2024",
+    "kind": "测绘与地理资料",
+    "en": "Ishikawa · Kanazawa 2024 CityGML"
+  },
+  {
+    "name": "新潟 · 长冈市 2024 CityGML",
+    "place": "新潟",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-15202-nagaoka-shi-2024",
+    "kind": "测绘与地理资料",
+    "en": "Niigata · Nagaoka 2024 CityGML"
   }
 ]

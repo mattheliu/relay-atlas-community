@@ -665,5 +665,26 @@
     "lat": 51.50853,
     "lon": -0.12574,
     "sourceHash": "da0883911866d3a27da041ca0a17a6a7c9a2de90c9bf36c86cf8766d922219e6"
+  },
+  {
+    "name": "巴黎 · 地铁模拟",
+    "en": "Paris · Métro Simulator",
+    "place": "巴黎",
+    "placeEn": "Paris",
+    "cityId": "2988507",
+    "lat": 48.85341,
+    "lon": 2.3488,
+    "author": "Thomas Ricouard",
+    "topic": "transit",
+    "medium": "project",
+    "creation": "generated-scene",
+    "model": "GPT-6.3 Astra",
+    "modelSource": "https://developers.openai.com/showcase/metro-paris",
+    "url": "https://developers.openai.com/showcase/metro-paris",
+    "live": "https://metro-paris-simulator.openai.chatgpt.site/",
+    "checked": true,
+    "testNote": "在 6 号线进入驾驶位，关门后按方向键上加速，列车从 0 增至 4 公里/小时，隧道视角前移。",
+    "testNoteEn": "Enter the cab on line 6, close the doors and press Up to accelerate. The train reached 4 km/h and the view advanced into the tunnel.",
+    "sourceHash": "a84025b226a55aadc38a5674069846251a735c3e72af6eacaa6336254172ac03"
   }
 ]

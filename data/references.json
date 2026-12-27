@@ -1080,5 +1080,68 @@
     "url": "https://www.geospatial.jp/ckan/dataset/plateau-15202-nagaoka-shi-2024",
     "kind": "测绘与地理资料",
     "en": "Niigata · Nagaoka 2024 CityGML"
+  },
+  {
+    "name": "长野 · 冈谷市 2022 CityGML",
+    "place": "长野",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-20204-okaya-shi-2022",
+    "kind": "测绘与地理资料",
+    "en": "Nagano · Okaya 2022 CityGML"
+  },
+  {
+    "name": "长野 · 诹访市 2023 CityGML",
+    "place": "长野",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-20206-suwa-shi-2023",
+    "kind": "测绘与地理资料",
+    "en": "Nagano · Suwa 2023 CityGML"
+  },
+  {
+    "name": "长野 · 伊那市 2020 CityGML",
+    "place": "长野",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-20209-ina-shi-2020",
+    "kind": "测绘与地理资料",
+    "en": "Nagano · Ina 2020 CityGML"
+  },
+  {
+    "name": "长野 · 松本市 2020 CityGML",
+    "place": "长野",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-20202-matsumoto-shi-2020",
+    "kind": "测绘与地理资料",
+    "en": "Nagano · Matsumoto 2020 CityGML"
+  },
+  {
+    "name": "长野 · 饭山市 2025 CityGML",
+    "place": "长野",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-20213-iiyama-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Nagano · Iiyama 2025 CityGML"
+  },
+  {
+    "name": "长野 · 茅野市 2023 CityGML",
+    "place": "长野",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-20214-chino-shi-2023",
+    "kind": "测绘与地理资料",
+    "en": "Nagano · Chino 2023 CityGML"
+  },
+  {
+    "name": "山梨 · 甲府市 2023 CityGML",
+    "place": "山梨",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-19201-kofu-shi-2023",
+    "kind": "测绘与地理资料",
+    "en": "Yamanashi · Kofu 2023 CityGML"
+  },
+  {
+    "name": "长野 · 长野市 2024 CityGML",
+    "place": "长野",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-20201-nagano-shi-2024",
+    "kind": "测绘与地理资料",
+    "en": "Nagano · Nagano 2024 CityGML"
+  },
+  {
+    "name": "石川 · 加贺市 2024 CityGML",
+    "place": "石川",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-17206-kaga-shi-2024",
+    "kind": "测绘与地理资料",
+    "en": "Ishikawa · Kaga 2024 CityGML"
   }
 ]

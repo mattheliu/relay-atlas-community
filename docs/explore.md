@@ -2,7 +2,7 @@
 
 [看发现地图](../data/discoveries.geojson)　·　[全球地图](https://relay-atlas.leonliuzx.chatgpt.site/)　·　[参加同行评审](https://relay-atlas.leonliuzx.chatgpt.site/#review)
 
-24 个地点，33 件 AI 建模作品。共 18 个在线入口，14 个已实测。
+25 个地点，34 件 AI 建模作品。共 19 个在线入口，15 个已实测。
 
 优先展示 GPT-6.3 Astra。点击模型名查看制作依据。实景扫描和测绘仅供[建模参考](../data/references.json)。投票以主站为准。
 
@@ -14,6 +14,7 @@
 | [绵阳中学 · 从正大门出发](https://whereissilksong.github.io/mianyang-campus/) | 拖动俯视图，绕到第一运动场一侧看校园。 |
 | [绵竹实验学校 · 月亮岛校园](https://whereissilksong.github.io/mianzhu-campus-3d/) | 在「校园全景」俯看校园，点「自由漫游」切到地面视角。 |
 | [东南大学 · 梧桐之下](https://seu-spl.xnzheng.cv/explore/) | 在四牌楼南门拖动画面，视线从大礼堂转向金陵院。 |
+| [大阪 · 梅田地下街漫游](https://umeda.zizly.co/) | 地下街场景加载后，按住右方向键可转动视角，从泉之广场转向两侧有店面的通道。 |
 | [巴黎 · 地铁模拟](https://metro-paris-simulator.openai.chatgpt.site/) | 在 6 号线进入驾驶位，关门后按方向键上加速，列车从 0 增至 4 公里/小时，隧道视角前移。 |
 | [旧金山湾 · 1970 年引航](https://cargoshipcaptain.com/) | 进入引航场景后按 C，在驾驶台与船尾视角之间切换。 |
 | [旧金山 · 金门大桥护栏车](https://sfroadzipper.com/) | 进入 Zen drive 后按 C，可在桥面行驶场景切换视角。 |
@@ -66,6 +67,14 @@
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
 | [东南大学 · 梧桐之下](https://github.com/zxn091651/seu-spl) | zxn091651 | [GPT-6.3 Astra](https://github.com/zxn091651/seu-spl/blob/abaa1c381f1b19c85a93e7833b6336536490d134/README.md) | [进入 · 已实测](https://seu-spl.xnzheng.cv/explore/) |
+
+<a name="p1853909"></a>
+
+### 大阪 · Osaka
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [大阪 · 梅田地下街漫游](https://note.com/sumihiro/n/n9e54e61d77cc) | スミヒロ(sumihiro) | [GPT-6.3 Astra](https://note.com/sumihiro/n/n9e54e61d77cc) | [进入 · 已实测](https://umeda.zizly.co/) |
 
 <a name="ptown-1798676"></a>
 

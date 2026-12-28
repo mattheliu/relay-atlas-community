@@ -686,5 +686,26 @@
     "testNote": "在 6 号线进入驾驶位，关门后按方向键上加速，列车从 0 增至 4 公里/小时，隧道视角前移。",
     "testNoteEn": "Enter the cab on line 6, close the doors and press Up to accelerate. The train reached 4 km/h and the view advanced into the tunnel.",
     "sourceHash": "a84025b226a55aadc38a5674069846251a735c3e72af6eacaa6336254172ac03"
+  },
+  {
+    "name": "大阪 · 梅田地下街漫游",
+    "en": "Osaka · Umeda Underground Walk",
+    "place": "大阪",
+    "placeEn": "Osaka",
+    "cityId": "1853909",
+    "lat": 34.69379,
+    "lon": 135.50107,
+    "author": "スミヒロ(sumihiro)",
+    "topic": "street",
+    "medium": "project",
+    "creation": "generated-scene",
+    "model": "GPT-6.3 Astra",
+    "modelSource": "https://note.com/sumihiro/n/n9e54e61d77cc",
+    "url": "https://note.com/sumihiro/n/n9e54e61d77cc",
+    "live": "https://umeda.zizly.co/",
+    "checked": true,
+    "testNote": "地下街场景加载后，按住右方向键可转动视角，从泉之广场转向两侧有店面的通道。",
+    "testNoteEn": "Once the scene loads, hold Right Arrow to turn the view from Izumi Plaza toward the shop-lined underground passage.",
+    "sourceHash": "f7bffdf4207cb7ad8da892349116d018d21c8a2d529bb9df1dcc28e0fdeb42ab"
   }
 ]

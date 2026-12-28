@@ -91,6 +91,23 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          135.50107,
+          34.69379
+        ]
+      },
+      "properties": {
+        "地点": "大阪 · Osaka",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p1853909",
+        "marker-color": "#167366",
+        "实测入口": "https://umeda.zizly.co/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           119.79253,
           25.51667
         ]

@@ -1143,5 +1143,68 @@
     "url": "https://www.geospatial.jp/ckan/dataset/plateau-17206-kaga-shi-2024",
     "kind": "测绘与地理资料",
     "en": "Ishikawa · Kaga 2024 CityGML"
+  },
+  {
+    "name": "岐阜 · 美浓加茂市 2024 CityGML",
+    "place": "岐阜",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-21211-minokamo-shi-2024",
+    "kind": "测绘与地理资料",
+    "en": "Gifu · Minokamo 2024 CityGML"
+  },
+  {
+    "name": "岐阜 · 岐阜市 2025 CityGML",
+    "place": "岐阜",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-21201-gifu-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Gifu · Gifu 2025 CityGML"
+  },
+  {
+    "name": "岐阜 · 大垣市 2025 CityGML",
+    "place": "岐阜",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-21202-ogaki-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Gifu · Ogaki 2025 CityGML"
+  },
+  {
+    "name": "静冈 · 滨松市 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22130-hamamatsu-shi-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Hamamatsu 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 热海市 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22205-atami-shi-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Atami 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 静冈市 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22100-shizuoka-shi-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Shizuoka 2023 CityGML"
+  },
+  {
+    "name": "长野 · 安昙野市 2025 CityGML",
+    "place": "长野",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-20220-azumino-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Nagano · Azumino 2025 CityGML"
+  },
+  {
+    "name": "静冈 · 沼津市 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22203-numazu-shi-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Numazu 2023 CityGML"
+  },
+  {
+    "name": "长野 · 佐久市 2025 CityGML",
+    "place": "长野",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-20217-saku-shi-2025",
+    "kind": "测绘与地理资料",
+    "en": "Nagano · Saku 2025 CityGML"
   }
 ]

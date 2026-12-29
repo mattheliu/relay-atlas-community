@@ -1206,5 +1206,68 @@
     "url": "https://www.geospatial.jp/ckan/dataset/plateau-20217-saku-shi-2025",
     "kind": "测绘与地理资料",
     "en": "Nagano · Saku 2025 CityGML"
+  },
+  {
+    "name": "静冈 · 御前崎市 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22223-御前崎市-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Omaezaki 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 牧之原市 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22226-牧之原市-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Makinohara 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 菊川市 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22224-菊川市-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Kikugawa 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 裾野市 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22220-裾野市-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Susono 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 伊豆市 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22222-伊豆市-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Izu 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 下田市 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22219-下田市-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Shimoda 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 湖西市 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22221-湖西市-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Kosai 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 袋井市 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22216-袋井市-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Fukuroi 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 伊豆之国市 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22225-伊豆の国市-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Izunokuni 2023 CityGML"
   }
 ]

@@ -2,7 +2,7 @@
 
 [看发现地图](../data/discoveries.geojson)　·　[全球地图](https://relay-atlas.leonliuzx.chatgpt.site/)　·　[参加同行评审](https://relay-atlas.leonliuzx.chatgpt.site/#review)
 
-25 个地点，34 件 AI 建模作品。共 19 个在线入口，15 个已实测。
+26 个地点，39 件 AI 建模作品。共 24 个在线入口，20 个已实测。
 
 优先展示 GPT-6.3 Astra。点击模型名查看制作依据。实景扫描和测绘仅供[建模参考](../data/references.json)。投票以主站为准。
 
@@ -23,6 +23,11 @@
 | [东京站 · 丸之内秋日](https://tokyo-station.world-execute.chatgpt.site/) | 载入后按 5 进入八角穹顶，按 6 看车站全景。 |
 | [明治大学 · 骏河台与四校区](https://piro2020.github.io/meiji-campus-3d-opus/) | 选择「真上」，从斜视切到骏河台校区正上方。 |
 | [广东东软学院 · 逛校园](https://chenqiyue.kdns.fr/) | 在左侧选「图书馆」，镜头从操场上空移到图书馆正门。 |
+| [国分寺市 · 武藏国分寺](https://musashi-kokubunji.goldteru2fft.workers.dev/) | 点击「伽藍を俯瞰」，画面从殿前切到俯瞰寺院和七重塔。 |
+| [京都 · 清水寺](https://bishrulhaq.com/demos/kiyomizu-dera-3d.html) | 拖动模型可从清水寺本堂的正面绕到侧面，看见木台和支柱。 |
+| [曼哈顿 · Blue Hour 雨后送件](https://rezait00.github.io/blue-hour/) | 进入关卡后按住空格，送件员升到街面上方，镜头沿 Greene Street 前移。 |
+| [巴黎 · 埃菲尔铁塔](https://bishrulhaq.com/demos/eiffel-tower-3d.html) | 拖动画面绕铁塔旋转，视野转向塞纳河一侧。 |
+| [上海 · 东方明珠](https://bishrulhaq.com/demos/oriental-pearl-3d.html) | 拖动画面可绕东方明珠上部旋转，看到塔身另一侧及陆家嘴天际线。 |
 | [深圳 · 雨后夜市（想象）](https://kostikoneuro.github.io/kimi-vs-astra/2a-diorama/astra/) | 按 C 切换镜头，拖动画面绕到夜市街口。 |
 | [扬克斯 · 站起来的城市（想象）](https://tools.simonwillison.net/yonkers-rises) | 拖动视角，从侧面观看扬克斯变成机甲。 |
 
@@ -108,6 +113,7 @@
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
 | [上海中学 · 从南门到中兴湖](https://www.bilibili.com/video/BV1ViUpzoEt7/) | TankerTech | [GPT-6.3 Astra](https://www.bilibili.com/video/BV1ViUpzoEt7/) | [进入 · 已实测](https://virtual-shs.github.io/) |
+| [上海 · 东方明珠](https://github.com/bishrulhaq/placeforge-landmark/tree/master/examples/oriental-pearl) | Bishrul Haq | [Claude Code](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d) | [进入 · 已实测](https://bishrulhaq.com/demos/oriental-pearl-3d.html) |
 
 <a name="p1880252"></a>
 
@@ -169,12 +175,21 @@
 | [圣索菲亚 · AI 模型](https://api.sketchfab.com/v3/models/22d9dd2cc43a42578adc993165adb86d) | bororhan | [Meshy](https://sketchfab.com/3d-models/hagia-sophia-church-cathedral-mosque-22d9dd2cc43a42578adc993165adb86d) | [模型查看器](https://sketchfab.com/3d-models/hagia-sophia-church-cathedral-mosque-22d9dd2cc43a42578adc993165adb86d) · 未实测 |
 | [圣索菲亚 · 单图生成](https://api.sketchfab.com/v3/models/9bf12254f0a1442498da855f71731f81) | supavoxel | [Supavoxel](https://sketchfab.com/3d-models/hagia-sophia-istanbul-turkey-9bf12254f0a1442498da855f71731f81) | [模型查看器](https://sketchfab.com/3d-models/hagia-sophia-istanbul-turkey-9bf12254f0a1442498da855f71731f81) · 未实测 |
 
+<a name="p1858964"></a>
+
+### 国分寺市 · Kokubunji
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [国分寺市 · 武藏国分寺](https://kingteru.com/2090/) | terugold46 | [Claude Fable 5](https://kingteru.com/2090/) | [进入 · 已实测](https://musashi-kokubunji.goldteru2fft.workers.dev/) |
+
 <a name="p1857910"></a>
 
 ### 京都 · Kyoto
 
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
+| [京都 · 清水寺](https://github.com/bishrulhaq/placeforge-landmark/tree/master/examples/kiyomizu-dera) | Bishrul Haq | [OpenAI Codex](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d) | [进入 · 已实测](https://bishrulhaq.com/demos/kiyomizu-dera-3d.html) |
 | [京都 · 町家坡道与五重塔](https://note.com/kouki3377/n/nf540637700e2) | 桑田航希 | [Claude Code](https://note.com/kouki3377/n/nf540637700e2) | 项目来源 |
 
 <a name="p2643743"></a>
@@ -192,6 +207,7 @@
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
 | [曼哈顿 · 第 14 街](https://gavinpurcell.com/blog/i-asked-an-gpt-6-3-astra-to-build-an-entire-nyc-block-it-did) | Gavin Purcell | [GPT-6.3 Astra](https://gavinpurcell.com/blog/i-asked-an-gpt-6-3-astra-to-build-an-entire-nyc-block-it-did) | 项目来源 |
+| [曼哈顿 · Blue Hour 雨后送件](https://github.com/RezAIT00/blue-hour/blob/dbe66545ca2f61c3622a451c05d65bd558ff0177/README.md) | RezAIT00 | [GPT-6.3 Astra / Claude Opus 5.6](https://github.com/RezAIT00/blue-hour/blob/dbe66545ca2f61c3622a451c05d65bd558ff0177/README.md) | [进入 · 已实测](https://rezait00.github.io/blue-hour/) |
 | [曼哈顿 · Cinematic City](https://github.com/Prithvi-Web/cinematic-city-blender) | Prithvi-Web | [Claude Opus 5.5](https://github.com/Prithvi-Web/cinematic-city-blender/blob/e507bb439a4e7f8b549265dad5738ed6b8b5b3d0/README.md) | 源码来源 |
 | [曼哈顿 · 西 46 街立面全景](https://www.reddit.com/r/ClaudeAI/comments/1yszwp7/well_perhaps_done_to_death_but_i_am_sharing_the/) | ABSOLUTE-DEVELOPER | [Claude Opus 5.6 / Sonnet 5.6](https://www.reddit.com/r/ClaudeAI/comments/1yszwp7/well_perhaps_done_to_death_but_i_am_sharing_the/) | 项目来源 |
 
@@ -202,6 +218,7 @@
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
 | [巴黎 · 地铁模拟](https://developers.openai.com/showcase/metro-paris) | Thomas Ricouard | [GPT-6.3 Astra](https://developers.openai.com/showcase/metro-paris) | [进入 · 已实测](https://metro-paris-simulator.openai.chatgpt.site/) |
+| [巴黎 · 埃菲尔铁塔](https://github.com/bishrulhaq/placeforge-landmark/tree/master/examples/eiffel-tower) | Bishrul Haq | [Claude Code](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d) | [进入 · 已实测](https://bishrulhaq.com/demos/eiffel-tower-3d.html) |
 | [巴黎 · 卢浮宫的建筑生长史](https://www.sensetime.com/cn/news/sensenova-6-9-flash-launch-20261214-1902) | 商汤科技 | [SenseNova 6.9 Flash](https://www.sensetime.com/cn/news/sensenova-6-9-flash-launch-20261214-1902) | 项目来源 |
 
 <a name="p1795565"></a>

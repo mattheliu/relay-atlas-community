@@ -846,5 +846,26 @@
     "modelSource": "https://youtu.be/ThhVAeCuC1s",
     "url": "https://youtu.be/ThhVAeCuC1s",
     "sourceHash": "be3a13784068a3cb0d453530dad14c32524f5d1508521bd16529e6ccd9791aaa"
+  },
+  {
+    "name": "北京 · 紫禁城：尸变之夜",
+    "en": "Beijing · Forbidden City: Night of the Undead",
+    "place": "北京",
+    "placeEn": "Beijing",
+    "cityId": "1816670",
+    "lat": 39.9075,
+    "lon": 116.39723,
+    "author": "keyelifeai",
+    "url": "https://github.com/keyelifeai/forbidden-city-3d",
+    "model": "GPT-6.3 Astra",
+    "modelSource": "https://github.com/keyelifeai/forbidden-city-3d",
+    "creation": "generated-scene",
+    "topic": "heritage",
+    "medium": "repository",
+    "live": "https://keyelifeai.github.io/forbidden-city-3d/",
+    "checked": true,
+    "testNote": "桌面 Chrome 点击开始，进入午门并按 W 移动，场景及目标距离随操作变化。",
+    "testNoteEn": "In desktop Chrome, Start opened the Meridian Gate scene and W changed the view and objective distance.",
+    "sourceHash": "f78f798facab3ab7c4a7dc86288434e1f8f281b61c0920e541b94379b0f67560"
   }
 ]

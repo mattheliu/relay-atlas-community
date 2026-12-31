@@ -6,6 +6,23 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          116.39723,
+          39.9075
+        ]
+      },
+      "properties": {
+        "地点": "北京 · Beijing",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p1816670",
+        "marker-color": "#167366",
+        "实测入口": "https://keyelifeai.github.io/forbidden-city-3d/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -81.65565,
           30.33218
         ]

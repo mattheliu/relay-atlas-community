@@ -2,7 +2,7 @@
 
 [看发现地图](../data/discoveries.geojson)　·　[全球地图](https://relay-atlas.leonliuzx.chatgpt.site/)　·　[参加同行评审](https://relay-atlas.leonliuzx.chatgpt.site/#review)
 
-28 个地点，41 件 AI 建模作品。共 24 个在线入口，20 个已实测。
+29 个地点，42 件 AI 建模作品。共 25 个在线入口，21 个已实测。
 
 优先展示 GPT-6.3 Astra。点击模型名查看制作依据。实景扫描和测绘仅供[建模参考](../data/references.json)。投票以主站为准。
 
@@ -10,6 +10,7 @@
 
 | 直接进入 | 可以怎么逛 |
 | --- | --- |
+| [北京 · 紫禁城：尸变之夜](https://keyelifeai.github.io/forbidden-city-3d/) | 桌面 Chrome 点击开始，进入午门并按 W 移动，场景及目标距离随操作变化。 |
 | [开封 · 清明上河图动态长卷](https://gangtao.github.io/qingming-3d/gpt-6-3-astra-ultra-motion/index.html) | 拖动画卷，从虹桥移到汴河船队，滚轮放大看漕船。 |
 | [绵阳中学 · 从正大门出发](https://whereissilksong.github.io/mianyang-campus/) | 拖动俯视图，绕到第一运动场一侧看校园。 |
 | [绵竹实验学校 · 月亮岛校园](https://whereissilksong.github.io/mianzhu-campus-3d/) | 在「校园全景」俯看校园，点「自由漫游」切到地面视角。 |
@@ -32,6 +33,14 @@
 | [扬克斯 · 站起来的城市（想象）](https://tools.simonwillison.net/yonkers-rises) | 拖动视角，从侧面观看扬克斯变成机甲。 |
 
 ## 按地点找
+
+<a name="p1816670"></a>
+
+### 北京 · Beijing
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [北京 · 紫禁城：尸变之夜](https://github.com/keyelifeai/forbidden-city-3d) | keyelifeai | [GPT-6.3 Astra](https://github.com/keyelifeai/forbidden-city-3d) | [进入 · 已实测](https://keyelifeai.github.io/forbidden-city-3d/) |
 
 <a name="p4160021"></a>
 

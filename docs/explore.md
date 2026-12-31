@@ -2,7 +2,7 @@
 
 [看发现地图](../data/discoveries.geojson)　·　[全球地图](https://relay-atlas.leonliuzx.chatgpt.site/)　·　[参加同行评审](https://relay-atlas.leonliuzx.chatgpt.site/#review)
 
-26 个地点，39 件 AI 建模作品。共 24 个在线入口，20 个已实测。
+28 个地点，41 件 AI 建模作品。共 24 个在线入口，20 个已实测。
 
 优先展示 GPT-6.3 Astra。点击模型名查看制作依据。实景扫描和测绘仅供[建模参考](../data/references.json)。投票以主站为准。
 
@@ -33,6 +33,14 @@
 
 ## 按地点找
 
+<a name="p4160021"></a>
+
+### 杰克逊维尔 · Jacksonville
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [杰克逊维尔 · 2018 年赛后河畔购物中心](https://github.com/jonathangarrettjr/landing-after-the-game) | jonathangarrettjr | [GPT-6.3 Astra](https://www.reddit.com/r/ChatGPT/comments/1yrybf3/i_used_gpt63_astra_to_bring_back_a_place_my/) | 源码来源 |
+
 <a name="p1806299"></a>
 
 ### 江门 · Jiangmen
@@ -48,6 +56,14 @@
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
 | [开封 · 清明上河图动态长卷](https://github.com/gangtao/qingming-3d) | gangtao | [GPT-6.3 Astra](https://github.com/gangtao/qingming-3d/blob/26b5ea67c480d542bcca870f6b73b3d5ae6ba317/README.md) | [进入 · 已实测](https://gangtao.github.io/qingming-3d/gpt-6-3-astra-ultra-motion/index.html) |
+
+<a name="p4164143"></a>
+
+### 迈阿密海滩 · Miami Beach
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [迈阿密海滩 · Ocean Drive 夜景原型](https://youtu.be/ThhVAeCuC1s) | Gorka Games | [GPT-6.3 Astra](https://youtu.be/ThhVAeCuC1s) | 项目来源 |
 
 <a name="p1800627"></a>
 

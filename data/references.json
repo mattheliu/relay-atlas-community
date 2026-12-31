@@ -1269,5 +1269,131 @@
     "url": "https://www.geospatial.jp/ckan/dataset/plateau-22225-伊豆の国市-2023",
     "kind": "测绘与地理资料",
     "en": "Shizuoka · Izunokuni 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 东伊豆町 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22301-東伊豆町-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Higashiizu 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 小山町 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22344-小山町-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Oyama 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 函南町 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22325-函南町-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Kannami 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 松崎町 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22305-松崎町-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Matsuzaki 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 清水町 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22341-清水町-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Shimizu 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 西伊豆町 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22306-西伊豆町-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Nishiizu 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 河津町 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22302-河津町-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Kawazu 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 长泉町 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22342-長泉町-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Nagaizumi 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 南伊豆町 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22304-南伊豆町-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Minamiizu 2023 CityGML"
+  },
+  {
+    "name": "爱知 · 冈崎市 2020 CityGML",
+    "place": "爱知",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-23202-岡崎市-2020",
+    "kind": "测绘与地理资料",
+    "en": "Aichi · Okazaki 2020 CityGML"
+  },
+  {
+    "name": "静冈 · 吉田町 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22424-吉田町-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Yoshida 2023 CityGML"
+  },
+  {
+    "name": "爱知 · 名古屋市 2022 CityGML",
+    "place": "爱知",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-23100-名古屋市-2022",
+    "kind": "测绘与地理资料",
+    "en": "Aichi · Nagoya 2022 CityGML"
+  },
+  {
+    "name": "爱知 · 春日井市 2023 CityGML",
+    "place": "爱知",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-23206-春日井市-2023",
+    "kind": "测绘与地理资料",
+    "en": "Aichi · Kasugai 2023 CityGML"
+  },
+  {
+    "name": "静冈 · 森町 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22461-森町-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Mori 2023 CityGML"
+  },
+  {
+    "name": "爱知 · 丰桥市 2024 CityGML",
+    "place": "爱知",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-23201-豊橋市-2024",
+    "kind": "测绘与地理资料",
+    "en": "Aichi · Toyohashi 2024 CityGML"
+  },
+  {
+    "name": "爱知 · 丰川市 2022 CityGML",
+    "place": "爱知",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-23207-豊川市-2022",
+    "kind": "测绘与地理资料",
+    "en": "Aichi · Toyokawa 2022 CityGML"
+  },
+  {
+    "name": "爱知 · 津岛市 2020 CityGML",
+    "place": "爱知",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-23208-津島市-2020",
+    "kind": "测绘与地理资料",
+    "en": "Aichi · Tsushima 2020 CityGML"
+  },
+  {
+    "name": "静冈 · 川根本町 2023 CityGML",
+    "place": "静冈",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-22429-川根本町-2023",
+    "kind": "测绘与地理资料",
+    "en": "Shizuoka · Kawanehon 2023 CityGML"
   }
 ]

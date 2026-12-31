@@ -6,6 +6,23 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -81.65565,
+          30.33218
+        ]
+      },
+      "properties": {
+        "地点": "杰克逊维尔 · Jacksonville",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p4160021",
+        "marker-color": "#58646c",
+        "来源": "https://github.com/jonathangarrettjr/landing-after-the-game"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           113.08333,
           22.58333
         ]
@@ -33,6 +50,23 @@
         "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p1804879",
         "marker-color": "#167366",
         "实测入口": "https://gangtao.github.io/qingming-3d/gpt-6-3-astra-ultra-motion/index.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.13005,
+          25.79065
+        ]
+      },
+      "properties": {
+        "地点": "迈阿密海滩 · Miami Beach",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p4164143",
+        "marker-color": "#58646c",
+        "来源": "https://youtu.be/ThhVAeCuC1s"
       }
     },
     {

@@ -812,5 +812,39 @@
     "testNote": "进入关卡后按住空格，送件员升到街面上方，镜头沿 Greene Street 前移。",
     "testNoteEn": "Hold Space after entering the level. The courier rises above the street while the camera follows them along Greene Street.",
     "sourceHash": "342ea172ea287d3ecb5574a76bad7a3633e2dff5bf17b0d588c2def7187d5f4d"
+  },
+  {
+    "name": "杰克逊维尔 · 2018 年赛后河畔购物中心",
+    "en": "Jacksonville · The Landing After the Game, 2018",
+    "place": "杰克逊维尔",
+    "placeEn": "Jacksonville",
+    "cityId": "4160021",
+    "lat": 30.33218,
+    "lon": -81.65565,
+    "author": "jonathangarrettjr",
+    "topic": "heritage",
+    "medium": "repository",
+    "creation": "generated-scene",
+    "model": "GPT-6.3 Astra",
+    "modelSource": "https://www.reddit.com/r/ChatGPT/comments/1yrybf3/i_used_gpt63_astra_to_bring_back_a_place_my/",
+    "url": "https://github.com/jonathangarrettjr/landing-after-the-game",
+    "sourceHash": "33d9b4d21f37183a3cb02e2d87049e7ce1e1d411cd08eabd04c84682e3265f72"
+  },
+  {
+    "name": "迈阿密海滩 · Ocean Drive 夜景原型",
+    "en": "Miami Beach · Ocean Drive Prototype",
+    "place": "迈阿密海滩",
+    "placeEn": "Miami Beach",
+    "cityId": "4164143",
+    "lat": 25.79065,
+    "lon": -80.13005,
+    "author": "Gorka Games",
+    "topic": "street",
+    "medium": "project",
+    "creation": "generated-scene",
+    "model": "GPT-6.3 Astra",
+    "modelSource": "https://youtu.be/ThhVAeCuC1s",
+    "url": "https://youtu.be/ThhVAeCuC1s",
+    "sourceHash": "be3a13784068a3cb0d453530dad14c32524f5d1508521bd16529e6ccd9791aaa"
   }
 ]

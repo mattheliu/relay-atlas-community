@@ -1395,5 +1395,61 @@
     "url": "https://www.geospatial.jp/ckan/dataset/plateau-22429-川根本町-2023",
     "kind": "测绘与地理资料",
     "en": "Shizuoka · Kawanehon 2023 CityGML"
+  },
+  {
+    "name": "爱知 · 安城市 2020 CityGML",
+    "place": "爱知",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-23212-安城市-2020",
+    "kind": "测绘与地理资料",
+    "en": "Aichi · Anjo 2020 CityGML"
+  },
+  {
+    "name": "滋贺 · 长滨市 2024 CityGML",
+    "place": "滋贺",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-25203-長浜市-2024",
+    "kind": "测绘与地理资料",
+    "en": "Shiga · Nagahama 2024 CityGML"
+  },
+  {
+    "name": "爱知 · 日进市 2023 CityGML",
+    "place": "爱知",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-23230-日進市-2023",
+    "kind": "测绘与地理资料",
+    "en": "Aichi · Nisshin 2023 CityGML"
+  },
+  {
+    "name": "三重 · 四日市市 2022 CityGML",
+    "place": "三重",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-24202-四日市市-2022",
+    "kind": "测绘与地理资料",
+    "en": "Mie · Yokkaichi 2022 CityGML"
+  },
+  {
+    "name": "爱知 · 丰田市 2023 CityGML",
+    "place": "爱知",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-23211-豊田市-2023",
+    "kind": "测绘与地理资料",
+    "en": "Aichi · Toyota 2023 CityGML"
+  },
+  {
+    "name": "滋贺 · 近江八幡市 2025 CityGML",
+    "place": "滋贺",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-25204-近江八幡市-2025",
+    "kind": "测绘与地理资料",
+    "en": "Shiga · Omihachiman 2025 CityGML"
+  },
+  {
+    "name": "三重 · 伊势市 2024 CityGML",
+    "place": "三重",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-24203-伊勢市-2024",
+    "kind": "测绘与地理资料",
+    "en": "Mie · Ise 2024 CityGML"
+  },
+  {
+    "name": "三重 · 熊野市 2022 CityGML",
+    "place": "三重",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-24212-熊野市-2022",
+    "kind": "测绘与地理资料",
+    "en": "Mie · Kumano 2022 CityGML"
   }
 ]

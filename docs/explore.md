@@ -2,7 +2,7 @@
 
 [看发现地图](../data/discoveries.geojson)　·　[全球地图](https://relay-atlas.leonliuzx.chatgpt.site/)　·　[参加同行评审](https://relay-atlas.leonliuzx.chatgpt.site/#review)
 
-29 个地点，42 件 AI 建模作品。共 25 个在线入口，21 个已实测。
+31 个地点，45 件 AI 建模作品。共 25 个在线入口，21 个已实测。
 
 优先展示 GPT-6.3 Astra。点击模型名查看制作依据。实景扫描和测绘仅供[建模参考](../data/references.json)。投票以主站为准。
 
@@ -114,6 +114,14 @@
 | --- | --- | --- | --- |
 | [平潭长江澳 · 蓝眼泪](https://www.bilibili.com/video/BV1FMm9zWEPT/) | 牛魔程序员 | [GPT-6.3 Astra](https://www.bilibili.com/video/BV1FMm9zWEPT/) | 项目来源 |
 
+<a name="ptown-ua-pripyat"></a>
+
+### 普里皮亚季 · Pripyat
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [普里皮亚季 · 长途电话](https://chernobyl.thursdai.news/) | Alex Volkov | [GPT-6.3 Astra](https://chernobyl.thursdai.news/guide/) | 项目来源 |
+
 <a name="p5391959"></a>
 
 ### 旧金山 · San Francisco
@@ -147,6 +155,15 @@
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
 | [南洋理工大学 · 南洋迷途](https://lost-on-campus.pages.dev/) | hhjia23 | [GPT-6.3 Astra](https://github.com/fengyiqicoder/awesome-gpt-6.3-astra/issues/1) | [进入 · 已实测](https://lost-on-campus.pages.dev/) |
+
+<a name="p1668341"></a>
+
+### 台北 · Taipei
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [台北 · 中影文化城古街与城门](https://www.djfilm.tv/vlog/gpt-astra-rebuilds-cmpc-film-city) | 胡治漢 Pepper Hu | [GPT-6.3 Astra](https://www.djfilm.tv/vlog/gpt-astra-rebuilds-cmpc-film-city) | 项目来源 |
+| [台北 · 约 1980 年西门町电影街](https://www.djfilm.tv/vlog/ximending-movie-street-15-cinemas-ai-rebuild) | 胡治漢 Pepper Hu | [GPT-6.3 Astra](https://www.djfilm.tv/vlog/ximending-movie-street-15-cinemas-ai-rebuild) | 项目来源 |
 
 <a name="ptown-1793543"></a>
 

@@ -176,6 +176,23 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          30.05803,
+          51.40541
+        ]
+      },
+      "properties": {
+        "地点": "普里皮亚季 · Pripyat",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#ptown-ua-pripyat",
+        "marker-color": "#58646c",
+        "来源": "https://chernobyl.thursdai.news/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -122.41942,
           37.77493
         ]
@@ -237,6 +254,23 @@
         "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p1880252",
         "marker-color": "#167366",
         "实测入口": "https://lost-on-campus.pages.dev/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.52639,
+          25.05306
+        ]
+      },
+      "properties": {
+        "地点": "台北 · Taipei",
+        "记录": 2,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#p1668341",
+        "marker-color": "#58646c",
+        "来源": "https://www.djfilm.tv/vlog/gpt-astra-rebuilds-cmpc-film-city"
       }
     },
     {

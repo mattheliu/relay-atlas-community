@@ -118,5 +118,13 @@
     "lon": 30.05803,
     "source": "https://www.geonames.org/696269/prypyat.html",
     "basis": "town"
+  },
+  "town-ke-sekenani-gate": {
+    "place": "马赛马拉 · 塞克纳尼门",
+    "placeEn": "Masai Mara · Sekenani Gate",
+    "lat": -1.52097,
+    "lon": 35.33744,
+    "source": "https://mapcarta.com/N1401393658",
+    "basis": "heritage"
   }
 }

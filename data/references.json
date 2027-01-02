@@ -1451,5 +1451,61 @@
     "url": "https://www.geospatial.jp/ckan/dataset/plateau-24212-熊野市-2022",
     "kind": "测绘与地理资料",
     "en": "Mie · Kumano 2022 CityGML"
+  },
+  {
+    "name": "大阪 · 岸和田市 2024 CityGML",
+    "place": "大阪",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-27202-岸和田市-2024",
+    "kind": "测绘与地理资料",
+    "en": "Osaka · Kishiwada 2024 CityGML"
+  },
+  {
+    "name": "大阪 · 池田市 2025 CityGML",
+    "place": "大阪",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-27204-池田市-2025",
+    "kind": "测绘与地理资料",
+    "en": "Osaka · Ikeda 2025 CityGML"
+  },
+  {
+    "name": "京都 · 舞鹤市 2025 CityGML",
+    "place": "京都",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-26202-舞鶴市-2025",
+    "kind": "测绘与地理资料",
+    "en": "Kyoto · Maizuru 2025 CityGML"
+  },
+  {
+    "name": "大阪 · 高槻市 2020 CityGML",
+    "place": "大阪",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-27207-高槻市-2020",
+    "kind": "测绘与地理资料",
+    "en": "Osaka · Takatsuki 2020 CityGML"
+  },
+  {
+    "name": "大阪 · 丰中市 2020 CityGML",
+    "place": "大阪",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-27203-豊中市-2020",
+    "kind": "测绘与地理资料",
+    "en": "Osaka · Toyonaka 2020 CityGML"
+  },
+  {
+    "name": "京都 · 与谢野町 2025 CityGML",
+    "place": "京都",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-26465-与謝野町-2025",
+    "kind": "测绘与地理资料",
+    "en": "Kyoto · Yosano 2025 CityGML"
+  },
+  {
+    "name": "大阪 · 守口市 2025 CityGML",
+    "place": "大阪",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-27209-守口市-2025",
+    "kind": "测绘与地理资料",
+    "en": "Osaka · Moriguchi 2025 CityGML"
+  },
+  {
+    "name": "大阪 · 堺市 2024 CityGML",
+    "place": "大阪",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-27140-堺市-2024",
+    "kind": "测绘与地理资料",
+    "en": "Osaka · Sakai 2024 CityGML"
   }
 ]

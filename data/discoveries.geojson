@@ -74,6 +74,23 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          35.33744,
+          -1.52097
+        ]
+      },
+      "properties": {
+        "地点": "马赛马拉 · 塞克纳尼门 · Masai Mara · Sekenani Gate",
+        "记录": 1,
+        "全部原作": "https://github.com/mattheliu/relay-atlas-community/blob/main/docs/explore.md#ptown-ke-sekenani-gate",
+        "marker-color": "#58646c",
+        "来源": "https://github.com/ijindal1/masai-mara"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -80.13005,
           25.79065
         ]

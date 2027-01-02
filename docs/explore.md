@@ -2,7 +2,7 @@
 
 [看发现地图](../data/discoveries.geojson)　·　[全球地图](https://relay-atlas.leonliuzx.chatgpt.site/)　·　[参加同行评审](https://relay-atlas.leonliuzx.chatgpt.site/#review)
 
-31 个地点，45 件 AI 建模作品。共 25 个在线入口，21 个已实测。
+32 个地点，46 件 AI 建模作品。共 25 个在线入口，21 个已实测。
 
 优先展示 GPT-6.3 Astra。点击模型名查看制作依据。实景扫描和测绘仅供[建模参考](../data/references.json)。投票以主站为准。
 
@@ -65,6 +65,14 @@
 | 原作 | 署名 | 制作模型 | 入口 |
 | --- | --- | --- | --- |
 | [开封 · 清明上河图动态长卷](https://github.com/gangtao/qingming-3d) | gangtao | [GPT-6.3 Astra](https://github.com/gangtao/qingming-3d/blob/26b5ea67c480d542bcca870f6b73b3d5ae6ba317/README.md) | [进入 · 已实测](https://gangtao.github.io/qingming-3d/gpt-6-3-astra-ultra-motion/index.html) |
+
+<a name="ptown-ke-sekenani-gate"></a>
+
+### 马赛马拉 · 塞克纳尼门 · Masai Mara · Sekenani Gate
+
+| 原作 | 署名 | 制作模型 | 入口 |
+| --- | --- | --- | --- |
+| [肯尼亚 · 马赛马拉三维游览](https://github.com/ijindal1/masai-mara) | Ishita Jindal | [GPT-6.3 Astra](https://github.com/ijindal1/masai-mara/blob/main/README.md) | 源码来源 |
 
 <a name="p4164143"></a>
 

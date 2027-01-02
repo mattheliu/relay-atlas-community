@@ -920,5 +920,24 @@
     "modelSource": "https://www.djfilm.tv/vlog/gpt-astra-rebuilds-cmpc-film-city",
     "url": "https://www.djfilm.tv/vlog/gpt-astra-rebuilds-cmpc-film-city",
     "sourceHash": "6b34f35a433d9b68603d99b98f251a2d97c118e4b943495bb5eda24d67db6003"
+  },
+  {
+    "name": "肯尼亚 · 马赛马拉三维游览",
+    "en": "Kenya · Masai Mara Safari",
+    "place": "马赛马拉 · 塞克纳尼门",
+    "placeEn": "Masai Mara · Sekenani Gate",
+    "cityId": "town-ke-sekenani-gate",
+    "lat": -1.52097,
+    "lon": 35.33744,
+    "author": "Ishita Jindal",
+    "topic": "heritage",
+    "medium": "repository",
+    "creation": "generated-scene",
+    "model": "GPT-6.3 Astra",
+    "modelSource": "https://github.com/ijindal1/masai-mara/blob/main/README.md",
+    "url": "https://github.com/ijindal1/masai-mara",
+    "locationSource": "https://mapcarta.com/N1401393658",
+    "locationBasis": "heritage",
+    "sourceHash": "a3ac57a252b1c6db194f84d6b2bd504b23140a6194521b0615151bb449e8cf4b"
   }
 ]
